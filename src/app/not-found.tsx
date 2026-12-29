@@ -11,8 +11,8 @@ export default function NotFound() {
       <div className="missing-number" aria-hidden="true">
         4<span><i /><i /><i /></span>4
       </div>
-      <h1 id="missing-title">This page is missing.</h1>
-      <p>The link may be from an older version of my portfolio.</p>
+      <h1 id="missing-title">I think we got ghosted.</h1>
+      <p>This page has been typing for years.</p>
       <a href="/"><span aria-hidden="true">←</span> Back to home</a>
     </section>
   );
