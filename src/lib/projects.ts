@@ -76,7 +76,7 @@ export const projects: Project[] = [
     slug: "claude-lenses",
     title: "Bringing Expert Perspectives to Everyday Work",
     company: "Anthropic, Claude Lenses",
-    blurb: "Claude recommends spending $2M. Before you sign off, use Lenses to see why a growth lead would say yes and a finance lead would walk away.",
+    blurb: "Would you spend $2M on free shipping? Ask Claude to review your plan as a growth lead and a finance lead, then rewrite it using both critiques.",
     timeframe: "Fall 2026",
     role: "AI Product Manager",
     team: "Piper Yu",
