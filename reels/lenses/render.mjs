@@ -65,7 +65,7 @@ try {
   }else{
     foley()
     const audio=['-c:a','aac','-b:a','96k']
-    const proc=spawn(ff,['-y','-v','error','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0',
+    const proc=spawn(ff,['-y','-v','error','-f','image2pipe','-framerate','60','-vcodec','mjpeg','-i','pipe:0',
       '-f','f32le','-ar','48000','-ac','1','-i',build+'/contacts.f32',
       ...audio,'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','13','-movflags','+faststart',build+'/Claude-Lenses-master.mp4',
       ...audio,'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','20','-movflags','+faststart',dir+(mobile?'/highlight-mobile.mp4':'/highlight.mp4')],
@@ -73,12 +73,13 @@ try {
     const done=once(proc,'exit')
     // Hold still compositions without re-rasterizing the materials.
     let frame
-    const holds=[[140,167],[200,228],[349,386],[433,472],[507,549],[576,620],[719,736],[991,1014],[1033,1065],[1091,1110],[1130,1154]]
-    for(let i=0;i<1164;i++){
+    const holds=[[139,165],[200,227],[349,383],[433,470],[507,546],[576,619],[719,734],[992,1009],[1033,1064],[1091,1109],[1130,1163.5]]
+    // Half-frame samples keep the original 30 fps storyboard timebase.
+    for(let i=0;i<1164;i+=.5){
       if(!holds.some(([start,end])=>i>start&&i<=end))frame=await get(i)
       if(i===370)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
       if(i===0)fs.writeFileSync(build+'/opening.jpg',frame)
-      if(i===1163&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
+      if(i===1163.5&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
       if(!proc.stdin.write(frame))await once(proc.stdin,'drain')
       if(i%150===0)console.log(i+'/1164')
     }

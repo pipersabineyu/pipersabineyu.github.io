@@ -7,7 +7,7 @@ function title(s,x,y,size,color=ink,align='center'){
 }
 function appear(p,draw){
  if(p<=0)return
- wrap(()=>{c.globalAlpha*=p;c.translate(0,20*(1-p));draw()})
+ wrap(()=>{c.globalAlpha*=p;c.translate(0,10*(1-p));draw()})
 }
 function blossom(x,y,r,p){
  wrap(()=>{
@@ -44,7 +44,7 @@ function pointer(x,y,p){
 const phone=canvas.width<1000
 const X=canvas.width/2,Y=canvas.height/2
 const dim=(wide,small)=>phone?small:wide
-const reveal=(t,start,length=.5)=>1-(1-clamp((t-start)/length))**4
+const reveal=(t,start,length=.5)=>ramp(t,start,start+length)
 const mid=(s,y,size=46,col=grey,w=500)=>text(s,X,y,size,col,w,'center')
 function brand(y,scale,angle){
  wrap(()=>{
@@ -56,20 +56,21 @@ function brand(y,scale,angle){
 }
 const chalk='#f9f6ee',dark='#201f1c',orange='#ffad82'
 function words(list,y,size,col,p=1){
- list.forEach((s,i)=>appear(clamp(p*1.4-i*.18),()=>title(s,X,y+(i-(list.length-1)/2)*size*1.04,size,col)))
+ list.forEach((s,i)=>appear(ease((p-i*.09)/.82),()=>title(s,X,y+(i-(list.length-1)/2)*size*1.04,size,col)))
 }
 function sheets(t){
- const k=ramp(t,1.2,3.92)
+ const k=ramp(t,2.1,3.78)
  const headers=['Market report','Pitch deck','service.ts','Design brief','Strategy']
  for(let j=0;j<32;j++){
-  const p=reveal(t,.14+3.45*(1-(1-j/32)**2),.48)
+  const p=reveal(t,.32+3.27*(1-(1-j/32)**2),.48)
   if(!p)break
   const i=j%5
   wrap(()=>{
    const a=j*2.4
-   c.translate(X+Math.cos(a)*(X*.28+X*.58*((j*7)%11)/10),Y+Math.sin(a)*Y*.77+360*(1-p))
+   c.translate(X+Math.cos(a)*(X*.28+X*.58*((j*7)%11)/10),Y+Math.sin(a)*Y*.77+128*(1-p))
    c.rotate(.21*Math.sin(a)+(1-p)*.23)
-   c.scale(p*dim(1,.77),p*dim(1,.77))
+   const scale=(.58+.42*p)*dim(1,.77)
+   c.globalAlpha=p;c.scale(scale,scale)
    c.shadowColor='#24160030';c.shadowBlur=50;c.shadowOffsetY=23
    box(-272,-170,544,340,14,i===2?dark:white);c.shadowColor='transparent'
    const col=i===2?chalk:ink
@@ -84,14 +85,14 @@ function sheets(t){
  }
  const q=ramp(t,3.72,4.17)
  box(0,0,2*X,2*Y,0,'rgba(246,243,235,'+(.84-.79*k+.94*q)+')')
- if(t<3.74)appear(1-ramp(t,2.5,3.24),()=>words(['AI made creation','effortless.'],Y,dim(137,103),ink,reveal(t,0)))
+ if(t<3.74)appear(1-ramp(t,2.5,3.24),()=>words(['AI made creation','effortless.'],Y,dim(137,103),ink,reveal(t,.43,.43)))
  else words(['But more isn’t','always better.'],Y,dim(132,104),ink,q)
 }
 function architecture(t){
- const p=ramp(t,7.59,8.22)
+ const p=ramp(t,7.7,8.23)
  box(0,0,X*2,Y*2,0,dark)
  if(p<1)appear(1-p,()=>words(phone?['What if AI could','think through the','eyes of an expert?']:['What if AI could think','through the eyes of an expert?'],Y,dim(116,94),paper,reveal(t,5.72)))
- const exit=ramp(t,10.04,10.69)
+ const exit=ramp(t,10.11,10.8)
  const top=dim(163,198),bottom=2*Y-top
  appear(p*(1-exit),()=>{
   mid('Claude draft',top,53,chalk)
@@ -100,7 +101,7 @@ function architecture(t){
  })
  for(const [j,i] of [1,0,2,3,4].entries()){
   const x=X+(j-2)*dim(327,178),r=dim(89,64),y=Y+30
-  const q=reveal(t,8.28+j*.18,.62)
+  const q=reveal(t,8.08+j*.12,.48)
   const travel=ramp(t,8.16+j*.12,9.57+j*.12)
   appear(q*(1-exit),()=>{
    for(const dir of [-1,1]){
@@ -112,20 +113,21 @@ function architecture(t){
    text('@'+names[i],x,y+r+60,dim(41,29),chalk,500,'center')
   })
   if(q)wrap(()=>{
-   c.globalAlpha=q*(1-exit);c.translate(x+(X-x)*exit,y-30*exit);c.scale(q,q)
+   c.globalAlpha*=q*(1-exit);c.translate(x+(X-x)*exit,y-30*exit);c.scale(q,q)
    circle(0,0,r,paper);symbol(0,0,i,r*.87,q)
   })
  }
 }
 function tap(x,y,t,at){
  const q=ramp(t,at-.12,at+.28)
- if(q>0&&q<1)circle(x,y,15+47*q,'#a0928250','rgba(126,108,90,'+(1-q)+')',4)
+ if(q>0&&q<1)wrap(()=>{c.globalAlpha*=Math.sin(Math.PI*q);circle(x,y,15+47*q,'#a0928250','rgba(126,108,90,'+(1-q)+')',4)})
 }
 function documentReview(t){
  const a=dim(268,275),b=dim(643,846)
  const i=t<16.04?0:1
- const q=reveal(t,i?16.04:13.55,.56)
- const edit=reveal(t,18.5)
+ const weight=j=>j?ramp(t,16,16.43):ramp(t,13.51,13.94)*(1-ramp(t,15.74,16))
+ const q=weight(i)
+ const edit=reveal(t,18.34,.65)
  const x=X-dim(655,365)
  brand(dim(64,61),.6,1)
  wrap(()=>{
@@ -135,7 +137,8 @@ function documentReview(t){
  title('Product launch strategy',x,a-21,dim(74,68),ink,'left')
  for(let j=0;j<2;j++){
   const left=x+j*dim(368,357),y=a+78
-  box(left,y-43,dim(340,329),86,43,i===j&&q?colors[j]+'17':paper)
+  box(left,y-43,dim(340,329),86,43,paper)
+  wrap(()=>{c.globalAlpha*=weight(j);box(left,y-43,dim(340,329),86,43,colors[j]+'20')})
   symbol(left+53,y,j,38,1);text('@'+names[j],left+108,y+15,43,colors[j],600)
   tap(left+268,y,t,j?16.04:13.55)
  }
@@ -146,17 +149,17 @@ function documentReview(t){
   const y=a+step*j+dim(192,230),active=j===targets[i]
   const width=s=>{c.font=size+'px Georgia';c.letterSpacing=-.052*size+'px';return c.measureText(s).width}
   if(active&&edit<1)box(x-7,y-size*.85,(width(drafts[j])+16)*q*(1-edit),size*1.13,6,colors[i]+'31')
-  appear(1-clamp(edit*2),()=>title(drafts[j],x,y,size,ink,'left'))
-  appear(clamp(edit*2-1),()=>title(revised[j],x,y,size,j===0?colors[1]:j===1?colors[0]:ink,'left'))
+  appear(1-ramp(t,18.34,18.64),()=>title(drafts[j],x,y,size,ink,'left'))
+  appear(ramp(t,18.62,18.98),()=>title(revised[j],x,y,size,j===0?colors[1]:j===1?colors[0]:ink,'left'))
  }
  const y=b+dim(72,-50)
  segment(x,y-75,2*X-x,y-75,line,3)
- appear(q*(1-edit),()=>{
+ appear(q*(1-ramp(t,18.34,18.63)),()=>{
   text('@'+names[i]+'   /   '+tests[i],x,y,dim(45,40),colors[i],600)
   title(i?'Who needs this most?':'What’s the evidence?',x,y+dim(86,104),dim(73,67),colors[i],'left')
   text(i?'Pick a first audience before launch.':'Test the price with real buyers.',x,y+dim(155,196),dim(48,45))
  })
- appear(edit,()=>{
+ appear(ramp(t,18.64,19.05),()=>{
   text('Your revision',x,y,48,grey,600)
   for(let j=0;j<2;j++){
    symbol(x+37,y+78+j*76,j,35,1)
@@ -182,31 +185,35 @@ function collection(t){
  mid('Illustrative authors and methods',2*Y-54,32,'#c4bcae')
 }
 function device(t){
- const p=ramp(t,25.6,26.52),q=ramp(t,25.63,26.06),s=ramp(t,27,27.36)
+ const p=ramp(t,25.43,26.79),q=ramp(t,25.63,26.06),s=ramp(t,27,27.36)
  const sent=reveal(t,29.08,.36),note=ramp(t,27.76,28.92)
  const y=phone?655:540, x=phone?468:1320
  box(0,0,X*2,Y*2,0,gradient(0,0,2*X,2*Y,'#e1d2bd','#f8f4ed','#bfae98'))
  const scale=dim(1.21,1.16),yaw=.48-.39*p
- const zoom=dim(6.9,6.3)*(1-p)+scale*p
+ const zoom=scale*(dim(6.9,6.3)/scale)**(1-p)
  wrap(()=>{
-  c.translate(X*(1-p)+x*p,Y*(1-p)+y*p)
+  // Anchor the dial in screen space as the camera pulls out.
+  const anchor=x+scale*(-256*Math.cos(.09)+41*Math.sin(.09))
+  c.translate(X+(anchor-X)*p,Y+(y-Y)*p)
   c.scale(zoom,zoom)
-  c.translate((256*Math.cos(yaw)-41*Math.sin(yaw))*(1-p),0)
+  c.translate(256*Math.cos(yaw)-41*Math.sin(yaw),0)
   c.shadowBlur=48;c.shadowColor='#35190670';c.shadowOffsetY=32;c.shadowOffsetX=18
   box(-268,-326,536,650,35,'#624c3f');c.shadowColor='transparent'
-  margin(c,{yaw,pitch:.09,angle:(q+s)*Math.PI*.4,lens:s>.12?0:q>.12?1:2,progress:s>.12?s:q>.12?q:1,note})
+  margin(c,{yaw,pitch:.09,angle:(q+s)*Math.PI*.4,lens:s>=.5?0:q>=.5?1:2,progress:1-Math.sin(Math.PI*(s||q))**2,note})
  })
  appear((1-ramp(t,25.45,25.82))*reveal(t,24.69),()=>{box(0,Y-79,X*2,158,0,"#221f1bdd");mid("See your work differently.",Y+24,dim(86,64),paper)})
- appear(p,()=>{
+ // Keep the labels outside the device until the camera clears the bezel.
+ appear(ramp(t,phone?26.57:26.25,26.96),()=>{
   const xx=phone?X:438
   title('Margin',xx,phone?124:412,dim(138,106))
   text('Optional e-paper companion',xx,phone?194:495,43,grey,500,'center')
-  const caption=sent?'Note sent to Claude ✓':t>=27.65?'Write in the margin.':'Turn to switch lenses.'
-  text(caption,xx,phone?1155:640,dim(52,48),ink,500,'center')
+  const caption=(str,opacity)=>appear(opacity,()=>text(str,xx,phone?1155:640,dim(52,48),ink,500,'center'))
+  caption('Turn to switch lenses.',1-ramp(t,27.44,27.65))
+  caption('Write in the margin.',ramp(t,27.65,27.86)*(1-ramp(t,28.91,29.08)))
+  caption('Note sent to Claude ✓',sent)
  })
 }
-function across(t){
- const j=Math.min(3,Math.floor((t-24.7)/.95))
+function across(t,j){
  const i=[0,3,4,1][j]
  const p=reveal(t,24.7+j*.95,.35)
  const y=Y-46
@@ -221,33 +228,56 @@ function across(t){
  symbol(X,y+204,i,61,p)
  mid('@'+names[i],y+335,56,j===2?orange:colors[i],600)
 }
+
+// Blend entire shots so overlapping shapes and text share a single opacity.
+const outgoing=document.createElement('canvas')
+outgoing.width=X*2;outgoing.height=Y*2
+const buffer=outgoing.getContext('2d',{alpha:false})
+function lockup(t){
+ const p=reveal(t,37.12,.52)
+ appear(p,()=>{
+  names.forEach((_,i)=>symbol(X+(i-2)*131,Y-130,i,51,p))
+  brand(Y+64,dim(1.39,.98),p)
+ })
+}
+function intro(t){
+ const p=reveal(t,10.74,.42)
+ appear(p,()=>{
+  mid('Introducing',Y-174,48)
+  brand(Y-25,dim(1.33,.97),p)
+  words(phone?['Expert thinking.','Built into your workflow.']:['Expert thinking. Built into your workflow.'],Y+dim(136,180),dim(66,62),ink,reveal(t,10.98))
+ })
+}
+// In seconds. Half-widths reserve a short overlap around each cut.
+const shots=[
+ [0,0,sheets],[5.72,.19,architecture],[10.65,.23,intro],
+ [13,.17,documentReview],[20.9,.18,collection],
+ ...[0,1,2,3].map(j=>[24.7+.95*j,j?.107:.16,t=>across(t,j)]),
+ [28.5,.16,t=>device(t-3.8)],
+ [33.9,.19,t=>words(['AI democratized','creation.'],Y,dim(119,84),ink,reveal(t,33.86,.39))],
+ [35.65,.14,t=>words(['Claude Lenses','democratizes expertise.'],Y,dim(119,84),clay,reveal(t,35.6,.4))],
+ [37.16,.16,lockup]
+]
+function shot(draw,t){
+ c.reset();box(0,0,2*X,2*Y,0,paper);draw(t)
+}
 window.render=f=>{
- const t=f/30-(f>=855?3.8:0)
- c.reset();box(0,0,X*2,Y*2,0,paper)
- if(t<5.72)sheets(t)
- else if(t<10.65)architecture(t)
- else if(t<13){
-  const p=reveal(t,10.65)
-  appear(p,()=>{
-   mid('Introducing',Y-174,48)
-   brand(Y-25,dim(1.33,.97),p)
-   words(phone?['Expert thinking.','Built into your workflow.']:['Expert thinking. Built into your workflow.'],Y+dim(136,180),dim(66,62),ink,reveal(t,10.98))
-  })
- }else if(t<20.9)documentReview(t)
- else if(t<24.7)collection(t)
- else if(f<855)across(t)
- else if(t<30.1)device(t)
- else if(t<33.36){
-  const second=t>=31.85
-  words(second?['Claude Lenses','democratizes expertise.']:['AI democratized','creation.'],Y,dim(119,84),second?clay:ink,reveal(t,second?31.85:30.1,.3))
- }else{
-  const p=reveal(t,33.36,.4)
-  appear(p,()=>{
-   names.forEach((_,i)=>symbol(X+(i-2)*131,Y-191,i,51,p))
-   brand(Y,dim(1.39,.98),p)
-   mid('Independent speculative concept · 2027',Y+151,dim(45,39))
-  })
+ const t=f/30
+ const idx=shots.findLastIndex(([start,half])=>t>=start-half)
+ const [start,half,draw]=shots[idx]
+ const mix=idx?ramp(t,start-half,start+half):ramp(t,.34,.86)
+ if(mix<1){
+  if(idx)shot(shots[idx-1][2],t)
+  else shot(()=>wrap(()=>{
+   const lift=ramp(t,.02,.5)
+   c.translate(X,Y-338*lift)
+   c.scale(1-.42*lift,1-.42*lift)
+   c.translate(-X,-Y)
+   lockup(38.8)
+  }),t)
+  buffer.drawImage(canvas,0,0)
  }
- if(t>34.72)box(0,0,X*2,Y*2,0,'rgba(246,243,235,'+ramp(t,34.72,34.96)+')')
+ shot(draw,t)
+ if(mix<1)wrap(()=>{c.globalAlpha=1-mix;c.drawImage(outgoing,0,0)})
  return canvas.toDataURL('image/jpeg',.94).split(',')[1]
 }
