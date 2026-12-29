@@ -13,7 +13,7 @@ const mobile=process.argv.includes('--mobile')
 const build=mobile?'build/lenses/mobile':'build/lenses'
 // Short, damped contact noises. The spring return is softer than the downstroke.
 function foley(){
-  const rate=48000, samples=new Float32Array(25*rate)
+  const rate=48000, samples=new Float32Array(38.8*rate)
   let seed=7
   function contact(at,level,hz,decay){
     for(let i=0;i<rate*decay*7;i++){
@@ -24,13 +24,23 @@ function foley(){
       samples[Math.round(at*rate)+i]+=level*(knock+.82*snap)
     }
   }
-  for(const at of [.03,3.35,4.42,15.45,17.56,18.38,22.55]) contact(at,.115,152,.044)
-  for(const at of [5.9,8,15.15]){
+  for(const at of [.03,1,1.72,2.23,2.65,3,3.28,3.5,3.68,3.82,4,5.8,8.2,10.65,12.95,20.9,24.7,33.9,35.65,37.16]) contact(at,.15,112,.06)
+  for(const at of [1.22,1.77,2.15,2.45,2.68,2.85,3.02,3.15,3.26,3.35,3.43,3.5,8.28,8.46,8.64,8.82,9,13.55,16.04,18.5,21.1,21.26,21.42,21.58,21.74,22.42,22.88,24.71,25.65,26.6,27.55,28.5,29.5,29.57,29.64,29.71,30.9,32.88]){
     contact(at,.32,245,.012)
     contact(at+.002,.11,1370,.004)
     contact(at+.065,.145,544,.007)
   }
-  for(let i=0;i<40;i++)contact(16.65+i*.012,.013,1350+200*Math.cos(i/8),.003)
+  for(let i=0;i<40;i++)contact(31.7+i*.021,.013,1350+200*Math.cos(i/8),.003)
+  // Filtered paper movement under the cuts and passing highlights.
+  for(const [at,duration,level] of [[2.65,1.45,.13],[5.53,.35,.12],[7.9,1.1,.06],[10.16,.51,.11],[13.37,.36,.07],[15.9,.32,.07],[18.37,.32,.09],[24.58,.29,.08],[28.26,.39,.12],[29.35,1.05,.09],[33.72,.35,.12],[36.94,.37,.1]]){
+    let air=0
+    for(let i=0;i<duration*rate;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0
+      const p=i/(duration*rate)
+      air+=(seed/2147483648-1-air)*(.03+.19*p)
+      samples[Math.round(at*rate)+i]+=air*Math.sin(Math.PI*p)**2*level
+    }
+  }
   fs.writeFileSync(build+'/contacts.f32',Buffer.from(samples.buffer))
 }
 for(const d of [dir,build])fs.mkdirSync(d,{recursive:true})
@@ -47,7 +57,7 @@ try {
     for(const i of [53,460,594])await sharp(await get(i)).resize(1280).webp({quality:91}).toFile(dir+'/scene-'+i+'.webp')
   }else if(process.argv.includes('--proof')){
     const tiles=[]
-    for(const [i,f] of [32,115,146,170,198,230,259,335,418,451,472,492,514,538,564,619,711,749].entries()){
+    for(const [i,f] of [27,68,103,149,199,286,349,419,447,519,595,649,711,813,929,996,1094,1149].entries()){
       const input=await sharp(await get(f)).resize(440,248,{fit:"contain",background:"#ddd"}).jpeg({quality:92}).toBuffer()
       tiles.push({input,left:i%3*440,top:Math.floor(i/3)*248})
     }
@@ -63,14 +73,14 @@ try {
     const done=once(proc,'exit')
     // Hold still compositions without re-rasterizing the materials.
     let frame
-    const holds=[[27,99],[202,219],[285,359],[380,430],[575,667],[696,720],[746,749]]
-    for(let i=0;i<750;i++){
+    const holds=[[140,167],[200,228],[349,386],[433,472],[507,549],[576,620],[719,736],[991,1014],[1033,1065],[1091,1110],[1130,1154]]
+    for(let i=0;i<1164;i++){
       if(!holds.some(([start,end])=>i>start&&i<=end))frame=await get(i)
-      if(i===30)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
+      if(i===370)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
       if(i===0)fs.writeFileSync(build+'/opening.jpg',frame)
-      if(i===749&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
+      if(i===1163&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
       if(!proc.stdin.write(frame))await once(proc.stdin,'drain')
-      if(i%150===0)console.log(i+'/750')
+      if(i%150===0)console.log(i+'/1164')
     }
     proc.stdin.end()
     if((await done)[0])throw Error('Encoding failed')

@@ -1,9 +1,11 @@
 // Orthographic model in millimetre-independent coordinates, shared by the film and the viewer.
-export const names=['Growth','Finance','Evidence','Risk','Clarity','Feasibility']
-export const colors=['#a5421d','#31579a','#366552','#674676','#70411d','#813148']
-export const queries=['Will shoppers return?','What does it cost?','What drove sales?','Where do we stop?','Is the offer clear?','Can we ship globally?']
-export const lines=['Spend $2M on free shipping.','Sales doubled. Profit fell 10%.','Ad spend also doubled.','No minimum order required.','Launch in every market.']
-export const targets=[0,0,2,0,3,4]
+export const names=['Evidence','Strategy','Finance','Clarity','Feasibility']
+export const colors=['#32569a','#a34022','#316049','#70408a','#894060']
+export const queries=['What’s the evidence?','Who needs this most?','Will it cover costs?','What does “soon” mean?','Will this scale?']
+export const bylines=['Maya Chen · Research','Leo Park · Product','Ada Bell · Economics','Eli Noor · Editorial','Jo Cruz · Engineering']
+export const tests=['Purchase intent','First customer','Break-even price','Specific language','Capacity check']
+export const lines=['We target professionals.','Customers will pay $99 a month.','We launch soon.','Support will scale globally.']
+export const targets=[1,0,1,2,3]
 
 let grain
 function finish(c) {
@@ -31,8 +33,8 @@ export function sheet(c,lens=0,progress=1,note=false){
   label('FIELDNOTES     /     AI DRAFT',29,41,13,'Arial','#625d51',600)
   label('01',438,41,14)
   c.fillStyle='#aaa599';c.fillRect(29,59,430,1)
-  label('Holiday rollout',27,126,52,'Georgia')
-  label('Q2   /   Free shipping pilot',30,162,21,'Georgia')
+  label('Launch strategy',27,126,52,'Georgia')
+  label('Pricing and rollout',30,162,21,'Georgia')
   const y=212+targets[lens]*40
   c.fillStyle=col+'33';c.fillRect(26,y-23,Math.min(432,lines[targets[lens]].length*10.4)*progress,31)
   lines.forEach((s,i)=>label(s,32,212+i*40,22,'Georgia'))
@@ -40,8 +42,8 @@ export function sheet(c,lens=0,progress=1,note=false){
   c.globalAlpha=progress
   label('@'+names[lens],31,500,24,'Arial',col,600)
   label(queries[lens],30,551,34,'Georgia',col)
-  if(note)label('Test a $75 minimum.',30,611,27,'"Segoe Print",cursive','#324b85')
-  else for(let i=0;i<6;i++){c.fillStyle=i===lens?col:'#d8d2c7';c.fillRect(32+i*28,603,20,5)}
+  if(note){c.save();c.beginPath();c.rect(24,560,410*Number(note),80);c.clip();label("Try a paid pilot?",30,611,32,'"Segoe Print",cursive','#324b85');c.restore()}
+  else for(let i=0;i<names.length;i++){c.fillStyle=i===lens?col:'#d8d2c7';c.fillRect(32+i*28,603,20,5)}
   c.restore()
 }
 export function margin(c,{x=0,y=0,size=1,yaw=0,pitch=0,roll=0,lens=0,angle=0,explode=0,progress=1,note=false}={}){

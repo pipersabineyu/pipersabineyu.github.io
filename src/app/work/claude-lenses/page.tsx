@@ -30,10 +30,10 @@ function Sketch({type}:{type:number}){
 }
 export default function Page(){
  return <article className="study lenses">
- <header className="study-lead"><div><small>{project.company}</small><h1>{project.title}</h1><p className="study-pitch">{project.blurb}</p></div>
+ <header className="study-lead"><div><small>{project.company} · Independent speculative concept for 2027</small><h1>{project.title}</h1><p className="study-pitch">{project.blurb}</p></div>
  <div className="study-hero" data-project={project.slug}>
-  <CaseVideo className="cover-reel story" src={project.coverReel} poster={project.cover} muted playsInline controls loop aria-label="Claude Lenses, two perspectives on a holiday rollout"/>
-  <CaseVideo className="cover-reel story mobile-story" src="/media/claude-lenses/highlight-mobile.mp4" poster="/media/claude-lenses/poster-mobile.webp" muted playsInline controls loop aria-label="Claude Lenses, two perspectives on a holiday rollout"/>
+  <CaseVideo className="cover-reel story" src={project.coverReel} poster={project.cover} muted playsInline controls loop aria-label="Claude Lenses, expert review methods applied to a launch draft"/>
+  <CaseVideo className="cover-reel story mobile-story" src="/media/claude-lenses/highlight-mobile.mp4" poster="/media/claude-lenses/poster-mobile.webp" muted playsInline controls loop aria-label="Claude Lenses, expert review methods applied to a launch draft"/>
  </div></header>
  <CaseStudyNav items={chapters}/>
  <div className="study-content">
@@ -43,38 +43,45 @@ export default function Page(){
   <div><small>Team</small>{project.team}</div>
   <div><small>Tools</small>{project.tools}</div>
  </div>
- <section id="review"><small>Try Claude Lenses · Illustrative scenario</small>
- <h2>Would you bet $2M on the holidays?</h2>
- <p>Choose a recommendation or ask Claude to find a plan that addresses both concerns.</p>
+ <section id="review"><small>Interactive concept · Fictional authors and draft</small>
+ <h2>AI can write a launch plan in seconds. How do you know it’s good?</h2>
+ <p>“Customers will pay $99 a month” sounds convincing in a polished deck. A researcher would ask who actually paid. A finance lead would ask whether $99 covers the cost of serving them. You need both questions before you set a price.</p>
+ <p>Choose a Lens to see which passage it questions. Pin Evidence and switch to Finance to compare two tests of the same claim.</p>
  <Review/>
  </section>
- <section id="margin"><small>Experimental hardware</small><h2>What if changing your mind felt like turning a page?</h2>
- <p>Margin takes a long Claude Artifact off your laptop. Turn the orange dial to see another critique without losing your place. Circle a claim and write a question to send back to Claude.</p>
+ <section id="margin"><small>Optional hardware · Margin</small><h2>Same draft, different question.</h2>
+ <p>For longer reads, turn the orange dial to switch methods without losing your place. In the concept, you can write a question in the margin and send it back to Claude. Try the dial or drag the model to rotate it.</p>
  <Viewer/>
  </section>
- <section id="why"><small>My bet for 2027</small><h2>The same numbers can justify opposite decisions.</h2>
- <p>Growth is willing to lose money on the first order if shoppers return. Finance has to pay for shipping today. The disagreement comes down to how long the business can wait to earn that money back.</p>
- <figure className="lens-reveal"><small>The question that changed the plan</small><h3>Could a <mark>larger basket</mark> pay for shipping on the first order?</h3><div>$23 more in the cart × 40% margin = $9.20 toward a $9 delivery.</div></figure>
- <p>That’s where the $75 threshold comes from. A typical cart is $52. The test tells us whether shoppers add enough to cover delivery or simply leave.</p>
- <details><summary>Who would use Lenses first?</summary><p>Product managers preparing launch reviews and analysts writing investment recommendations make these calls repeatedly. Their teams can compare the draft, the decision and the outcome. I’d study code, design and classroom reviews separately because each needs different context.</p></details>
+ <section id="why"><small>My bet for 2027</small><h2>The scarce skill is knowing what to question.</h2>
+ <p>When I ask Claude to critique my work, I still have to know what a good critique looks like. If I’ve never run a pricing study, I might accept a survey as proof of demand.</p>
+ <figure className="lens-reveal"><small>Evidence · Purchase intent</small><h3>Did customers <mark>say they’d pay</mark> or did they pay?</h3><div>Replace the forecast with a paid pilot for freelance designers. Check renewals before expanding.</div></figure>
+ <p>A researcher can publish that distinction once. The next person who applies it sees the test, the passage that triggered it and a way to check the claim. They can take that question into their next review.</p>
+ <details><summary>Who would use Lenses first?</summary><p>I’d start with product teams reviewing launch proposals every week. There’s a written decision, an accountable reviewer and a later outcome. That makes it possible to see which notes actually changed a plan.</p></details>
  </section>
  <section id="landscape"><small>Secondary research</small><h2>Make a way of thinking as easy to select as a visual style.</h2>
  <p>What caught my eye about <a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/">Gemini’s custom styles</a> was the shortcut. You can choose a look without knowing how to describe it. Could someone choose a review method without knowing every question an expert would ask?</p>
- <div className="lens-pair"><figure><div className="lens-art">Aa</div><figcaption>Gemini · Apply a look</figcaption></figure><figure><div className="lens-art"><mark>Profitable?</mark></div><figcaption>Lenses · Apply a test</figcaption></figure></div>
+ <div className="lens-pair"><figure><div className="lens-art">Aa</div><figcaption>Gemini · Apply a look</figcaption></figure><figure><div className="lens-art"><mark>Who paid?</mark></div><figcaption>Lenses · Apply a test</figcaption></figure></div>
  <details><summary>What Claude already supports</summary>
  <p><a href="https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory">Skills and connectors</a> can carry a method and bring in source material. <a href="https://support.claude.com/en/articles/9517075-what-are-projects">Projects</a> hold shared context. A <a href="https://claude.com/marketplace/plugins">plugin marketplace</a> already helps people discover workflows.</p>
- <p>Claude also has <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Artifacts</a> and <a href="https://claude.com/changelog/claude-for-word-redlining">tracked edits in Word</a>. I’d build on those patterns. The missing interaction I’d test is pinning two competing judgments to the same draft and keeping both rationales visible as you decide.</p></details>
+ <p>Claude also has <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Artifacts</a> and <a href="https://claude.com/changelog/claude-for-word-redlining">tracked edits in Word</a>. I’d build on those patterns. The missing interaction I’d test is selecting a published method, seeing exactly where it applies and carrying that same test into the next draft.</p></details>
  </section>
  <section id="decisions"><small>Product decisions</small><h2>Where should the expertise live?</h2>
  <div className="lens-directions">{["Prompt library","Review layers","Reading tablet"].map((label,i)=><figure key={label}><Sketch type={i}/><figcaption>{label}</figcaption></figure>)}</div>
  <p>A library would be cheap to expand, but a Skill could already deliver the instructions. A tablet adds a manufacturing bet before we know if the method works. I’d ship review layers inside Artifacts first, with a Skill supplying each rubric.</p>
- <h3>Keep the disagreement visible</h3>
- <p>A prompt like “critique this” can produce a long list of caveats. Lenses puts two recommendations beside the same passage, each with its own goal and assumptions. The reader can pick one, reject both or ask for a third option.</p>
+ <h3>What makes a Lens worth saving?</h3>
+ <p>Each author supplies a test, examples of work that passes and fails, and cases where the test should stay silent. Claude locates the passage and explains the match. The author gets credit for the method. The reader decides whether the note fits.</p>
+ <Choices items={[
+ ["Discover","Search by task. A researcher might publish a purchase intent test for proposals, a designer a contrast check for mockups, and an engineer a capacity check for code."],
+ ["Inspect","Preview a worked example, author credentials, sources, scope and version before applying a method. A name alone can lend a weak test too much authority."],
+ ["Compare","Show one method at a time by default. Pin notes when the trade-off matters. Finance may need a higher price while Evidence calls for testing the current one first."],
+ ["Revisit","Tie each note to a passage and rubric version. When the passage changes, mark the note stale and let the reader rerun the check."]
+ ]}/>
  </section>
  <section id="tests"><small>Proposed studies · No results yet</small><h2>Would a better prompt work just as well?</h2>
- <p>Give PMs the same pilot results but change one constraint. One team has cash for a year. Another has eight weeks. Does the recommendation change for a reason the PM can defend?</p>
+ <p>Give PMs two identical launch plans. In one, the $99 claim comes from a survey. In the other, it comes from renewals. Can reviewers tell which plan needs a test and explain why?</p>
  <ol>{[
- ["Does the decision improve?","Chat → Skill → Lenses","Hold the model and rubric constant. Have reviewers score decisions blind on the trade-offs considered, the assumptions tested and when the team would reverse course. If a Skill ties, ship the Skill."],
+ ["Does judgment improve?","Chat → Skill → Lenses","Hold the model and rubric constant. Have reviewers score decisions blind on the trade-offs considered, the assumptions tested and when the team would reverse course. If a Skill ties, ship the Skill."],
  ["How much feedback at once?","Chat → Notes → Switch → Compare","Compare chat, sequential notes, one Lens at a time and side-by-side review. Include conflicting advice. Can readers explain their decision a day later? Ask which view they’d choose again."],
  ["Does the dial earn a device?","Laptop → Tablet + pen → Margin","Run a six-week crossover, two weeks per device, with the same documents and software. Compare quality per minute, interruptions and workload. Then offer free choice. Track repeat use, what stays in the drawer and willingness to pay at a real price."]
  ].map(([title,arms,body])=><li key={title}><h3>{title}</h3><strong>{arms}</strong><p>{body}</p></li>)}</ol>
@@ -103,13 +110,13 @@ export default function Page(){
  </section>
  <section id="launch"><small>Launch plan</small><h2>Start with one review worth repeating.</h2>
  <Choices items={[
- ["01  Claude","Start with Growth and Finance in Artifacts. Track repeat decisions where reviewers can explain the trade-off a week later."],
+ ["01  Claude","Pilot Evidence and Strategy in Artifacts with a small group of authors. Track repeat use and whether readers spot a similar unsupported claim a week later without help."],
  ["02  Experts","Commission qualified reviewers. License tested methods for a fee, credit the author and publish examples, limits and changes."],
  ["03  Teams","Offer private, versioned standards on team plans. Give owners approval rights and a record of which rubric informed a decision."],
  ["04  Tablets","Offer pen review on existing devices. Look for people who return to it every week without prompting."],
  ["05  Margin","Only fund dedicated hardware if it beats that app, replaces a device and earns demand at a sustainable price."]
  ]}/>
- <p>The most valuable change in this proposal was a smaller commitment. The team gets a holiday test and a reason to say no to the full rollout if profit per visitor falls.</p>
+ <p>I’d expand the collection when reviewers start saving a method for their next draft and can explain what it caught. A long list of annotations alone would tell me very little.</p>
  <Still frame={594} alt="Margin with a handwritten question beside a laptop and coffee in afternoon light"/>
  <h2>See your work differently.</h2>
  </section></div></article>;

@@ -1,8 +1,7 @@
 // Seconds from the first frame. The branches and their edits share one timeline.
 const growth='#a5421d', finance='#31579a', grey='#625e55'
 const white='#fffefa', line='#ddd8cd'
-const reviewers=['Growth','Finance']
-const accents=[growth,finance]
+const accents=colors
 function title(s,x,y,size,color=ink,align='center'){
  return text(s,x,y,size,color,400,align,'Georgia')
 }
@@ -55,119 +54,200 @@ function brand(y,scale,angle){
   title('Claude Lenses',-287,35,112,ink,'left')
  })
 }
-function cue(t,at,x,y){
- const p=ramp(t,at-.65,at-.08),down=ramp(t,at-.11,at)-ramp(t,at,at+.19)
- if(!p||t>at+.38)return
- wrap(()=>{
-  c.globalAlpha=(1-ramp(t,at+.13,at+.38))*Math.min(1,p*4)
-  if(phone)circle(x,y,30+12*down,'#82828244',white,4)
-  else pointer(x+125*(1-p),y+145*(1-p),down)
- })
+const chalk='#f9f6ee',dark='#201f1c',orange='#ffad82'
+function words(list,y,size,col,p=1){
+ list.forEach((s,i)=>appear(clamp(p*1.4-i*.18),()=>title(s,X,y+(i-(list.length-1)/2)*size*1.04,size,col)))
 }
-function lens(i,t){
- const at=i?8:5.9
- const selected=t>=at,col=accents[i],bg=i?'#ebf1ff':'#fdf0e7'
- const q=reveal(t,at,.65),down=ramp(t,at-.13,at)-ramp(t,at,at+.2)
- const x=phone?X:X+(i?380:-380)
- const y=phone?602+249*i:572
- const w=dim(710,812),h=dim(132,122)+q*dim(171,102)
- const left=x-w/2,top=y-64
- wrap(()=>{
-  c.translate(x,y);c.scale(1-.025*down,1-.025*down);c.translate(-x,-y)
-  box(left,top,w,h,34,selected?bg:white,selected?col:'#d2cdc3',3)
-  symbol(left+78,y,i,43,q)
-  text(reviewers[i]+' lens',left+145,y+17,48,selected?col:ink,600)
-  const cx=x+w/2-67
-  circle(cx,y,29,selected?col:paper)
-  if(selected){
-   segment(cx-14,y,cx-4,y+10,white,5);segment(cx-4,y+10,cx+14,y-11,white,5)
-  }else{
-   segment(cx-13,y,cx+13,y,ink,4);segment(cx,y-13,cx,y+13,ink,4)
-  }
-  const show=reveal(t,at+.17)
-  appear(show,()=>{
-   if(phone){
-    text(i?'Set a minimum.':'Keep it.',left+38,y+105,46,col,700)
-    text(i?'Profit fell 10%.':'Sales doubled.',left+(i?397:237),y+105,46)
+function sheets(t){
+ const k=ramp(t,1.2,3.92)
+ const headers=['Market report','Pitch deck','service.ts','Design brief','Strategy']
+ for(let j=0;j<32;j++){
+  const p=reveal(t,.14+3.45*(1-(1-j/32)**2),.48)
+  if(!p)break
+  const i=j%5
+  wrap(()=>{
+   const a=j*2.4
+   c.translate(X+Math.cos(a)*(X*.28+X*.58*((j*7)%11)/10),Y+Math.sin(a)*Y*.77+360*(1-p))
+   c.rotate(.21*Math.sin(a)+(1-p)*.23)
+   c.scale(p*dim(1,.77),p*dim(1,.77))
+   c.shadowColor='#24160030';c.shadowBlur=50;c.shadowOffsetY=23
+   box(-272,-170,544,340,14,i===2?dark:white);c.shadowColor='transparent'
+   const col=i===2?chalk:ink
+   text(headers[i],-228,-91,45,col,600)
+   if(i===1||i===3){
+    for(let m=0;m<7;m++){const h=38+(m*37%118);box(-225+68*m,122-h,52,h,4,m===5?clay:'#d6cdc1')}
    }else{
-    title(i?'Set a minimum.':'Keep it.',left+46,y+110,75,col,'left')
-    text(i?'Profit fell 10%.':'Sales doubled.',left+48,y+184,53)
+    text(i===2?'if (ready) launch()':j%2?'Everyone will buy.':'Demand is certain.',-225,-17,39,i===2?orange:clay)
+    for(let m=0;m<4;m++)box(-225,18+m*29,432-(m%3)*54,10,5,'#9e968957')
    }
   })
- })
- cue(t,at,x+w/2-68,y+6)
-}
-function review(t){
- const finish=ramp(t,15.62,16.55),hide=ramp(t,15.35,15.62),slide=ramp(t,16.02,16.55)
- const down=ramp(t,15,15.15)-ramp(t,15.15,15.34)
- const labelY=dim(191,179)
- brand(dim(82,80),.51,1)
- const shift=dim(118,158)*finish
- appear(1-hide,()=>mid('Your $2M shipping plan',labelY,44))
- appear(slide,()=>mid('Claude’s rewrite',labelY+shift,47))
- const base=dim(327,304)+shift
- const size=dim(100,83)
- const edit=t>=16.65
- const mark=ramp(t,3.77,4.42)
- function phrase(s,x,y,color,progress=0,fill='#ffdda9'){
-  c.font='400 '+size+'px Georgia';c.letterSpacing=(-size*.052)+'px'
-  const w=c.measureText(s).width
-  if(progress)box(x-w/2-9,y-size*.83,(w+18)*progress,size*1.1,10,fill)
-  title(s,x,y,size,color)
-  return w
  }
- const firstX=X-dim(346,0)*(1-slide)
- phrase('Free shipping',firstX,base,ink)
- const secondX=X+dim(253,0)*(1-slide)
- const secondY=base+dim(119*ramp(t,15.62,16.02),99)
- const old=1-ramp(t,17.16,17.58)
- if(old>0)wrap(()=>{
-  c.globalAlpha*=old
-  const w=phrase('on every order.',secondX,secondY,ink,mark*(1-hide))
-  if(edit)segment(secondX-w/2,secondY-size*.29,secondX-w/2+w*ramp(t,16.65,17.09),secondY-size*.29,clay,7)
+ const q=ramp(t,3.72,4.17)
+ box(0,0,2*X,2*Y,0,'rgba(246,243,235,'+(.84-.79*k+.94*q)+')')
+ if(t<3.74)appear(1-ramp(t,2.5,3.24),()=>words(['AI made creation','effortless.'],Y,dim(137,103),ink,reveal(t,0)))
+ else words(['But more isn’t','always better.'],Y,dim(132,104),ink,q)
+}
+function architecture(t){
+ const p=ramp(t,7.59,8.22)
+ box(0,0,X*2,Y*2,0,dark)
+ if(p<1)appear(1-p,()=>words(phone?['What if AI could','think through the','eyes of an expert?']:['What if AI could think','through the eyes of an expert?'],Y,dim(116,94),paper,reveal(t,5.72)))
+ const exit=ramp(t,10.04,10.69)
+ const top=dim(163,198),bottom=2*Y-top
+ appear(p*(1-exit),()=>{
+  mid('Claude draft',top,53,chalk)
+  mid('Expert-authored review methods',top+102,dim(43,44),orange)
+  appear(reveal(t,9.4),()=>mid('Notes on your draft',bottom+33,54,chalk))
  })
- appear(reveal(t,17.56),()=>phrase('on orders over $75.',X,secondY,'#22583e',ramp(t,17.56,18.08),'#dcebdc'))
- if(hide<1)wrap(()=>{
-  c.globalAlpha=1-hide;c.translate(0,70*hide)
-  const label=dim(439,485),split=ramp(t,8.7,8.98)
-  appear((1-ramp(t,8.45,8.7))*reveal(t,4.26),()=>mid('Choose expert lenses',label,46))
-  appear(split,()=>mid('Two views on the same offer',label,45))
-  for(const i of [0,1])appear(reveal(t,4.42+i*.14),()=>lens(i,t))
-  const y=dim(934,1110)
-  appear(reveal(t,12.03),()=>{
-   const w=dim(640,670)-18*down
-   box(X-w/2,y-61,w,122,61,ink)
-   mid('Rewrite with both lenses',y+16,47,white,550)
-   cue(t,15.15,X+213,y+24)
+ for(const [j,i] of [1,0,2,3,4].entries()){
+  const x=X+(j-2)*dim(327,178),r=dim(89,64),y=Y+30
+  const q=reveal(t,8.28+j*.18,.62)
+  const travel=ramp(t,8.16+j*.12,9.57+j*.12)
+  appear(q*(1-exit),()=>{
+   for(const dir of [-1,1]){
+    const a=dir===-1?top+140:bottom-45,b=y+dir*(dir<0?r+18:r+87)
+    c.beginPath();c.moveTo(X,a);c.bezierCurveTo(X,(a+b)/2,x,(a+b)/2,x,b);paint(null,'#857664',3)
+    const u=clamp(dir<0?travel*2:2-travel*2)
+    circle(X+(x-X)*u*u*(3-2*u),a+(b-a)*(1.5*u-1.5*u*u+u**3),9,orange)
+   }
+   text('@'+names[i],x,y+r+60,dim(41,29),chalk,500,'center')
+  })
+  if(q)wrap(()=>{
+   c.globalAlpha=q*(1-exit);c.translate(x+(X-x)*exit,y-30*exit);c.scale(q,q)
+   circle(0,0,r,paper);symbol(0,0,i,r*.87,q)
+  })
+ }
+}
+function tap(x,y,t,at){
+ const q=ramp(t,at-.12,at+.28)
+ if(q>0&&q<1)circle(x,y,15+47*q,'#a0928250','rgba(126,108,90,'+(1-q)+')',4)
+}
+function documentReview(t){
+ const a=dim(268,275),b=dim(643,846)
+ const i=t<16.04?0:1
+ const q=reveal(t,i?16.04:13.55,.56)
+ const edit=reveal(t,18.5)
+ const x=X-dim(655,365)
+ brand(dim(64,61),.6,1)
+ wrap(()=>{
+  c.shadowColor='#30170414';c.shadowBlur=50;c.shadowOffsetY=17
+  box(x-68,a-140,(X-x+68)*2,dim(820,972),32,white)
+ })
+ title('Product launch strategy',x,a-21,dim(74,68),ink,'left')
+ for(let j=0;j<2;j++){
+  const left=x+j*dim(368,357),y=a+78
+  box(left,y-43,dim(340,329),86,43,i===j&&q?colors[j]+'17':paper)
+  symbol(left+53,y,j,38,1);text('@'+names[j],left+108,y+15,43,colors[j],600)
+  tap(left+268,y,t,j?16.04:13.55)
+ }
+ const step=dim(70,79),size=dim(55,50)
+ const drafts=['We target professionals.','Customers will pay $99 a month.','Launch next quarter.']
+ const revised=['Start with freelance designers.','Test $99 with a paid pilot.','Expand if customers renew.']
+ for(let j=0;j<3;j++){
+  const y=a+step*j+dim(192,230),active=j===targets[i]
+  const width=s=>{c.font=size+'px Georgia';c.letterSpacing=-.052*size+'px';return c.measureText(s).width}
+  if(active&&edit<1)box(x-7,y-size*.85,(width(drafts[j])+16)*q*(1-edit),size*1.13,6,colors[i]+'31')
+  appear(1-clamp(edit*2),()=>title(drafts[j],x,y,size,ink,'left'))
+  appear(clamp(edit*2-1),()=>title(revised[j],x,y,size,j===0?colors[1]:j===1?colors[0]:ink,'left'))
+ }
+ const y=b+dim(72,-50)
+ segment(x,y-75,2*X-x,y-75,line,3)
+ appear(q*(1-edit),()=>{
+  text('@'+names[i]+'   /   '+tests[i],x,y,dim(45,40),colors[i],600)
+  title(i?'Who needs this most?':'What’s the evidence?',x,y+dim(86,104),dim(73,67),colors[i],'left')
+  text(i?'Pick a first audience before launch.':'Test the price with real buyers.',x,y+dim(155,196),dim(48,45))
+ })
+ appear(edit,()=>{
+  text('Your revision',x,y,48,grey,600)
+  for(let j=0;j<2;j++){
+   symbol(x+37,y+78+j*76,j,35,1)
+   text(j?'A specific first audience':'A price to test, not a promise',x+94,y+92+j*76,dim(49,44),colors[j],500)
+  }
+ })
+}
+function collection(t){
+ box(0,0,2*X,2*Y,0,dark)
+ words(phone?['Different experts.','Different perspectives.','Better work.']:['Different experts. Different perspectives.','Better work.'],dim(170,190),dim(80,75),chalk,reveal(t,20.8))
+ const left=X-dim(738,408)
+ names.forEach((n,i)=>{
+  const y=dim(366,415)+i*dim(123,139)
+  appear(reveal(t,21+i*.16),()=>{
+   segment(left,y-61,2*X-left,y-61,'#534f46',2)
+   circle(left+47,y,43,paper);symbol(left+47,y,i,39,1)
+   text('@'+n,left+119,y+13,dim(47,41),chalk,600)
+   text(tests[i],phone?X+16:left+495,y+dim(13,-5),dim(44,37),orange)
+   text(bylines[i],phone?X+16:left+890,y+dim(13,42),dim(38,30),chalk)
+   if(i<2){const q=reveal(t,22.42+i*.46);appear(q,()=>text('✓',2*X-left-42,y+16,44,orange,600))}
   })
  })
- appear(reveal(t,18.38),()=>{
-  const y=dim(783,799)
-  symbol(X-51,y-16,0,42,1);symbol(X+51,y-16,1,42,1)
-  mid('Keep the offer. Protect profit.',y+91,dim(59,51),ink)
-  mid('Test with $50K before spending $2M.',y+169,dim(48,43))
+ mid('Illustrative authors and methods',2*Y-54,32,'#c4bcae')
+}
+function device(t){
+ const p=ramp(t,25.6,26.52),q=ramp(t,25.63,26.06),s=ramp(t,27,27.36)
+ const sent=reveal(t,29.08,.36),note=ramp(t,27.76,28.92)
+ const y=phone?655:540, x=phone?468:1320
+ box(0,0,X*2,Y*2,0,gradient(0,0,2*X,2*Y,'#e1d2bd','#f8f4ed','#bfae98'))
+ const scale=dim(1.21,1.16),yaw=.48-.39*p
+ const zoom=dim(6.9,6.3)*(1-p)+scale*p
+ wrap(()=>{
+  c.translate(X*(1-p)+x*p,Y*(1-p)+y*p)
+  c.scale(zoom,zoom)
+  c.translate((256*Math.cos(yaw)-41*Math.sin(yaw))*(1-p),0)
+  c.shadowBlur=48;c.shadowColor='#35190670';c.shadowOffsetY=32;c.shadowOffsetX=18
+  box(-268,-326,536,650,35,'#624c3f');c.shadowColor='transparent'
+  margin(c,{yaw,pitch:.09,angle:(q+s)*Math.PI*.4,lens:s>.12?0:q>.12?1:2,progress:s>.12?s:q>.12?q:1,note})
  })
+ appear((1-ramp(t,25.45,25.82))*reveal(t,24.69),()=>{box(0,Y-79,X*2,158,0,"#221f1bdd");mid("See your work differently.",Y+24,dim(86,64),paper)})
+ appear(p,()=>{
+  const xx=phone?X:438
+  title('Margin',xx,phone?124:412,dim(138,106))
+  text('Optional e-paper companion',xx,phone?194:495,43,grey,500,'center')
+  const caption=sent?'Note sent to Claude ✓':t>=27.65?'Write in the margin.':'Turn to switch lenses.'
+  text(caption,xx,phone?1155:640,dim(52,48),ink,500,'center')
+ })
+}
+function across(t){
+ const j=Math.min(3,Math.floor((t-24.7)/.95))
+ const i=[0,3,4,1][j]
+ const p=reveal(t,24.7+j*.95,.35)
+ const y=Y-46
+ box(0,0,X*2,Y*2,0,j===2?dark:paper)
+ const col=j===2?paper:ink
+ mid(['Research','Presentation','Code','Design'][j],y-259,53,col)
+ const w=dim(1170,806)
+ box(X-w/2,y-120,w,211,20,j===2?'#353432':white)
+ const s=['“Most users prefer it.”','“An effortless experience.”','loadAll(users)','“Built for everyone.”'][j]
+ box(X-w*.39,y-69,w*.78*p,112,10,j===2?'#73415a':colors[i]+'22')
+ text(s,X,y+12,dim(81,59),col,400,'center',j===2?'Consolas':'Georgia')
+ symbol(X,y+204,i,61,p)
+ mid('@'+names[i],y+335,56,j===2?orange:colors[i],600)
 }
 window.render=f=>{
- const t=f/30
+ const t=f/30-(f>=855?3.8:0)
  c.reset();box(0,0,X*2,Y*2,0,paper)
- if(t<3.35){
-  const p=ramp(t,0,.53)
-  blossom(X-378*p*dim(1.14,.94),Y-dim(67,107)*p,74-16*p*Number(phone),p)
-  appear(p,()=>title('Claude Lenses',X-287*dim(1.14,.94),Y-dim(27,74),dim(128,105),ink,'left'))
-  appear(reveal(t,.31),()=>{
-   if(phone){mid('Ask Claude to review',Y+47,59,ink);mid('your draft from two sides.',Y+118,59,ink)}
-   else mid('Ask Claude to review your draft from two sides.',Y+101,63,ink)
+ if(t<5.72)sheets(t)
+ else if(t<10.65)architecture(t)
+ else if(t<13){
+  const p=reveal(t,10.65)
+  appear(p,()=>{
+   mid('Introducing',Y-174,48)
+   brand(Y-25,dim(1.33,.97),p)
+   words(phone?['Expert thinking.','Built into your workflow.']:['Expert thinking. Built into your workflow.'],Y+dim(136,180),dim(66,62),ink,reveal(t,10.98))
   })
- }else if(t<22.55){
-  appear(reveal(t,3.35,.32)*(1-ramp(t,22.26,22.55)),()=>review(t))
+ }else if(t<20.9)documentReview(t)
+ else if(t<24.7)collection(t)
+ else if(f<855)across(t)
+ else if(t<30.1)device(t)
+ else if(t<33.36){
+  const second=t>=31.85
+  words(second?['Claude Lenses','democratizes expertise.']:['AI democratized','creation.'],Y,dim(119,84),second?clay:ink,reveal(t,second?31.85:30.1,.3))
  }else{
-  const p=ramp(t,24.03,24.85)
-  blossom(X-201*(1-p),Y-40*(1-p),62+12*p,p-1)
-  appear((1-p)*reveal(t,22.55),()=>{
-   title('Claude',X-117,Y-5,112,ink,'left')
-   mid('by Anthropic',Y+97,47)
+  const p=reveal(t,33.36,.4)
+  appear(p,()=>{
+   names.forEach((_,i)=>symbol(X+(i-2)*131,Y-191,i,51,p))
+   brand(Y,dim(1.39,.98),p)
+   mid('Independent speculative concept · 2027',Y+151,dim(45,39))
   })
  }
- return canvas.toDataURL('image/jpeg',.96).split(',')[1]
+ if(t>34.72)box(0,0,X*2,Y*2,0,'rgba(246,243,235,'+ramp(t,34.72,34.96)+')')
+ return canvas.toDataURL('image/jpeg',.94).split(',')[1]
 }
