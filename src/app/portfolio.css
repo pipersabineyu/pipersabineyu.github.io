@@ -210,13 +210,13 @@ footer abbr { text-decoration: none; }
   text-shadow: var(--cursor-shadow, 0 0 4px #fffc, 0 0 2px white);
   translate: -100% 0;
 }
-body:has(.showcase:hover) .project-cursor span { translate: 0 0; }
-body:has(.showcase[data-coming-soon]:hover) .project-cursor {
+body:has(.showcase > .frame:hover) .project-cursor span { translate: 0 0; }
+body:has(.showcase[data-coming-soon] > .frame:hover) .project-cursor {
   color: white;
   --cursor-shadow: 0 1px 3px #000a;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-cursor span {
+  body:has(.showcase > .frame:hover) .project-cursor span {
     transition: translate 230ms cubic-bezier(.22,.75,.25,1);
   }
 }
