@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 // Each prototype HTML already draws its own device chrome on its own stage,
 // and those stages disagree with each other: bezel widths differ by ~10px,
@@ -22,21 +23,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const STAGE_W = 800;
 const STAGE_H = 1120;
 
-// Widest the box ever gets, and the breathing room inside it. Sized so two
-// side by side (with the grid's gap-x-6) fit exactly inside the page's
-// max-w-4xl container, matching the About page's width. No background/
-// border on the box itself — the padding just keeps the device from
-// touching the edge of its own invisible layout box.
-const MAX_BOX_WIDTH = 408;
 const BOX_PADDING = 16;
-
-// Nominal bezel aspect (a 393x852 screen in a ~14px bezel), used to give the
-// box a stable aspect ratio so its height is reserved before measurement
-// lands. A device taller than this is scaled to fit rather than clipped.
-const DEVICE_ASPECT = 880 / 421;
-const BOX_ASPECT =
-  (MAX_BOX_WIDTH - BOX_PADDING * 2) /
-  ((MAX_BOX_WIDTH - BOX_PADDING * 2) * DEVICE_ASPECT + BOX_PADDING * 2);
 
 type Frame = { left: number; top: number; width: number; height: number; radius: number; k: number };
 type Fit = { scale: number; x: number; y: number; clip: string; frame: Frame | null };
@@ -58,7 +45,7 @@ const CLIP_MARGIN = 1;
 
 // Same refresh glyph as the home page's "Replay intro" control, so the two
 // replay affordances read as the same action across the site.
-function ReplayIcon() {
+export function ReplayIcon() {
   return (
     <svg
       width="14"
@@ -128,17 +115,19 @@ export function PrototypeFrame({
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" }
-    );
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const sync = () => setShouldLoad(visible && !reduced.matches);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
     observer.observe(el);
-    return () => observer.disconnect();
+    reduced.addEventListener("change", sync);
+    return () => {
+      reduced.removeEventListener("change", sync);
+      observer.disconnect();
+    };
   }, []);
 
   const measure = useCallback(() => {
@@ -164,13 +153,9 @@ export function PrototypeFrame({
     // When drawing our own bezel, the found "bezel" is really just the raw
     // screen — reserve room around it (shrinking the target area) so a
     // synthetic frame can wrap around the screen without overflowing the box.
-    const marginFactor = drawBezel ? 1 + BEZEL_PAD_RATIO * 2 : 1;
-    // Fit on width so every prototype matches, but never at the cost of
-    // cropping an unusually tall device.
-    const scale = Math.min(
-      innerW / marginFactor / bezel.width,
-      innerH / marginFactor / bezel.height
-    );
+    // The synthetic padding on both axes is proportional to screen width.
+    const padding = drawBezel ? bezel.width * BEZEL_PAD_RATIO * 2 : 0;
+    const scale = Math.min(innerW / (bezel.width + padding), innerH / (bezel.height + padding));
 
     // Some prototypes lay out other content (an explanation panel, extra
     // screens) right next to the bezel on the same oversized stage. Fitting
@@ -244,24 +229,22 @@ export function PrototypeFrame({
   }, [measure]);
 
   const replay = useCallback(() => {
+    setShouldLoad(true);
     setFit(null);
     setReloadKey((k) => k + 1);
   }, []);
 
   return (
-    <div className="group relative mx-auto w-full" style={{ maxWidth: MAX_BOX_WIDTH }}>
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block overflow-hidden rounded-3xl"
-      >
+    <div className="group relative w-full">
+
         <div
           ref={boxRef}
-          className="relative w-full overflow-hidden"
-          style={{ aspectRatio: BOX_ASPECT }}
+          className="prototype relative w-full overflow-hidden"
         >
-          {fit?.frame && (
+          {(!shouldLoad || !fit) && (
+            <Image fill className="object-contain" alt="" src={src.replace(".html", ".jpg")} />
+          )}
+          {shouldLoad && fit?.frame && (
             <div
               className="pointer-events-none absolute bg-[#141414]"
               style={{
@@ -327,7 +310,7 @@ export function PrototypeFrame({
               }}
             />
           ) : null}
-          {fit?.frame && (
+          {shouldLoad && fit?.frame && (
             <div
               className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full bg-[#141414]"
               style={{
@@ -338,15 +321,12 @@ export function PrototypeFrame({
             />
           )}
         </div>
-        <p className="px-5 pb-5 pt-3 text-center text-[13px] text-muted transition-colors group-hover:text-foreground">
-          {title}
-        </p>
-      </a>
+
       <button
         type="button"
         onClick={replay}
-        aria-label="Replay prototype"
-        className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-background/60 text-subtle backdrop-blur-md transition-colors hover:text-foreground"
+        aria-label={`Replay ${title}`}
+        className="replay-demo"
       >
         <ReplayIcon />
       </button>

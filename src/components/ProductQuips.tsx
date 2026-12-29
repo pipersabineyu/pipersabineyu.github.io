@@ -1,0 +1,134 @@
+import Image from "next/image";
+
+type Frame = { step: number };
+
+const items = [
+  ["Cheeseburger", "cheeseburger", "$5.50"],
+  ["Medium fries", "fries", "$4.50"],
+  ["Diet Coke", "diet-coke", "$4.50"],
+];
+
+export function Fries({ step }: Frame) {
+  const tip = [0, 15, 20, 25, 25][step];
+  const sent = step === 4;
+  return <div className="dash">
+    <header><svg viewBox="0 0 44 26" aria-hidden="true"><path fill="currentColor" d="M1 2Q0 0 3 0H30C48 0 48 26 30 26H17L9 18H30C37 18 37 8 30 8H7Z"/></svg> DOORDASH</header>
+    <strong>Your order</strong>
+    {items.map(([name, photo, price], i) => <div className="food" key={name}>
+      <Image alt="" src={`/experiments/${photo}.png`} width={96} height={96}
+        style={{clipPath: i === 0 ? `inset(25% ${tip ? 11+tip*.74 : 0}% 0 0)` :
+          i === 2 ? `inset(0 0 ${tip ? 10+tip*.8 : 0}% 0)` : undefined}}/>
+      <div>{name}<small>1 ×</small></div>{price}
+    </div>)}
+    <b>Add a Dasher tip</b>
+    <div className="tips">{[15,20,25].map(amount => <div key={amount} data-selected={tip===amount}>{amount}%</div>)}</div>
+    <div className="dasher">
+      <b>{sent ? "Sam’s share" : "Your Dasher gets"}</b>
+      {tip > 0 && <div className="portions">
+        {items.map(([name,photo],i) => <div key={name}>
+          {i === 1 ? <div className="loose-fries">
+            {Array.from({ length: tip / 5 }, (_, j) => <i key={j}/>)}
+          </div> : <Image alt="" src={`/experiments/${photo}.png`} width={90} height={90}
+            style={{clipPath: i === 0 ? `inset(25% 0 0 ${89-tip*.74}%)` : `inset(${90-tip*.8}% 0 0)`}}/>}
+          {[tip+"% burger", tip/5+" fries",tip*5+" mL"][i]}
+        </div>)}
+      </div>}
+    </div>
+    <div className="place">{sent ? "Order placed ✓" : "Place order"} <span>$14.50</span></div>
+  </div>;
+}
+
+export function Salary({ step }: Frame) {
+  const show = step > 0;
+  return <div className="slack">
+    <div className="thread"><b># general</b><p>Olive Park</p>Reminder to submit your self reviews today!<p>Max Chen</p>Done ✅</div>
+    <div className="workspace"><b>Acme Inc. ⌄</b><span>✎</span></div>
+    <div className="slack-body">
+      <p>▾　Channels</p><p>＃　general</p><p>＃　watercooler</p>
+      <p>▾　Direct messages</p>
+      {["Olive Park", "Max Chen", "Jules · Intern", "You"].map((name,i) =>
+        <div key={name} className="teammate"><i>{i===3?"Y":""}</i>{name}{show && <span>{["$168k","$182k","$96k","$92k"][i]}</span>}</div>)}
+      <button aria-pressed={show}>{show ? "Salaries visible" : "Show salaries"}</button>
+      {show && <aside role="status"><b># general</b>　 You left the channel.</aside>}
+    </div>
+  </div>;
+}
+
+export function Meeting({ step }: Frame) {
+  return <div className="calendar">
+    <header><i>31</i>Calendar</header>
+    <div className="cal-date">MON <b>14</b></div>
+    <div className="cal-event"><small>9 AM</small><div>Weekly sync<br/>9:00 – 9:30am</div></div>
+    <section>
+      <strong>Weekly sync</strong>
+      Monday, July 14 · 9:00 – 9:30am
+      <p>8 guests · 30 minutes</p>
+      <div className="price" key={step}>{step ? "Email sent" : "Meeting cost"}<b>{step ? "$462.50 saved" : "$462.50"}</b></div>
+      <div className="cal-action">{step ? "8 people reacted with ❤️" : "Make it an email"}</div>
+    </section>
+  </div>;
+}
+
+const reads = [
+  ["9:41 PM", 0], ["9:41 PM", 1], ["9:42 PM", 1], ["9:44 PM", 1],
+  ["9:51 PM", 2], ["10:15 PM", 4], ["11:37 PM", 9], ["1:26 AM", 18],
+  ["3:04 AM", 27], ["3:05 AM", 27],
+] as const;
+
+export function Receipt({ step }: Frame) {
+  const [time, count] = reads[step];
+  return <div className="receipt">
+    <header>Alex</header>
+    <div className="compose">{step ? "iMessage" : "I had a really nice time tonight :)"}<i className="send">↑</i></div>
+    {step > 0 && <>
+    <small>{step < 7 ? "Today" : "Yesterday"} 9:41 PM</small>
+    <div className="outgoing">I had a really nice time tonight :)</div>
+    <p>{count ? `Read ${count} ${count === 1 ? "time" : "times"}` : "Delivered"}</p>
+    <small key={time}>{time}</small>
+    {step === 2 && <div className="typing"><i/><i/><i/></div>}
+    {step === 9 && <b>k</b>}
+    </>}
+  </div>;
+}
+
+export function Like({ step }: Frame) {
+  const liked = step === 2;
+  return <div className="toast">
+    <div><i/>olivemakes <span>•••</span></div>
+    <button aria-pressed={liked} aria-label={liked?"Undo like":"Like photo"}>
+      {liked && <><strong>♥</strong><b>That post is six years old.<br/>There goes your dignity.</b></>}
+    </button>
+    <p>{liked ? "❤️  198 likes" : "♡  197 likes"} <span>June 2020</span></p>
+    <p>olivemakes　<span>Sunday brunch ☀️</span></p>
+  </div>;
+}
+
+export function Flight({ step }: Frame) {
+  const swap = step > 0;
+  return <div className="flight"><div>
+    <small>BOARDING PASS <span>UA 218</span></small>
+    <strong>SFO ✈ JFK</strong>
+    <p key={String(swap)} role="status">{swap ? "12A · Window · No drinks" : "12B · Middle · 2 drinks"}</p>
+    <button>{swap ? "Window seat confirmed" : "Trade both drinks for 12A"}</button>
+  </div></div>;
+}
+
+export function Jobs({ step }: Frame) {
+  const hide = step > 0;
+  return <div className="jobs">
+    <strong key={String(hide)}>{hide ? "1 open role" : "342 open roles"}</strong>
+    <button role="switch" aria-checked={hide}>Hide ghost jobs <i/></button>
+    {["Product Designer", "Product Manager", "Design Intern"].map((job,i) =>
+      <p key={job} hidden={hide && i!==0}>{job}<small>{i ? "Reposted 18 times" : "Interviewing this week"}</small></p>)}
+    {hide && <aside>That’s it. That’s the job market.</aside>}
+  </div>;
+}
+
+export function Calculator({ step }: Frame) {
+  const solved = step > 0;
+  return <div className="math">
+    <small>Calculator</small><strong>{solved ? "16" : "8 × 2"}</strong>
+    <div><button>AC</button><button>=</button></div>
+    {solved && <aside>Third time this week. Want a tutor?</aside>}
+  </div>;
+}

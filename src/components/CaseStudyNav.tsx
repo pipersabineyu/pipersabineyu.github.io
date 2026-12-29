@@ -4,20 +4,13 @@ import { useEffect, useState } from "react";
 
 export type CaseStudyNavItem = { id: string; label: string };
 
-// A left-margin table of contents for long case studies — fixed to the
-// viewport (not the centered content column) so it holds its position at
-// eye level while the page scrolls. Hidden below `lg` — there's no room
-// for a third column once the content column itself needs the full width.
 export function CaseStudyNav({ items }: { items: CaseStudyNavItem[] }) {
   const [activeId, setActiveId] = useState(items[0]?.id);
 
   useEffect(() => {
     if (items.length === 0) return;
     const handler = () => {
-      // The section whose top has scrolled just past this line reads as
-      // "current" — matches where a reader's eye actually sits, rather
-      // than waiting for a section to reach the very top of the viewport.
-      const threshold = 200;
+      const threshold = (document.querySelector(".masthead")?.getBoundingClientRect().bottom ?? 0) + 24;
       let current = items[0]?.id;
       for (const item of items) {
         const el = document.getElementById(item.id);
@@ -29,7 +22,11 @@ export function CaseStudyNav({ items }: { items: CaseStudyNavItem[] }) {
     };
     handler();
     window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    window.addEventListener("resize", handler);
+    return () => {
+      window.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler);
+    };
   }, [items]);
 
   if (items.length === 0) return null;
@@ -37,17 +34,21 @@ export function CaseStudyNav({ items }: { items: CaseStudyNavItem[] }) {
   return (
     <nav
       aria-label="Case study sections"
-      className="fixed left-8 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3.5 xl:left-12 lg:flex"
+      className="hidden flex-col gap-3.5 lg:flex"
     >
       {items.map((item) => (
         <a
           key={item.id}
+          aria-current={activeId === item.id ? "location" : undefined}
           href={`#${item.id}`}
           onClick={(e) => {
             e.preventDefault();
             document
               .getElementById(item.id)
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              ?.scrollIntoView({
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+                block: "start",
+              });
           }}
           className={`font-grotesk text-[11px] uppercase tracking-[0.14em] transition-colors ${
             activeId === item.id

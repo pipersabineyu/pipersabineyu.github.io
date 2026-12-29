@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Figtree, Space_Grotesk, Playfair_Display } from "next/font/google";
-import { ReactLenis } from "lenis/react";
 import "./globals.css";
+import "./portfolio.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { LoadingScreen } from "@/components/LoadingScreen";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import { ProjectCursor } from "@/components/ProjectCursor";
 import { profile } from "@/lib/profile";
 
 const figtree = Figtree({
@@ -39,12 +38,10 @@ export default function RootLayout({
       className={`h-full antialiased ${figtree.variable} ${spaceGrotesk.variable} ${playfairDisplay.variable}`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
-        <ReactLenis root options={{ lerp: 0.1, duration: 1.2 }} />
-        <ScrollToTop />
-        <LoadingScreen />
         <Nav />
         <main className="flex flex-1 flex-col">{children}</main>
         <Footer />
+        <ProjectCursor />
       </body>
     </html>
   );

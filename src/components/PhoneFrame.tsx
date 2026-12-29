@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CaseVideo } from "./CaseVideo";
 
 // Every fixed measurement below (corner radius, padding, notch, side
 // buttons) was tuned by eye at this width. Reused elsewhere at a smaller
@@ -71,11 +72,10 @@ export function PhoneFrame({
         style={{ borderRadius: px(32) }}
       >
         {shouldLoad ? (
-          <video
+          <CaseVideo
             className="h-full w-full object-cover"
             src={src}
             poster={poster}
-            autoPlay
             loop
             muted
             playsInline

@@ -14,6 +14,7 @@ export function FadeIn({
 }) {
   return (
     <motion.div
+      data-fade-in=""
       className={className}
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}

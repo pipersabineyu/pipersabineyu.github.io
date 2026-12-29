@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fdfdfc;
-  --surface: #f3f2f0;
-  --foreground: #211f1c;
-  --muted: #6b6862;
-  --subtle: #9a968d;
+  --background: #fcfcfb;
+  --surface: #f0f1f3;
+  --foreground: #111112;
+  --muted: #52545b;
+  --subtle: #64666e;
+  --accent: #183cff;
+  --gutter: clamp(20px, 4.5vw, 96px);
+  --gap: clamp(16px, 2vw, 40px);
+  --header: 72px;
+  --caption: clamp(15px, 1.1vw, 17px);
+  --heading: clamp(22px, 1.85vw, 30px);
   --border: rgba(33, 31, 28, 0.09);
 }
 
@@ -34,6 +40,6 @@ body {
 }
 
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: white;
 }

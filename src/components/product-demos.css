@@ -1,0 +1,39 @@
+.lesson, .take { margin: 12px 0 40px; }
+.lesson {
+  background: radial-gradient(#cad8ee 1px,transparent 1px) 0 0/16px 16px,#edf3fb;
+  color:#14243c;
+  border:1px solid #dae3ee;
+}
+.lesson-top { padding:15px 5%; background:white; display:flex; justify-content:space-between; }
+.lesson-top span { color:#087958; }
+.class-notes { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:6% 5%; align-items:center; }
+.class-notes div { border-radius:10px; background:#fff6cd; font-size:clamp(17px,2vw,24px); font-weight:600; padding: 8%; box-shadow:0 4px 8px #1a396510; }
+.class-notes b, .class-message small { display:block; font-size:13px; margin-bottom:6px; }
+.class-notes div:first-child { grid-row:span 2; font-size:clamp(20px,3vw,32px); }
+.class-notes div:nth-child(2) { background:#d7f5e9; color:#08664c; }
+.class-notes div:last-child { background:#efe1ff; color:#6834a5; }
+.class-notes span { display:inline-block; text-align:center; width:60%; border:1px solid; }
+.class-notes span + span { width:40%; border-left:none; }
+.class-notes em { color:#1559cb; font-style:normal; text-decoration:underline; }
+.lesson form,.lesson-actions { margin:0 5% 5%; padding:5%; background:white; border-radius:12px; }
+.lesson form strong { color:#1559cb; }
+.lesson label { display:block; margin-top:1em; font-weight:600; }
+.lesson textarea { display:block; width:100%; padding:12px; background:#edf3ff; margin:6px 0 14px; border-radius:6px; font-weight:500; }
+.class-message { background:#1559cb; color:white; font-size:20px; padding:14px 5%; overflow-wrap:anywhere; }
+.lesson button, .take button { padding:11px 18px; border-radius:24px; font-weight:650; }
+.lesson button:first-of-type { background:#1559cb; color:white; }
+.lesson button:disabled { opacity:.55; }
+.lesson-actions p { margin-bottom:12px; }
+.take { background:#121212; padding:7%; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; }
+.take video { width:100%; aspect-ratio: 320/703; object-fit:contain; background:#121212; }
+.take button { text-align:left; width:100%; border-radius:8px; margin:5px 0; background:#292929; color:#eee; }
+.take button[aria-pressed=true] { background:#ffed56; color:#171717; }
+@media (max-width:560px) {
+  .take { grid-template-columns:1fr; gap:14px; }
+  .take > div { display:flex; gap:6px; }
+  .take button { text-align:center; padding:10px 4px; font-size:12px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .class-message, .lesson form, .lesson-actions { animation: post-question .28s ease-out; }
+}
+@keyframes post-question { from { transform:translateY(6px); opacity:0; } }

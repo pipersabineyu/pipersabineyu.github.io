@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="2" y="2" width="28" height="28" rx="6" fill="#FFB4A2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Piper Yu</title>
+  <rect width="64" height="64" rx="7" fill="#183cff"/>
+  <g fill="#fff">
+    <circle cx="16" cy="32" r="5"/>
+    <circle cx="32" cy="32" r="5"/>
+    <circle cx="48" cy="32" r="5"/>
+  </g>
 </svg>

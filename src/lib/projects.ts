@@ -1,4 +1,9 @@
+import type { PoolExample } from "@/components/PoolExamples";
+
 export type ProjectSection = {
+  classroom?: boolean;
+  recording?: boolean;
+  poolExample?: PoolExample;
   heading: string;
   body?: string[];
   // "quote" renders as a centered pull-quote break instead of a normal
@@ -37,6 +42,7 @@ export type ProjectMedia = {
 
 export type Project = {
   slug: string;
+  comingSoon?: boolean;
   title: string;
   company: string;
   blurb: string;
@@ -47,6 +53,7 @@ export type Project = {
   tags: string[];
   nda?: boolean;
   cover: string;
+  coverReel?: string;
   // A self-contained HTML page iframed over `cover` on the home page's
   // scroll-through, for projects whose cover is animated rather than a
   // still. `cover` stays the poster/fallback underneath it.
@@ -66,11 +73,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "claude-lenses",
+    title: "Bringing Expert Perspectives to Everyday Work",
+    company: "Anthropic, Claude Lenses",
+    blurb: "Claude recommends spending $2M. Before you sign off, use Lenses to see why a growth lead would say yes and a finance lead would walk away.",
+    timeframe: "Fall 2026",
+    role: "AI Product Manager",
+    team: "Piper Yu",
+    tools: "Codex, TypeScript, React, Playwright",
+    tags: ["0-to-1 Product Strategy", "Interaction Design", "AI & Hardware", "Product Experimentation"],
+    cover: "/media/claude-lenses/poster.webp",
+    coverReel: "/media/claude-lenses/highlight.mp4",
+    sections: [],
+  },
+  {
     slug: "stitch-ai",
-    title: "Simplifying Vlog Creation",
+    title: "Turn your camera roll into a vlog",
     company: "Stitch AI",
     blurb:
-      "Turning messy footage and half-formed ideas into a finished story, by letting people edit the script instead of the timeline.",
+      "A camera roll remembers where you went. It leaves out why the trip mattered. Tell Stitch what happened and it turns your photos and narration into a first cut. Change the story by editing a sentence.",
     timeframe: "Summer – Fall 2025",
     team: "Justin Kim, Amy La, Maya P.",
     role: "Prototyping, System Design, Visual Design, Gen AI",
@@ -86,63 +107,63 @@ export const projects: Project[] = [
         kind: "context",
         src: "/media/stitch-ai/animatic.mp4",
         poster: "/media/stitch-ai/animatic.jpg",
-        after: "We hypothesize the barrier isn't editing, it's storytelling.",
+        after: "Could telling the story out loud unlock the first cut?",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/dump-media-a.mp4",
         poster: "/media/stitch-ai/dump-media-a.jpg",
         caption: "Dump in photos and video, in whatever order they actually happened.",
-        after: "Dumping whatever you've got for the problem of the blank page",
+        after: "Start with the clips you already have",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/dump-media-b.mp4",
         poster: "/media/stitch-ai/dump-media-b.jpg",
         caption: "Or just type. Nothing has to be photographed to count.",
-        after: "Dumping whatever you've got for the problem of the blank page",
+        after: "Start with the clips you already have",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/concept-dump.mp4",
         poster: "/media/stitch-ai/concept-dump.jpg",
         caption: "A voice note about a trip becomes the raw material for a script.",
-        after: "Talking it out for the problem of losing detail",
+        after: "Ask what happened off camera",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/brainstorm-a.mp4",
         poster: "/media/stitch-ai/brainstorm-a.jpg",
         caption: "The brainstorm room turns rambling into a structured note.",
-        after: "Talking it out for the problem of losing detail",
+        after: "Ask what happened off camera",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/brainstorm-b.mp4",
         poster: "/media/stitch-ai/brainstorm-b.jpg",
         caption: "Recording the narration that becomes the story's backbone.",
-        after: "A-roll for the problem of not enough footage",
+        after: "What if you missed the best moment?",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/edge-case.mp4",
         poster: "/media/stitch-ai/edge-case.jpg",
         caption: "Not enough footage for a scene, filled in with a photo, scene by scene.",
-        after: "A-roll for the problem of not enough footage",
+        after: "What if you missed the best moment?",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/edit-script.mp4",
         poster: "/media/stitch-ai/edit-script.jpg",
         caption: "Editing the story by editing a sentence, not hunting down a clip.",
-        after: "Editing a sentence for the problem of editing a timeline",
+        after: "Cut a sentence and the video follows",
       },
       {
         kind: "phone",
         src: "/media/stitch-ai/ai-feature.mp4",
         poster: "/media/stitch-ai/ai-feature.jpg",
         caption: "The script it wrote, next to the exact photos it wrote from.",
-        after: "Editing a sentence for the problem of editing a timeline",
+        after: "Cut a sentence and the video follows",
       },
       {
         kind: "phone",
@@ -157,7 +178,8 @@ export const projects: Project[] = [
         heading: "The problem",
         navLabel: "Problem",
         body: [
-          "Beginners struggle to tell stories from their moments. Everyone captures footage: photos, videos, voice notes. But for a first-time creator, the barrier was never the editing.",
+          "In the sample vlog, the best shot is a balloon over Napa. Put it first and you have a pretty view. Save it for the moment after a reluctant 5 AM wake-up and you understand why the walk was worth it.",
+          "That’s the decision we wanted to speed up. Tell the story once, see which shots Stitch puts where, then ask it to end on the balloon. You can try a different ending without rebuilding the timeline.",
         ],
       },
       {
@@ -183,11 +205,11 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "We hypothesize the barrier isn't editing, it's storytelling.",
+        heading: "Could telling the story out loud unlock the first cut?",
         navLabel: "Hypothesis",
       },
       {
-        heading: "Script-first media, not editing tools",
+        heading: "Make the script the editing surface",
         navLabel: "Solution",
         body: [
           "Edit your video by letting AI edit the script. Dump in everything you have, get a script back, and shape the story by rewriting it instead of wrestling with a timeline.",
@@ -196,21 +218,21 @@ export const projects: Project[] = [
         stateAfter: "A script anyone can read, rewrite, and understand.",
       },
       {
-        heading: "Dumping whatever you've got for the problem of the blank page",
+        heading: "Start with the clips you already have",
         navLabel: "Media dump",
         body: [
           "Writing a script from nothing is the hardest part, so we never ask for one. Photos, video, or plain typed notes: none of it has to be curated first. AI turns whatever you dump in into a first script, then you pick a direction from there.",
         ],
       },
       {
-        heading: "Talking it out for the problem of losing detail",
+        heading: "Ask what happened off camera",
         navLabel: "Talking it out",
         body: [
           "People surfaced far more detail rambling out loud than typing a note, so the brainstorm room lets you just talk. AI asks the follow-up questions a blank text field never would, then turns the conversation into a structured script.",
         ],
       },
       {
-        heading: "A-roll for the problem of not enough footage",
+        heading: "What if you missed the best moment?",
         navLabel: "A-roll",
         body: [
           "The question that kept coming up in testing: what if you don't have enough footage? Our answer was A-roll: record yourself reading or reacting to the script, and that single clip becomes the story's backbone.",
@@ -218,7 +240,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "Editing a sentence for the problem of editing a timeline",
+        heading: "Cut a sentence and the video follows",
         navLabel: "Script editing",
         body: [
           "This is a storytelling tool before it's an editing tool, so editing had to happen at the level of a sentence, not a frame. Rewrite a line and the video follows. No timeline, no clips to hunt down.",
@@ -236,18 +258,20 @@ export const projects: Project[] = [
   },
   {
     slug: "self-serve-email-imports",
-    title: "Self-Serve Email Import to Drive Free Media Behaviors with Creators",
+    comingSoon: true,
+    title: "Grow paid memberships with free posts",
     company: "Patreon",
     blurb:
-      "Email import was a manual, ops-run service offered to a handful of creators. I designed the self-serve version, so it could become a lever for driving free behavior at scale.",
+      "I designed Patreon’s first in-product guide to sharing posts for free. The idea was to give fans a taste of a creator’s work before asking them to pay for more.",
     timeframe: "Summer 2026",
     team: "Jessica Im, Emily Slaughter",
-    role: "Product Management Intern",
+    role: "Product Manager, AI/ML",
     tools: "Figma, Claude, Playground, VSCode, Git",
     tags: ["Product Management", "Growth"],
     cover: "/media/home/self-serve-email-imports.jpg",
     coverHtml: "/media/self-serve-email-imports/walkthrough.html",
-    heroImage: "/media/self-serve-email-imports/01-arm-overview.png",
+    // Avi Richards, https://unsplash.com/photos/PfUH_AuFE_0
+    heroImage: "/media/self-serve-email-imports/artist-studio.jpg",
     media: [
       {
         kind: "image",
@@ -305,7 +329,7 @@ export const projects: Project[] = [
       },
       {
         kind: "image",
-        src: "/media/self-serve-email-imports/07b-summary-split-destinations.jpg",
+        src: "/media/self-serve-email-imports/results.jpg",
         after: "One import, two destinations",
       },
       {
@@ -316,7 +340,8 @@ export const projects: Project[] = [
       },
       {
         kind: "context",
-        src: "/media/self-serve-email-imports/walkthrough.html",
+        src: "/media/self-serve-email-imports/walkthrough.mp4",
+        poster: "/media/self-serve-email-imports/preview.jpg",
         after: "End to end",
       },
     ],
@@ -441,16 +466,17 @@ export const projects: Project[] = [
   },
   {
     slug: "idle-songwriting",
-    title: "Idle Songwriting",
+    title: "Catch a hook before you forget it",
     company: "[untitled]",
     blurb:
-      "A five-day concept turning dead time between activities into small, low-pressure moments of songwriting.",
+      "A hook hits you on the train. You have the rhythm, a few syllables and two stops to catch it. We prototyped a way to loop the beat, star a take and work out the words later, all in the same place.",
     timeframe: "Fall 2025",
     team: "Justin Kim, Amy La, Maya P.",
     role: "Prototyping, Interaction Design, Motion Design",
     tools: "Figma, ProtoPie, LottieLab",
     tags: ["Interaction Design", "Motion", "Prototyping"],
-    cover: "/media/home/idle-songwriting.jpg",
+    cover: "/media/idle-songwriting/highlight.jpg",
+    coverReel: "/media/idle-songwriting/highlight.mp4",
     homePrototypes: [
       { src: "/media/idle-songwriting/clip-1-punchin.mp4", poster: "/media/idle-songwriting/clip-1-punchin.jpg" },
       { src: "/media/idle-songwriting/clip-2-rhyme.mp4", poster: "/media/idle-songwriting/clip-2-rhyme.jpg" },
@@ -461,36 +487,30 @@ export const projects: Project[] = [
         src: "/media/idle-songwriting/clip-1-punchin.mp4",
         poster: "/media/idle-songwriting/clip-1-punchin.jpg",
         caption: "Hold to loop a section, then record over it.",
-        after: "User records lyrics over the loop",
+        after: "Keep the beat under the first take",
       },
       {
         kind: "phone",
         src: "/media/idle-songwriting/clip-2-generate.mp4",
         poster: "/media/idle-songwriting/clip-2-generate.jpg",
         caption: "The loop becomes temporary generated lyrics.",
-        after: "User generates lyrics based on the loop",
+        after: "Let a mumble become a rough draft",
       },
       {
         kind: "phone",
         src: "/media/idle-songwriting/clip-2-rhyme.mp4",
         poster: "/media/idle-songwriting/clip-2-rhyme.jpg",
         caption: "The Playground lets you explore rhyme schematics and adjust the take.",
-        after: "User adjusts generative lyrics",
+        after: "Change a rhyme without losing the take",
       },
     ],
     sections: [
       {
-        heading: "Context",
+        heading: "The train ride is part of the writing session",
+        navLabel: "The spark",
         body: [
-          "A five-day design competition, presented to industry designers from Apple, Notion, Meta, Google Creative Lab, and Figma.",
-        ],
-      },
-      {
-        heading: "The problem",
-        navLabel: "Problem",
-        body: [
-          "“The finished product of an album is flawless. But the process of making an album? Broken.”",
-          "The gaps between activities, waiting on a bus, pacing a room, are where songwriting ideas actually show up. Most tools assume you're already sitting down to “make music,” and reach for AI that substitutes in for the creative work instead of supporting it.",
+          "Imagine a line comes to you two stops from home. You can hum it right now. Ask you to name a project, find the right file and type out a verse, and the rhythm might be gone.",
+          "I wanted to protect two moments. Getting an idea down takes seconds. Getting back into it days later means remembering how it sounded against the beat.",
         ],
       },
       {
@@ -516,173 +536,196 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "Generate temporary lyrics, keep a permanent flow.",
-        navLabel: "Hypothesis",
-      },
-      {
-        heading: "AI that supports creation, not substitutes for it",
-        navLabel: "Solution",
+        recording: true,
+        heading: "Save the sound first",
+        navLabel: "Try a take",
         body: [
-          "The app fills idle moments with malleable lyric ideas artists can punch in, test, and refine later: temporary lyrics generated over a loop, while the artist's own flow stays permanent. Here's the key flow.",
+          "I made the rough take the starting point. Follow one recording from a loop into a lyric draft, then try a different rhyme pattern. Each chapter plays the original prototype.",
         ],
-        stateBefore: "A blank page, or an AI that writes the whole song for you.",
-        stateAfter: "Temporary lyrics you punch in, test, and refine yourself.",
       },
       {
-        heading: "User records lyrics over the loop",
+        heading: "Keep the beat under the first take",
         navLabel: "Record over loop",
         body: [
-          "The user holds to loop a section of the song, so that part now repeats over and over.",
-          "They can sing, freestyle, or even mumble over the looped section, capturing an idea in the moment instead of stopping to write it down first.",
+          "A rapper might mumble the rhythm on the first pass, land a phrase on the second and miss the pocket on the third. I wanted them to keep going without stopping to rewind, so the same section of the beat comes back around automatically.",
+          "The reel explores a way to keep the second take. Star it while the beat keeps playing. Later, the artist can hear exactly where the line came in without scrubbing through a train ride’s worth of recordings.",
         ],
       },
       {
-        heading: "User generates lyrics based on the loop",
+        heading: "Let a mumble become a rough draft",
         navLabel: "Generate lyrics",
         body: [
-          "Once a take is recorded, the app turns the loop into temporary generated lyric suggestions, letting the artist stay in the flow of making music instead of stopping to write.",
-          "They can view rhyming options and alternate lines from the AI, then tweak or record again using those as a starting point.",
+          "A full verse from a prompt would force the artist to fit their delivery around someone else’s words. I put generation after recording so the artist sets the cadence first. The draft gives them something to sing against on the next pass.",
         ],
       },
       {
-        heading: "User adjusts generative lyrics",
+        heading: "Change a rhyme without losing the take",
         navLabel: "Adjust & refine",
         body: [
-          "From there, the artist keeps shaping the take: swapping in a different rhyme, rerecording a line, or building on a suggestion until it feels like theirs, not the AI's.",
+          "In Playground, switching the rhyme pattern highlights which words would change. The artist can try different endings over the same loop and keep the first recording. The goal for a studio session is a starting point. Bring the delivery you liked, the beat it sits on and a lyric draft with room to change.",
         ],
       },
       {
         heading: "What I took away",
         navLabel: "Reflection",
         body: [
-          "The whole system is tuned for rapid iteration over perfection, so people could tell which takes “felt right” without re-listening to everything from scratch, and revisit past versions without second-guessing.",
-          "“Designing in theory never works.” By limiting where and how AI intervened, the product actually felt more creative, not less. And because nothing in the system felt permanent, people were more willing to experiment. Reversibility did more for creative confidence than any feature did.",
+          "We presented the five-day prototype to designers from Apple, Notion, Meta, Google Creative Lab and Figma. The question I’d test next is what happens a week after someone records a take.",
+          "I’d ask artists to find an idea they saved on the move and build a second take. I’d compare time to resume against their usual voice memo and notes setup, and check whether they could recover the original after trying a new line.",
         ],
       },
     ],
   },
   {
     slug: "notability",
-    title: "Collaborative Notetaking, Classrooms",
+    title: "How can a teacher spot mistakes while everyone writes at once?",
     company: "Notability / Ginger Labs",
     blurb:
-      "Rethinking Notability as a shared classroom workspace, not just a place to take notes alone.",
+      "Notability Classrooms is a proposal for schools. Students work on one live page. AI flags a possible mistake privately, and the teacher decides whether to turn it into a question for everyone.",
     timeframe: "Fall 2025",
     team: "Ashley Kwak, Angela Luo, Mindy Tsai, Maple Leung",
     role: "Product Management, Interaction Design, Prototyping",
-    tags: ["Product Management", "Interaction Design"],
+    tags: ["Product Management", "Interaction Design", "AI"],
     nda: true,
-    cover: "/media/home/notability.jpg",
+    cover: "/media/notability/mark.jpg",
+    coverReel: "/media/notability/mark.mp4",
     media: [
       {
         kind: "image",
         src: "/media/notability/mockup.jpg",
         caption:
-          "One of the only visuals I can share publicly. The rest is under NDA.",
-        after: "The opportunity",
+          "The original assignment workspace. The classroom demo is a separate reconstruction using a fictional lesson.",
+        after: "What would a school pay for?",
       },
     ],
     sections: [
       {
-        heading: "The problem",
+        navLabel: "The buyer",
+        heading: "What would a school pay for?",
         body: [
-          "Learning is social, notes are not. Notetaking tools are designed for individual use, even though learning in classrooms is collaborative and guided, which leaves teachers without visibility into student thinking, and students without shared understanding.",
+          "A student can choose Notability to keep a semester of notes together. A school buying it for every teacher and student needs a reason to use it together, during the lesson.",
+          "My bet was that the notebook could help a teacher notice when to pause. A shared whiteboard makes everyone’s work visible. The teacher still has to scan every corner while explaining the next step.",
         ],
       },
       {
-        heading: "The opportunity",
+        navLabel: "Shared notes",
+        heading: "Start with one problem on one live page",
         body: [
-          "Notes as a shared classroom workspace: Notability could become the central learning surface of the classroom by enabling shared, real-time interaction, where teachers can guide learning and students can build understanding together.",
-          "AI represents a fundamental shift here: from tools that store information to systems that understand and respond to learning, surfacing patterns, highlighting gaps in understanding, and adapting content in real time.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "handshake",
-    title: "Insights for Student Projects",
-    company: "Handshake",
-    blurb:
-      "Moving recruitment beyond resumes, helping employers see how students actually think, build, and grow.",
-    timeframe: "Spring 2025",
-    team: "Aashna Patel, Ashley Canizalez, Grace Zhang, Madison Lee",
-    role: "Product Design, Prototyping, UXR",
-    tags: ["Product Design", "UXR", "Prototyping"],
-    nda: true,
-    cover: "/media/home/handshake.jpg",
-    heroImage: "/media/handshake/wordmark.jpg",
-    sections: [
-      {
-        heading: "The problem",
-        body: [
-          "Recruitment relies too heavily on titles and bullet points. Current profiles flatten students into roles and lists, even though employers increasingly care about growth, collaboration, and real problem-solving.",
+          "In this example, Ms. Lee opens an algebra exercise. Maya expands the expression, Noah draws it as an area model and Iris checks each term. They can see one another’s work as they write.",
+          "I’d limit the first release to a teacher starting a shared page, students joining and writing, and the teacher addressing everyone. Personal notebooks stay outside the session. A school could try this in one lesson without moving its assignments or grading system.",
         ],
       },
       {
-        heading: "The opportunity",
+        navLabel: "The mistake",
+        heading: "Maya writes 3(x + 2) = 3x + 2. Who gets interrupted?",
         body: [
-          "Handshake can redefine how young talent is understood through projects, moving beyond static resumes to highlight how students learn, build, and contribute.",
+          "The last 2 should be 6. Correct it automatically and Maya can copy the answer without understanding why. Flag the error publicly and the tool singles her out in front of her peers.",
+          "I owned the interaction between detection and feedback. I chose a private suggestion for Ms. Lee. It points to the line, explains what might be wrong and offers a question she can ask while everyone is still working.",
+        ],
+      },
+      {
+        navLabel: "Teacher controls",
+        heading: "Give the teacher the final edit",
+        body: [
+          "A half-written equation can look like a mistake. I’d wait for a pause in writing, group repeated alerts about the same step and let the teacher dismiss a suggestion without changing the board.",
+          "The trade-off is attention. Every alert competes with teaching. A teacher should be able to check the reasoning and see exactly what will go public in one glance.",
+        ],
+      },
+      {
+        navLabel: "Try the lesson",
+        classroom: true,
+        heading: "Can one private hint help the whole class?",
+        body: [
+          "Take Ms. Lee’s seat. Change the question, send it to everyone or let the class keep working. Only the question gets posted. Students make the corrections themselves.",
+        ],
+      },
+      {
+        navLabel: "Pilot plan",
+        heading: "Would a teacher open it again next week?",
+        body: [
+          "I’d pilot the same type of exercise with and without private suggestions. I’d track how often teachers catch a misconception before moving on, then give students a fresh problem to solve independently. Fixing one shared page tells us little about what stuck.",
+          "For the school, I’d look at how many teachers start another session without prompting. I’d also review false alerts, dismissals and interruptions. If the board gets used but the hints are mostly noise, I’d narrow detection before asking a school to expand.",
         ],
       },
     ],
   },
   {
     slug: "digital-pool",
-    title: "Design System, Components",
+    title: "A design system for 45,000+ pool tournaments",
     company: "Digital Pool",
     blurb:
-      "Standardizing a fragmented design system across iOS and web, starting with the platform's most reused component.",
+      "Players need to tell a $28 entry fee from $67 in added prize money at a glance. My job was to decide where designers needed flexibility and which details every tournament listing had to protect across iOS and web.",
     timeframe: "Summer 2024",
     team: "Piper Yu, Alexis Gu, Emily Tsai, Christopher Clark, 2 frontend developers",
     role: "Visual Design, Design Systems",
     tags: ["Design Systems", "Visual Design"],
-    cover: "/media/home/digital-pool.jpg",
-    heroImage: "/media/digital-pool/hero-phones.jpg",
-    media: [
-      {
-        kind: "image",
-        src: "/media/digital-pool/typography.jpg",
-        caption: "Standardizing type across iOS and web.",
-        after: "The problem",
-      },
-      {
-        kind: "image",
-        src: "/media/digital-pool/color-system.jpg",
-        caption: "A unified color system for a growing platform.",
-        after: "The problem",
-      },
-      {
-        kind: "image",
-        src: "/media/digital-pool/tournament-card.jpg",
-        caption: "Tournament card iterations, solving for height and data variance.",
-        after: "Where I focused: the tournament card",
-      },
-      {
-        kind: "image",
-        src: "/media/digital-pool/component-map.jpg",
-        caption: "Mapping components to how they're actually used across the platform.",
-        after: "Where I focused: the tournament card",
-      },
-    ],
+    cover: "/media/digital-pool/components.jpg",
+    coverReel: "/media/digital-pool/components.mp4",
     sections: [
       {
-        heading: "The problem",
+        navLabel: "The brief",
+        poolExample: "screens",
+        heading: "You have $30 and want to play 9-ball tonight.",
         body: [
-          "Digital Pool's design system wasn't cohesive. The task: standardize typography and create reusable components across iOS and web.",
+          "You can filter for 9-ball. You still need to check the fee, the start time and how far you’ll have to drive. If each listing puts those details somewhere different, every tournament becomes a fresh search.",
+          "With two frontend developers covering iOS and web, I started with the parts players use together most often in that search. The filters narrow the field. The cards make the remaining events easy to compare.",
         ],
       },
       {
-        heading: "Where I focused: the tournament card",
-        navLabel: "Focus",
+        navLabel: "Tournament card",
+        poolExample: "list",
+        heading: "Keep the money in the same place",
         body: [
-          "The tournament card was by far the most reused component on Digital Pool's platform, which made it a high priority to explore how it could function at scale and accommodate a wide range of data and data types.",
-          "Two problems kept showing up: it was too tall to scale across many tournaments, and it broke under real data and content variation.",
+          "The $25 event is mixed. The $28 event is 9-ball. I put the game first, then labeled both dollar amounts in the same row so players can scan straight down the list. The venue and date line up underneath.",
+          "Organizers still get room for a recognizable poster. Giving the image a fixed share of the card protects the space players need for the details.",
         ],
       },
       {
-        heading: "Outcome",
+        navLabel: "Variant decisions",
+        poolExample: "variants",
+        heading: "Would I add a card for events with no prize?",
         body: [
-          "A consistent visual foundation for a growing platform with 45,000+ tournaments: unified components and styles across the platform, making the product easier to use and easier to build.",
+          "I’d decline that request. A second card would let a designer close up the space, but it would also ask them to decide what an empty field means. Only the organizer knows whether there’s no added money or the amount is still pending.",
+          "Instead, I’d make the amount optional and keep the layout rules shared. Hide the divider when the amount is unknown. Show $0 when the organizer enters zero. A long title can wrap, but the entry fee always gets a label.",
+        ],
+      },
+      {
+        navLabel: "Accessibility",
+        poolExample: "resize",
+        heading: "What should give way when the text gets bigger?",
+        body: [
+          "The strongest argument for a compact card is comparison. Seeing two events together saves a player from having to remember the price of the first one. But a fixed height forces a choice when someone enlarges the text. Shrink the type, cut off details or let the card grow.",
+          "I’d give up the extra listing on screen. In this example the poster moves out of the way first, then the facts stack. Designers can choose the image, but they can’t shrink the entry fee or hide the start time to make the card fit.",
+        ],
+      },
+      {
+        navLabel: "Shared styles",
+        poolExample: "roles",
+        heading: "A muted label can still carry the deciding detail",
+        body: [
+          "I organized the palette around light and dark surfaces and explored separate type scales for headlines and body text. The harder question was how much freedom to leave at the point of use.",
+          "A designer might want the venue to fade into the background so the event title stands out. For a player deciding whether they can get there by 11, that address matters as much as the price. I’d give designers a tested text and background pairing and use weight and spacing to separate the two.",
+        ],
+      },
+      {
+        navLabel: "Interaction states",
+        poolExample: "formats",
+        heading: "A third checkbox state is worth the extra work",
+        body: [
+          "Clear 9-ball and leave every other game selected. A check beside “All Tournaments” would promise too much. An empty box would suggest the filter is off. Here the dash communicates a real choice a player made, so it earns a place in the system.",
+          "I’d let designers pick the games and their order. The group determines the parent state from the selection. That keeps a designer from setting a checkmark that contradicts the list, and lets the same control expose a mixed state to assistive technology.",
+        ],
+      },
+      {
+        navLabel: "Handoff",
+        heading: "One complete search on both platforms",
+        body: [
+          "I’d approve a new variant when the player needs to understand something different or take a different action. Before extending the library, I’d ask both developers to run the same search with the same events on iOS and web.",
+        ],
+        kind: "insights",
+        cards: [
+          { title: "Check parity", body: "Try long titles and missing payouts with enlarged text. Navigate with a keyboard and listen for the fee, date and mixed selection state with a screen reader." },
+          { title: "Test the $30 decision", body: "Ask players to find an eligible 9-ball event in the old and new lists. Compare time to a correct choice and count fee mix-ups." },
+          { title: "Check reuse", body: "Try the controls on a second screen. Track which ones work unchanged and investigate each exception before adding a variant." },
         ],
       },
     ],

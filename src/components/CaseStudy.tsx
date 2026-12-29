@@ -1,18 +1,20 @@
+import { ClassBoard, PunchIn } from "./ProductDemos";
 import Image from "next/image";
-import Link from "next/link";
 import { CaseStudyNav } from "@/components/CaseStudyNav";
+import { CaseVideo } from "@/components/CaseVideo";
+import { PoolExamples } from "@/components/PoolExamples";
 import { FadeIn } from "@/components/FadeIn";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { WalkthroughEmbed } from "@/components/WalkthroughEmbed";
 import { profile } from "@/lib/profile";
-import { projects, type Project, type ProjectMedia } from "@/lib/projects";
+import { type Project, type ProjectMedia } from "@/lib/projects";
 
 function sectionId(index: number) {
   return `section-${index}`;
 }
 
 // The one small-caps "label" treatment used everywhere — meta labels,
-// before/after chips, next-project eyebrow, media captions' context tag.
+// before/after chips, media captions' context tag.
 // Previously each of these had picked a slightly different tracking value;
 // consolidated to one so the case study reads as one consistent system.
 const EYEBROW = "font-grotesk text-[11px] uppercase tracking-[0.14em] text-subtle";
@@ -80,11 +82,11 @@ function ContextMedia({ item }: { item: ProjectMedia }) {
   return (
     <FadeIn>
       <div className="mt-2 mb-8">
-        <video
+        <CaseVideo
           className="w-full rounded-2xl"
+          controls
           src={item.src}
           poster={item.poster}
-          autoPlay
           loop
           muted
           playsInline
@@ -200,9 +202,9 @@ function StateShift({ before, after }: { before: string; after: string }) {
 }
 
 export function CaseStudy({ project }: { project: Project }) {
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
-  const hero = project.heroImage ?? project.cover;
+  const stitch = project.slug === "stitch-ai";
+  const hero = stitch ? "/media/stitch-ai/highlight.jpg" : project.heroImage ?? project.cover;
+  const reel = stitch ? "/media/stitch-ai/highlight.mp4" : project.coverReel;
 
   const navItems = project.sections
     .map((s, i) => {
@@ -212,57 +214,34 @@ export function CaseStudy({ project }: { project: Project }) {
     .filter((item): item is { id: string; label: string } => item !== null);
 
   return (
-    <div className="flex flex-col">
+    <div className="study">
+      <header className="study-lead">
+        <div>
+          <p className={EYEBROW}>{project.company}</p>
+          <h1>{project.title}</h1>
+          <p className="study-pitch">{project.blurb}</p>
+        </div>
+        <div className="study-hero" data-project={project.slug}>
+          {project.slug === "claude-lenses" && reel ? (
+            <CaseVideo className="cover-reel story" src={reel} poster={hero}
+              muted playsInline controls loop aria-label="Anthropic, Claude Lenses concept highlight reel" />
+          ) : reel ? (
+            <>
+              <CaseVideo className="cover-reel story" src={reel} poster={hero}
+                muted playsInline loop aria-label={project.company + " highlight reel"} />
+              <CaseVideo className="cover-reel story mobile-story" src={reel.replace(".mp4", "-mobile.mp4")}
+                poster={hero.replace(".jpg", "-mobile.jpg")} muted playsInline loop
+                aria-label={project.company + " highlight reel"} />
+            </>
+          ) : (
+            <Image src={hero} alt="" fill sizes="100vw" priority className="object-cover" />
+          )}
+        </div>
+      </header>
       <CaseStudyNav items={navItems} />
-      <div className="relative h-44 w-full overflow-hidden sm:h-56">
-        <Image
-          src={hero}
-          alt={project.title}
-          fill
-          sizes="100vw"
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
-        <Link
-          href="/"
-          aria-label="Back"
-          className="absolute left-6 top-20 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-background/40 text-foreground backdrop-blur-md transition-colors hover:bg-background/60 sm:left-8 sm:top-24"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M19 12H5" />
-            <path d="M12 19l-7-7 7-7" />
-          </svg>
-        </Link>
-      </div>
-
-      <div className="mx-auto w-full max-w-2xl px-6 pb-24 pt-8">
-        <FadeIn delay={0.06}>
-          <p className={`mt-6 ${EYEBROW}`}>{project.company}</p>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <h1 className="mt-3 max-w-2xl font-grotesk text-[clamp(1.6rem,4vw,2.3rem)] font-semibold leading-tight text-foreground">
-            {project.title}
-          </h1>
-        </FadeIn>
-        <FadeIn delay={0.13}>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-            {project.blurb}
-          </p>
-        </FadeIn>
-
+      <div className="study-content min-w-0 px-6 pb-24">
         <FadeIn delay={0.16}>
-          <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
             <MetaItem label="Timeframe" value={project.timeframe} />
             <MetaItem label="Role" value={project.role} />
             <MetaItem label="Team" value={project.team} />
@@ -274,9 +253,8 @@ export function CaseStudy({ project }: { project: Project }) {
           <FadeIn delay={0.18}>
             <div className="mt-8 flex flex-col gap-2">
               <p className="text-[13px] leading-relaxed text-muted">
-                I&rsquo;ve signed an NDA on this project, so the process and
-                outcomes aren&rsquo;t fully public. Happy to walk through it
-                directly.
+                I’m sharing a reconstruction of the product decisions. Internal
+                research and results are covered by an NDA.
               </p>
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(
@@ -314,7 +292,7 @@ export function CaseStudy({ project }: { project: Project }) {
                           {section.body.map((paragraph, j) => (
                             <p
                               key={j}
-                              className="text-[14px] leading-relaxed text-muted"
+                              className="text-[16px] leading-relaxed text-muted"
                             >
                               {paragraph}
                             </p>
@@ -335,6 +313,9 @@ export function CaseStudy({ project }: { project: Project }) {
                     </div>
                   </FadeIn>
                 )}
+                {section.classroom && <ClassBoard />}
+                {section.recording && <PunchIn />}
+                {section.poolExample && <PoolExamples example={section.poolExample} />}
                 {matchingMedia.length > 0 && (
                   <MediaGroup items={matchingMedia} />
                 )}
@@ -342,23 +323,6 @@ export function CaseStudy({ project }: { project: Project }) {
             );
           })}
         </div>
-
-        <FadeIn delay={0.1}>
-          <Link
-            href={`/work/${next.slug}`}
-            className="group mt-6 flex items-center justify-between border-t border-border pt-6"
-          >
-            <div>
-              <p className={EYEBROW}>Next project</p>
-              <p className="mt-1 font-grotesk text-[15px] font-medium text-foreground">
-                {next.title}
-              </p>
-            </div>
-            <span className="text-subtle transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </Link>
-        </FadeIn>
       </div>
     </div>
   );
