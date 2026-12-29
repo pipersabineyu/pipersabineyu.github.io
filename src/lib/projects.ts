@@ -269,7 +269,7 @@ export const projects: Project[] = [
     tools: "Figma, Claude, Playground, VSCode, Git",
     tags: ["Product Management", "Growth"],
     cover: "/media/home/self-serve-email-imports.jpg",
-    coverHtml: "/media/self-serve-email-imports/walkthrough.html",
+
     // Avi Richards, https://unsplash.com/photos/PfUH_AuFE_0
     heroImage: "/media/self-serve-email-imports/artist-studio.jpg",
     media: [

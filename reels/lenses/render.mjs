@@ -9,7 +9,8 @@ const require = createRequire(import.meta.url)
 const {chromium}=require(process.env.PLAYWRIGHT_PATH || 'playwright')
 const ff = process.env.FFMPEG_PATH || 'ffmpeg'
 const dir='public/media/claude-lenses'
-const build='build/lenses'
+const mobile=process.argv.includes('--mobile')
+const build=mobile?'build/lenses/mobile':'build/lenses'
 // Short, damped contact noises. The spring return is softer than the downstroke.
 function foley(){
   const rate=48000, samples=new Float32Array(25*rate)
@@ -39,7 +40,7 @@ try {
   page.on('pageerror',console.error)
   const stills=process.argv.includes('--stills')
   if(stills)await page.evaluate(url=>{window.photos=[url]},'data:image/png;base64,'+fs.readFileSync('reels/lenses/studio.png').toString('base64'))
-  await page.addScriptTag({type:'module',content:['src/lib/margin','reels/lenses/model',stills?'reels/lenses/stills':'reels/lenses/motion'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')})
+  await page.addScriptTag({type:'module',content:['src/lib/margin','reels/lenses/model',stills?'reels/lenses/stills':'reels/lenses/motion',...(mobile?['reels/lenses/portrait']:[])].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')})
   await page.waitForFunction(()=>typeof window.render==='function')
   const get=async f=>Buffer.from(await page.evaluate(i=>window.render(i),f),'base64')
   if(stills){
@@ -57,7 +58,7 @@ try {
     const proc=spawn(ff,['-y','-v','error','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0',
       '-f','f32le','-ar','48000','-ac','1','-i',build+'/contacts.f32',
       ...audio,'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','13','-movflags','+faststart',build+'/Claude-Lenses-master.mp4',
-      ...audio,'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','20','-movflags','+faststart',dir+'/highlight.mp4'],
+      ...audio,'-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','20','-movflags','+faststart',dir+(mobile?'/highlight-mobile.mp4':'/highlight.mp4')],
       {stdio:['pipe','inherit','inherit'],windowsHide:true})
     const done=once(proc,'exit')
     // Hold still compositions without re-rasterizing the materials.
@@ -65,7 +66,7 @@ try {
     const holds=[[27,65],[115,121],[152,190],[253,317],[335,368],[498,498],[516,567],[622,697],[698,720],[744,749]]
     for(let i=0;i<750;i++){
       if(!holds.some(([start,end])=>i>start&&i<=end))frame=await get(i)
-      if(i===30)await sharp(frame).webp({quality:94}).toFile(dir+'/poster.webp')
+      if(i===30)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
       if(i===0)fs.writeFileSync(build+'/opening.jpg',frame)
       if(i===749&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
       if(!proc.stdin.write(frame))await once(proc.stdin,'drain')

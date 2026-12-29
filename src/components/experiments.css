@@ -355,3 +355,9 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 [data-app=analysis],[data-app=test] {--frame:1/1.03;--focus:scale(1.11)}
 [data-form=desktop] .demo-pointer {width:5.5cqw}
 @media(prefers-reduced-motion:reduce){.demo-camera[data-focus]{transition:none}}
+@media (max-width:700px) {
+  .experiments .filters { gap:2px; justify-content:space-between; margin-bottom:18px }
+  .experiments .filters button { min-height:44px; padding:6px 1.6vw; min-width:36px; font-size:clamp(11px,3.25vw,14px) }
+  .collection .replay-demo::before { content:""; position:absolute; inset:-7px; border-radius:50% }
+  .collection h2 { font-size:min(14px,4.55cqw) }
+}

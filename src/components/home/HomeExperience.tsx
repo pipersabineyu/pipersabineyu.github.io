@@ -47,10 +47,8 @@ export function HomeExperience() {
                 {coverReel && (
                   <>
                     <CaseVideo className="story" src={coverReel} poster={cover} loop muted playsInline aria-hidden="true" />
-                    {slug !== "claude-lenses" && (
-                      <CaseVideo className="story mobile-story" src={coverReel.replace(".mp4", "-mobile.mp4")}
-                        poster={cover.replace(".jpg", "-mobile.jpg")} loop muted playsInline aria-hidden="true" />
-                    )}
+                    <CaseVideo className="story mobile-story" src={coverReel.replace(".mp4", "-mobile.mp4")}
+                      poster={cover.replace(/\.(jpg|webp)$/, "-mobile.$1")} loop muted playsInline aria-hidden="true" />
                   </>
                 )}
                 {framing === "story" && (
