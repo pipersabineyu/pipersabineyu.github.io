@@ -184,35 +184,6 @@ function collection(t){
  })
  mid('Illustrative authors and methods',2*Y-54,32,'#c4bcae')
 }
-function device(t){
- const p=ramp(t,25.43,26.79),q=ramp(t,25.63,26.06),s=ramp(t,27,27.36)
- const sent=reveal(t,29.08,.36),note=ramp(t,27.76,28.92)
- const y=phone?655:540, x=phone?468:1320
- box(0,0,X*2,Y*2,0,gradient(0,0,2*X,2*Y,'#e1d2bd','#f8f4ed','#bfae98'))
- const scale=dim(1.21,1.16),yaw=.48-.39*p
- const zoom=scale*(dim(6.9,6.3)/scale)**(1-p)
- wrap(()=>{
-  // Anchor the dial in screen space as the camera pulls out.
-  const anchor=x+scale*(-256*Math.cos(.09)+41*Math.sin(.09))
-  c.translate(X+(anchor-X)*p,Y+(y-Y)*p)
-  c.scale(zoom,zoom)
-  c.translate(256*Math.cos(yaw)-41*Math.sin(yaw),0)
-  c.shadowBlur=48;c.shadowColor='#35190670';c.shadowOffsetY=32;c.shadowOffsetX=18
-  box(-268,-326,536,650,35,'#624c3f');c.shadowColor='transparent'
-  margin(c,{yaw,pitch:.09,angle:(q+s)*Math.PI*.4,lens:s>=.5?0:q>=.5?1:2,progress:1-Math.sin(Math.PI*(s||q))**2,note})
- })
- appear((1-ramp(t,25.45,25.82))*reveal(t,24.69),()=>{box(0,Y-79,X*2,158,0,"#221f1bdd");mid("See your work differently.",Y+24,dim(86,64),paper)})
- // Keep the labels outside the device until the camera clears the bezel.
- appear(ramp(t,phone?26.57:26.25,26.96),()=>{
-  const xx=phone?X:438
-  title('Margin',xx,phone?124:412,dim(138,106))
-  text('Optional e-paper companion',xx,phone?194:495,43,grey,500,'center')
-  const caption=(str,opacity)=>appear(opacity,()=>text(str,xx,phone?1155:640,dim(52,48),ink,500,'center'))
-  caption('Turn to switch lenses.',1-ramp(t,27.44,27.65))
-  caption('Write in the margin.',ramp(t,27.65,27.86)*(1-ramp(t,28.91,29.08)))
-  caption('Note sent to Claude ✓',sent)
- })
-}
 function across(t,j){
  const i=[0,3,4,1][j]
  const p=reveal(t,24.7+j*.95,.35)
@@ -234,7 +205,7 @@ const outgoing=document.createElement('canvas')
 outgoing.width=X*2;outgoing.height=Y*2
 const buffer=outgoing.getContext('2d',{alpha:false})
 function lockup(t){
- const p=reveal(t,37.12,.52)
+ const p=reveal(t,31.72,.52)
  appear(p,()=>{
   names.forEach((_,i)=>symbol(X+(i-2)*131,Y-130,i,51,p))
   brand(Y+64,dim(1.39,.98),p)
@@ -253,10 +224,9 @@ const shots=[
  [0,0,sheets],[5.72,.19,architecture],[10.65,.23,intro],
  [13,.17,documentReview],[20.9,.18,collection],
  ...[0,1,2,3].map(j=>[24.7+.95*j,j?.107:.16,t=>across(t,j)]),
- [28.5,.16,t=>device(t-3.8)],
- [33.9,.19,t=>words(['AI democratized','creation.'],Y,dim(119,84),ink,reveal(t,33.86,.39))],
- [35.65,.14,t=>words(['Claude Lenses','democratizes expertise.'],Y,dim(119,84),clay,reveal(t,35.6,.4))],
- [37.16,.16,lockup]
+ [28.5,.19,t=>words(['AI democratized','creation.'],Y,dim(119,84),ink,reveal(t,28.46,.39))],
+ [30.25,.14,t=>words(['Claude Lenses','democratizes expertise.'],Y,dim(119,84),clay,reveal(t,30.2,.4))],
+ [31.76,.16,lockup]
 ]
 function shot(draw,t){
  c.reset();box(0,0,2*X,2*Y,0,paper);draw(t)
@@ -273,7 +243,7 @@ window.render=f=>{
    c.translate(X,Y-338*lift)
    c.scale(1-.42*lift,1-.42*lift)
    c.translate(-X,-Y)
-   lockup(38.8)
+   lockup(33.4)
   }),t)
   buffer.drawImage(canvas,0,0)
  }

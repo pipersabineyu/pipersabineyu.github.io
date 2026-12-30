@@ -13,12 +13,11 @@
 .lenses p+p{margin-top:16px}
 .lenses p a{text-decoration:underline;text-underline-offset:3px;color:var(--rust)}
 .lenses img{width:100%;height:auto}
-.lenses section>img,.lens-demo,.lens-pair,.lens-directions,.lenses dl,.lens-reveal,.lens-conflict,.lens-view,.lenses ol{margin-block:28px}
+.lenses section>img,.lens-demo,.lens-pair,.lens-directions,.lenses dl,.lens-reveal,.lens-conflict,.lenses ol{margin-block:28px}
 .lenses dl>div,.lens-pair,.lens-directions,.lens-picks,.lens-conflict{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lenses dl>div{grid-template-columns:1fr 2.25fr;border-top:1px solid #ddd7ce;padding:15px 0;font-size:16px}
 .lenses dt,.lenses li strong{font-weight:580}
-.lens-directions{grid-template-columns:repeat(3,minmax(0,1fr))}
-.lens-directions svg,.lens-art,.lens-reveal,.lens-conflict,.lens-view,.lens-demo{background:var(--parch);color:var(--lead)}
+.lens-directions svg,.lens-art,.lens-reveal,.lens-conflict,.lens-demo{background:var(--parch);color:var(--lead)}
 .lens-directions figure:nth-child(2) svg{background:#edc7aa}
 .lenses figcaption{margin-top:7px}
 .lens-art{display:grid;place-items:center;aspect-ratio:1.9;font:clamp(20px,3vw,39px) Georgia}
@@ -36,7 +35,7 @@
 .lenses li h3{margin:0 0 6px}
 .lenses li p{margin-top:8px}
 .lenses button,.lenses summary{cursor:pointer}
-.lens-demo,.lens-view{padding:14px;font-size:14px}
+.lens-demo{padding:14px;font-size:14px}
 .lens-picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .lens-picks button{font-size:12px;min-width:0;padding:8px 0 12px;border-bottom:2px solid transparent}
 .lens-picks svg{width:66px;max-width:100%;margin:auto}
@@ -51,17 +50,6 @@
 .lens-note .lens-caption{margin:4px 0 20px}
 .lens-edit{border-top:1px solid #e5ded3;margin-top:16px;padding-top:14px}
 .lens-pin{min-height:44px;margin-top:14px;text-decoration:underline;text-underline-offset:4px}
-.lens-view .lens-caption{text-align:center;margin-top:8px}
-.lens-stage{position:relative}
-.lens-stage canvas{width:100%;display:block;touch-action:pan-y pinch-zoom;cursor:grab;filter:drop-shadow(6px 11px 9px #34230c33)}
-.lens-stage canvas:active{cursor:grabbing}
-.lens-knob{position:absolute;transform:translate(-50%,-50%);width:max(6%,38px);aspect-ratio:1;border-radius:50%}
-.lens-knob:hover{outline:2px dotted var(--rust)}
-
-
-.lens-spin{position:absolute;bottom:7px;right:7px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fffdf9;color:#463f35;box-shadow:0 2px 9px #332a1815;transition:opacity .2s,background .2s}
-.lens-spin:hover,.lens-spin:focus-visible{background:#29251f;color:white}
-@media(hover:hover) and (pointer:fine){.lens-view:not(:hover):not(:focus-within) .lens-spin{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
  .lens-note{animation:lens-appear .25s ease-out}
  .lens-mark{animation:lens-ink .32s ease-out}
@@ -74,7 +62,7 @@
 @media(max-width:740px){
  .lens-picks{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
  .lens-picks svg{width:42px}
- .lens-demo,.lens-view{padding:9px}
+ .lens-demo{padding:9px}
  .lenses dl>div{grid-template-columns:1fr;gap:5px}
  .lens-conflict{grid-template-columns:1fr;gap:6px}
  .lenses section{margin-top:64px}

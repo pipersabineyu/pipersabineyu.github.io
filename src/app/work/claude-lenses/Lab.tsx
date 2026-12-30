@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { colors, names, margin, lines, targets, tests, bylines, queries } from "@/lib/margin";
+import { useState } from "react";
+import { colors, names, lines, targets, tests, bylines } from "@/lib/lenses";
 
 // Illustrative authors and methods. The draft stays fixed during comparison.
 const criteria = [
@@ -37,59 +37,3 @@ export function Review(){
   {pin===focus&&<p role="status">Choose another lens above to compare notes.</p>}
  </div>
 }
-
-export function Viewer(){
- const canvas=useRef<HTMLCanvasElement>(null),dial=useRef<HTMLButtonElement>(null);
- const drag=useRef<number[]>([]);
- const [[yaw,pitch],pose]=useState<number[]>([.32,.12]);
- const spin=useRef(0);
- useEffect(()=>()=>cancelAnimationFrame(spin.current),[]);
- function turnView(){
-  cancelAnimationFrame(spin.current);
-  const start=performance.now();
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function step(now:number){
-   const t=reduced?1:Math.max(0,Math.min(1,(now-start)/500));
-   pose([yaw+Math.PI/4*(1-Math.cos(t*Math.PI)),pitch]);
-   if(t<1)spin.current=requestAnimationFrame(step);
-  }
-  spin.current=requestAnimationFrame(step);
- }
- const [turn,rotate]=useState(0);
- const prev=useRef(0);
- const lens=turn%names.length;
- useEffect(()=>{
-  const c=canvas.current!.getContext("2d")!,btn=dial.current!;
-  const start=performance.now();
-  const animate=prev.current!==turn&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let frame=0;
-  function draw(){
-   const p=animate?Math.min(1,(performance.now()-start)/320):1;
-   c.clearRect(0,0,1400,980);
-   const point=margin(c,{x:700,y:490,size:1.1,yaw,pitch,lens,angle:(turn-1+p)*2*Math.PI/names.length,progress:p});
-   btn.hidden=Math.cos(yaw)<.23;
-   btn.style.left=point.x/14+"%";btn.style.top=point.y/9.8+"%";
-   if(p<1)frame=requestAnimationFrame(draw);
-   else prev.current=turn;
-  }
-  draw();return ()=>cancelAnimationFrame(frame);
- },[yaw,pitch,turn,lens]);
- const next=()=>{if(Math.cos(yaw)<.23)pose([.32,.12]);rotate(t=>t+1)};
- return <div className="lens-view">
-  <div className="lens-stage">
-   <canvas width={1400} height={980} aria-label="Margin tablet. Drag to rotate." ref={canvas}
-    onPointerDown={e=>{cancelAnimationFrame(spin.current);e.currentTarget.setPointerCapture(e.pointerId);drag.current=[e.clientX,e.clientY,yaw,pitch]}}
-    onPointerMove={e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;
-      const [x,y,a,b]=drag.current;pose([a+(e.clientX-x)*.014,e.pointerType==="touch"?b:Math.min(1.3,Math.max(-1.3,b-(e.clientY-y)*.012))])}}/>
-   <button ref={dial} aria-label="Turn physical dial" className="lens-knob" onClick={next}/>
-   <button className="lens-spin" aria-label="Rotate Margin" title="Rotate Margin" onClick={turnView}>
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-     <path d="M8 17C4.5 16.3 2 14.4 2 12c0-3 4.5-5.5 10-5.5S22 9 22 12c0 2.7-3.7 5-8.8 5.5M16 14l-3.5 3.5L16 21"/>
-    </svg>
-   </button>
-  </div>
-  <div className="lens-caption" aria-live="polite">@{names[lens]} · {queries[lens]}</div>
- </div>
-}
-
-

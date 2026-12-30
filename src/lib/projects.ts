@@ -81,7 +81,7 @@ export const projects: Project[] = [
     role: "AI Product Manager",
     team: "Piper Yu",
     tools: "Codex, TypeScript, React, Playwright",
-    tags: ["0-to-1 Product Strategy", "Interaction Design", "AI & Hardware", "Product Experimentation"],
+    tags: ["0-to-1 Product Strategy", "Interaction Design", "AI Review Tools", "Product Experimentation"],
     cover: "/media/claude-lenses/poster.webp",
     coverReel: "/media/claude-lenses/highlight.mp4",
     sections: [],

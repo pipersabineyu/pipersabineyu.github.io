@@ -1,4 +1,4 @@
-// Canvas utilities for the film. Geometry lives in src/lib/margin.js.
+// Canvas utilities for the film.
 
 const W=1920, H=1080, tau=2*Math.PI
 const paper='#f6f3eb', ink='#24221e', clay='#b84f2d'

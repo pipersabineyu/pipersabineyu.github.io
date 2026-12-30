@@ -1,0 +1,6 @@
+export const names=['Evidence','Strategy','Finance','Clarity','Feasibility']
+export const colors=['#32569a','#a34022','#316049','#70408a','#894060']
+export const bylines=['Maya Chen · Research','Leo Park · Product','Ada Bell · Economics','Eli Noor · Editorial','Jo Cruz · Engineering']
+export const tests=['Purchase intent','First customer','Break-even price','Specific language','Capacity check']
+export const lines=['We target professionals.','Customers will pay $99 a month.','We launch soon.','Support will scale globally.']
+export const targets=[1,0,1,2,3]

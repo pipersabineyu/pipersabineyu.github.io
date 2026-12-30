@@ -3,7 +3,7 @@ export const profile = {
   title: "AI Product Builder",
   location: "San Francisco",
   heroBio:
-    "Explore Piper Yu’s work in AI product management and design, from building study tools at AnswersAI to exploring expert review with Claude Lenses and Margin.",
+    "Explore Piper Yu’s work in AI product management and design, from building study tools at AnswersAI to exploring expert review with Claude Lenses.",
   acquisitionSource: "https://www.array.vc/portfolio/answersai",
   email: "piperyu@berkeley.edu",
   linkedin: "https://www.linkedin.com/in/pscy/",
