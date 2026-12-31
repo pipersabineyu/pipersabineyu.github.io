@@ -45,15 +45,7 @@ export function HomeExperience() {
             <div className="frame">
               <div className="scene" data-project={slug}>
                 {coverReel && (
-                  <>
-                    <CaseVideo className="story" src={coverReel} poster={cover} loop muted playsInline aria-hidden="true" />
-                    <CaseVideo className="story mobile-story" src={coverReel.replace(".mp4", "-mobile.mp4")}
-                      poster={cover.replace(/\.(jpg|webp)$/, "-mobile.$1")} loop muted playsInline aria-hidden="true" />
-                  </>
-                )}
-                {framing === "story" && (
-                  <CaseVideo className="story mobile-story" loop muted playsInline aria-hidden="true"
-                    poster={`/media/${slug}/highlight-mobile.jpg`} src={`/media/${slug}/highlight-mobile.mp4`} />
+                  <CaseVideo className="story" src={coverReel} poster={cover} loop muted playsInline aria-hidden="true" />
                 )}
                 {poster && <CaseVideo className={framing}
                   loop muted playsInline aria-hidden="true"

@@ -24,8 +24,7 @@ export default function Page(){
  return <article className="study lenses">
  <header id="overview" className="study-lead"><div><small>{project.company}</small><h1>{project.title}</h1><p className="study-pitch">{project.blurb}</p><small>Independent speculative concept · 2027</small></div>
  <div className="study-hero" data-project={project.slug}>
-  <CaseVideo className="cover-reel story" src={project.coverReel} poster={project.cover} muted playsInline controls loop aria-label="Claude Lenses, expert review methods applied to a launch draft"/>
-  <CaseVideo className="cover-reel story mobile-story" src="/media/claude-lenses/highlight-mobile.mp4" poster="/media/claude-lenses/poster-mobile.webp" muted playsInline controls loop aria-label="Claude Lenses, expert review methods applied to a launch draft"/>
+  <CaseVideo className="cover-reel" src={project.coverReel} poster={project.cover} muted playsInline controls loop aria-label="Claude Lenses, expert review methods applied to a launch draft"/>
  </div></header>
  <CaseStudyNav items={chapters}/>
  <div className="study-content">
