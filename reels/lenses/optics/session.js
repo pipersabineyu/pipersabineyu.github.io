@@ -137,7 +137,7 @@ function optic(x,y,r,i,p=0){
 function hinge(s){
  const arrive=smooth(cap((s+.79)/.79))
  const depart=smooth(cap(s/.46))
- const x=348+292*arrive-419*depart
+ const x=348+292*arrive-492*depart
  const y=340+20*arrive
  const r=38+18*arrive-21*depart
  const turn=smooth(cap((s+.79)/1.44))
@@ -147,8 +147,8 @@ function opening(s){
  // Words travel through one baseline mask. The question holds alone.
  if(s<4.55){
   const phrases=[
-   ['AI makes creating easy.',80,.27,.64,1.77,2.17,22],
-   ['But what are we missing?',87,1.89,2.34,3.99,4.34,0]
+   ["We're creating more than ever.",72,.27,.64,1.77,2.17,36],
+   ['Are we creating anything better?',77,1.89,2.34,3.99,4.34,0]
   ]
   for(const [words,size,a,b,d,e,inset] of phrases){
    if(s<a||s>=e)continue
@@ -165,8 +165,8 @@ function opening(s){
     })
    })
    if(!inset){
-    const x=start+c.measureText('But what are we ').width
-    const w=c.measureText('missing').width
+    const x=start+c.measureText('Are we creating anything ').width
+    const w=c.measureText('better').width
     const p=go(2.53,2.97),q=go(3.96,4.22)
     crop(x+w*q,393,w*(p-q),38,()=>path('M'+x+' 415 q'+w*.46+' -12 '+w+' -4',null,clay,5))
    }
