@@ -7,7 +7,7 @@ import { Gallery } from "./Gallery";
 const showcases: Record<string, { name: string; description: string; poster?: string }> = {
   "claude-lenses": {
     name: "Anthropic · Claude Lenses",
-    description: "Apply expert-authored thinking frameworks to your work in Claude, uncover blind spots, and make better-informed decisions.",
+    description: "One click brings the right expert methods to your draft. See what could change your decision, check the evidence, and choose what to revise.",
   },
   "stitch-ai": {
     name: "Stitch AI",

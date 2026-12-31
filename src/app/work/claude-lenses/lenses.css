@@ -150,3 +150,16 @@
  .lenses .shelf button:not(.lens-spin){padding:8px}
  .lenses table{font-size:13px;overflow-wrap:anywhere}
 }
+.lenses .smart .passage{display:block;font-size:clamp(21px,2vw,26px);line-height:1.34}
+.lenses .smart .draft{background:#fffefa;border-radius:14px;padding:clamp(15px,2vw,26px)}
+.lenses .smart .finding{border-top:3px solid #32634e}
+.lenses .smart .finding small:first-child{color:#306047;font-weight:600}
+.lenses .smart .finding small:not(:first-child){margin:15px 0 6px}
+.lenses .smart .newPlan{color:#24583d;font:19px/1.33 Georgia}
+.lenses .smart .row{margin-top:15px}
+.lenses .smart .method{font-size:14px;padding:13px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+.lenses .smart .method small{margin:4px 0}
+.lenses .smart label{font-weight:600;cursor:pointer}
+.lenses .smart input{width:17px;height:17px;vertical-align:middle;accent-color:var(--rust)}
+.lenses .smart .method button{margin-top:8px}
+@media(max-width:700px){.lenses .smart .finding{grid-row:1}.lenses .smart .bar{align-items:start}}
