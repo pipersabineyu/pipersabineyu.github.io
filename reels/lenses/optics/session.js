@@ -1,4 +1,4 @@
-// Optics · 30 seconds, silent. Coordinates in a 1280 x 720 artboard.
+// Optics · 34 seconds, silent. Coordinates in a 1280 x 720 artboard.
 const phone=false, W=phone?624:1280,H=phone?800:720
 const canvas=document.createElement('canvas')
 canvas.width=phone?936:1920;canvas.height=phone?1200:1080
@@ -132,61 +132,79 @@ function optic(x,y,r,i,p=0){
   if(i===2){oval(-4,-4,13,13,null,cream,4);line(6,6,18,18,cream,4)}
  })
 }
-function artifact(i){
- const bg=[moss,coal,'#f9d38b',cream,'#d8e0ed',clay][i]
- const fg=[cream,cream,coal,coal,coal,cream][i]
- card(-119,-143,238,286,14,bg)
- txt(['Storefront','checkout.ts','Research','Launch plan','Pilot results','Campaign'][i],-97,-103,22,fg,600)
- line(-95,-80,95,-80,fg+'62')
- if(i===1){
- for(let j=0;j<9;j++)rect(-96+(j%3)*11,-58+j*20,65+(37*j)%105,7,[gold,'#97cfbc',cream][j%3],3)
- }else if(i===4){
- for(let j=0;j<6;j++){const h=30+j*20+Math.sin(j*3)*23;rect(-94+32*j,96-h,24,h,j===5?clay:'#335475',4)}
- }else if(i===2){
- serif('“',-98,28,108);serif('I left at',-60,17,39);serif('checkout.”',-60,64,39)
- }else{
-  parcel(0,7,.64,i===5?.18:-.12)
-  rect(-83,96,166,16,fg,8)
- }
+// Use one clock across the cut. The emblem turns continuously while its
+// position and radius settle at the center, then opens the first line.
+function hinge(s){
+ const arrive=smooth(cap((s+.79)/.79))
+ const depart=smooth(cap(s/.46))
+ const x=348+292*arrive-419*depart
+ const y=340+20*arrive
+ const r=38+18*arrive-21*depart
+ const turn=smooth(cap((s+.79)/1.44))
+ place(x,y,1,()=>star(0,0,r),turn*pi*.66)
 }
-function opening(){
- const pull=go(1.86,2.63)
- for(let j=0;j<6;j++){
-  const side=j<3?-1:1,n=j%3
-  const a=go(.06+n*.1,.73+n*.1)
-  place(640+side*(513+340*pull+(1-a)*250+30*Math.cos(n*3)),(n-1)*274+357+side*(34+99*pull-28*t),.94,()=>artifact(j),side*(.15-n*.14+.4*pull))
+function opening(s){
+ // Words travel through one baseline mask. The question holds alone.
+ if(s<4.55){
+  const phrases=[
+   ['AI makes creating easy.',80,.27,.64,1.77,2.17,22],
+   ['But what are we missing?',87,1.89,2.34,3.99,4.34,0]
+  ]
+  for(const [words,size,a,b,d,e,inset] of phrases){
+   if(s<a||s>=e)continue
+   const parts=words.split(' ')
+   c.font='400 '+size+'px Georgia';c.letterSpacing=-.043*size+'px'
+   const start=640+inset-c.measureText(words).width/2
+   let prefix=''
+   crop(0,295,1280,130,()=>{
+    parts.forEach((part,i)=>{
+     const u=i*.043,enter=go(a+u,b+u),exit=go(d+u*.5,e+u*.5)
+     const x=start+c.measureText(prefix).width
+     serif(part,x,386+135*(1-enter)-135*exit,size)
+     prefix+=part+' '
+    })
+   })
+   if(!inset){
+    const x=start+c.measureText('But what are we ').width
+    const w=c.measureText('missing').width
+    const p=go(2.53,2.97),q=go(3.96,4.22)
+    crop(x+w*q,393,w*(p-q),38,()=>path('M'+x+' 415 q'+w*.46+' -12 '+w+' -4',null,clay,5))
+   }
+  }
+  if(s<2.21)crop(0,295,1280,130,()=>layer(1,()=>hinge(s),0,-153*go(1.73,2.2)))
  }
- const u=go(1.94,2.62)
- const x=640,y=365
- place(x,y,1,()=>{
-  crop(-393,-200,786,205,()=>layer(1,()=>{
-   star(-295,-106,27);serif('Anyone can create.',-240,-83,67)
-  },0,-240*go(1.88,2.23)))
-  const w=710+442*u,h=166+409*u
-  card(-w/2,51-h/2-49*u,w,h,26)
-  clip(-w/2,51-h/2-49*u,w,h,26,()=>{
-   layer(1,()=>{
-    const s='Draft a free shipping plan'
-    const n=Math.floor(cap((t-.14)/1.12)*s.length)
-    const dx=txt(s.slice(0,n),-316,33,43)
-    rect(-314+dx,-3,2,45,clay)
-    icon('plus',-299,91,31);icon('sheet',-226,91,25)
-    txt('Pilot.csv',-203,99,24,muted)
-
-    rect(259,59,65,62,t>1.84?coal:clay,17);icon('send',291,91,36,white)
-   },0,-560*u)
-   if(u>0)place(0,51-49*u,w/1156,()=>layer(1,documentShot,-640,-363+685*(1-u)))
+ if(s<4.02)return
+ const into=go(5.78,6.63)
+ const brand=go(4.29,4.66)
+ const tag=go(4.42,4.85)
+ // The wordmark becomes the actual breadcrumb of the open Artifact.
+ if(into>0){
+  const expand=go(5.8,6.41),w=1156*expand,h=580*expand
+  clip(640-w/2,364-h/2,w,h,26,()=>{
+   rect(62,74,1156,580,white,26)
+   layer(1,()=>{const time=t;t=2.63;documentShot(false);t=time;crop(258,103,305*go(6.35,6.63),52,()=>txt('/    Launch proposal',264,134,25,muted))},0,260*(1-into))
+  })
+ }
+ const emblem=go(4.24,4.59)
+ place(mix(640,348,emblem),319,emblem*(1-go(5.78,6.17)),()=>star(0,0,38),-.9*(1-emblem))
+ place(mix(414,148,into),mix(319,125,into),mix(1,33/86,into),()=>{
+  crop(-4,-71,540*brand,145,()=>{
+   const x=(1-brand)*110
+   serif('Claude',x,32-3*into,86)
+   if(into<1){
+    const dx=c.measureText('Claude ').width
+    crop(x+dx-3,-70,327*(1-go(5.78,6.12)),144,()=>serif('Lenses',x+dx,32,86))
+   }
   })
  })
- pointer(943,462,1.85)
+ crop(0,393,1280,108,()=>center('An expert second opinion, in one click.',640,444+112*(1-tag)+120*go(5.65,6.02),44))
 }
-function documentShot(){
- const p=go(4.99,5.89)
+function documentShot(showName=true){
 
  rect(62,74,1156,580,white,26)
  icon('panel',118,125,26)
- serif('Claude',148,136,33)
- txt('/    Launch proposal',264,134,25,muted)
+ if(showName)serif('Claude',148,136,33)
+ if(showName)txt('/    Launch proposal',264,134,25,muted)
  icon('share',1102,123,27);icon('more',1160,124,27)
  line(64,171,1216,171)
  crop(65,174,1148,476,()=>{
@@ -195,14 +213,13 @@ function documentShot(){
    txt('PILOT RESULTS',127,253,23,muted,600)
    serif('Sales doubled.',124,338,80)
    serif('Go nationwide.',124,427,80)
-   rise(3.29,118,457,662,67,()=>txt('But what did we miss?',128,503,38,muted))
-   rise(3.7,119,525,630,102,()=>{
-    rect(125,538,428,72,t>=4.98?clay:ink,18)
-    star(163,574,17);center('Review with Lenses',346,586,33,white,600)
+   rise(3.37,119,492,630,102,()=>{
+    rect(125,505,428,72,t>=4.98?clay:ink,18)
+    star(163,541,17);center('Review with Lenses',346,553,33,white,600)
    })
   },0,0)
  })
- pointer(489,573,4.99)
+ pointer(489,540,4.99)
 }
 
 function review(){
@@ -213,12 +230,12 @@ function review(){
 
   layer(1,()=>{
   rise(5.66,30,29,1220,112,()=>{star(399,80,29);serif('Claude Lenses',457,105,72)})
-  rise(5.74,30,133,1220,68,()=>center('One click matches expert methods to your draft.',640,177,39,ink))
+  rise(5.74,30,133,1220,68,()=>center('3 methods matched to your proposal',640,177,39,ink))
   },0,-235*go(7.72,8.27))
  }
  for(let i=0;i<3;i++){
   const u=go(5.00+i*.065,5.78+i*.09)
-  const x=mix(340,254+386*i,u),y=mix(575,353,u)
+  const x=mix(340,254+386*i,u),y=mix(542,353,u)
   const cx=mix(x,i===2?640:x-1100,q),cy=mix(y,360,q)
   optic(cx,cy,124*u+(i===2?745*q*q:0),i,1.25*u+q)
   if(i===2)mask(cx,cy,828*q*q,()=>{rect(0,0,W,H,coal);place(cx,cy,.16+.84*q,()=>layer(1,source,-640,-360))})
@@ -346,21 +363,20 @@ function field(i,a){
 }
 function closing(){
  const p=go(27.24,27.91)
- const q=go(29.31,30)
  for(let i=0;i<3;i++){
   const a=2*pi*i/3-1.6+p*1.8
   optic(640+149*(1-p)*Math.cos(a),340+149*(1-p)*Math.sin(a),100*(1-p),i,p)
  }
- place(640-292*p-3*q,340-81*q,go(27.52,27.96),()=>{
-  star(0,0,38-11*q)
-  if(q>.4)crop(42,-83,600*go(29.62,30),161,()=>serif("Anyone can create.",55,23,67))
-  crop(54,-72,560*(1-go(29.23,29.58)),144,()=>serif('Claude Lenses',66,32,86))
+ if(t<29.21)place(640-292*p,340,go(27.52,27.96),()=>star(0,0,38))
+ else hinge(t-30)
+ const out=go(29.21,29.68)
+ place(640-292*p,340,go(27.52,27.96),()=>{
+  crop(54,-72,560*(1-out),144,()=>serif('Claude Lenses',66+216*out,32,86))
  })
- crop(60,400,1160,123,()=>center('Go beyond the first answer.',640,474+125*(1-go(27.84,28.24)+go(29.23,29.6)),43))
+ crop(60,400,1160,123,()=>center('Go beyond the first answer.',640,474+125*(1-go(27.84,28.24)+go(29.16,29.57)),43))
 }
 function scene(){
- if(t<2.63)opening()
- else if(t<8.82)review()
+ if(t<8.82)review()
  else if(t<14.02)source()
  else if(t<20.24)decision()
  else if(t<27.16){
@@ -372,12 +388,12 @@ function scene(){
   mask(x,y,1420*p,()=>field(j,a))
  }else {
   if(t<27.61){layer(1,()=>field(2,24.86),0,-720*go(27.16,27.61));layer(1,closing,0,720*(1-go(27.16,27.61)))}else closing()
-  if(t>29.61)crop(0,300,1280,420,()=>layer(1,()=>{const old=t;t=0;opening();t=old},0,482*(1-go(29.61,30))))
  }
 }
 window.frame=seconds=>{
- t=seconds%30;c.reset();c.scale(1.5,1.5);c.lineCap='round';c.lineJoin='round'
+ t=seconds;c.reset();c.scale(1.5,1.5);c.lineCap='round';c.lineJoin='round'
  rect(0,0,W,H,paper)
- scene()
+ if(t<6.63)opening(t)
+ else {t-=4;scene()}
  return canvas
 }
