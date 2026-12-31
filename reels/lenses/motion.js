@@ -58,32 +58,6 @@ const chalk='#f9f6ee',dark='#201f1c',orange='#ffad82'
 function words(list,y,size,col,p=1){
  list.forEach((s,i)=>appear(ease((p-i*.09)/.82),()=>title(s,X,y+(i-(list.length-1)/2)*size*1.04,size,col)))
 }
-function sheets(t){
- const k=ramp(t,2.1,3.78)
- const headers=['Market report','Pitch deck','service.ts','Design brief','Strategy']
- for(let j=0;j<32;j++){
-  const p=reveal(t,.32+3.27*(1-(1-j/32)**2),.48)
-  if(!p)break
-  const i=j%5
-  wrap(()=>{
-   const a=j*2.4
-   c.translate(X+Math.cos(a)*(X*.28+X*.58*((j*7)%11)/10),Y+Math.sin(a)*Y*.77+128*(1-p))
-   c.rotate(.21*Math.sin(a)+(1-p)*.23)
-   const scale=(.58+.42*p)*dim(1,.77)
-   c.globalAlpha=p;c.scale(scale,scale)
-   c.shadowColor='#24160030';c.shadowBlur=50;c.shadowOffsetY=23
-   box(-272,-170,544,340,14,i===2?dark:white);c.shadowColor='transparent'
-   const col=i===2?chalk:ink
-   text(headers[i],-228,-91,45,col,600)
-   if(i===1||i===3){
-    for(let m=0;m<7;m++){const h=38+(m*37%118);box(-225+68*m,122-h,52,h,4,m===5?clay:'#d6cdc1')}
-   }else{
-    text(i===2?'if (ready) launch()':j%2?'Everyone will buy.':'Demand is certain.',-225,-17,39,i===2?orange:clay)
-    for(let m=0;m<4;m++)box(-225,18+m*29,432-(m%3)*54,10,5,'#9e968957')
-   }
-  })
- }
-}
 // Layout coordinates follow the active render surface, with the same beats in both cuts.
 const fit=(s,x,y,max,size,color=ink,serif=false,weight=500,align='center')=>{
  c.font=weight+' '+size+'px '+(serif?'Georgia':'Arial')
@@ -113,21 +87,21 @@ function strokeLine(x,y,w,p,col=clay){
  if(!p)return
  wrap(()=>{c.translate(x,y);c.scale(p,1);c.lineCap='round';c.beginPath();c.moveTo(0,0);c.bezierCurveTo(w*.4,-13,w*.8,-7,w,0);paint(null,col,7)})
 }
-function openFilm(t){
- const p=ramp(t,.34,.66),type=ramp(t,.68,2.35),doc=ramp(t,2.45,3.06),pull=ramp(t,3,4.16)
+function openFilm(t,contentOnly=false){
+ const p=ramp(t,.34,.66),type=ramp(t,.68,2.35),doc=ramp(t,2.45,3.06)
  const w=dim(1250,846)
  const move=ramp(t,.07,.66)
  const from=dim(1.42,.98)
- brand(Y-49-(dim(233,286)-49)*move,from+(dim(.82,.79)-from)*move,1)
+ if(!contentOnly)brand(Y-49-(dim(233,286)-49)*move,from+(dim(.82,.79)-from)*move,1)
  appear(1-ramp(t,.04,.26),()=>{
   title('See your work differently.',X,Y+104,dim(75,61))
   mid('Independent speculative concept',Y+247,dim(40,36))
  })
  appear(p,()=>{
 
-   mid('Introducing',Y-dim(341,393),45)
+   if(!contentOnly)mid('Introducing',Y-dim(341,393),45)
    const h=144+doc*395
-   panel(X-w/2,Y-72,w,h)
+   if(!contentOnly)panel(X-w/2,Y-72,w,h)
    const s='Create a strategy for our holiday launch.'.slice(0,Math.ceil(41*type))
    fit(s+(type<1?'|':''),X-w/2+42,Y+17,w-192,dim(54,42),ink,false,500,'left')
    circle(X+w/2-79,Y,42,clay);text('↑',X+w/2-79,Y+15,51,white,500,'center')
@@ -140,17 +114,86 @@ function openFilm(t){
    mouse(t,[[1.96,X+w/2+20,Y+174],[2.44,X+w/2-69,Y+9,true],[2.83,X+w/2-44,Y+27]])
  })
 }
-function opening(t){
- const pull=ramp(t,3,4.28)
- wrap(()=>{c.translate(X,Y);c.scale(1-.68*pull,1-.68*pull);c.translate(-X,-Y);openFilm(t)})
- if(t>3)wrap(()=>{c.globalAlpha=pull;sheets((t-3)*2.62)})
- const pause=ramp(t,4.52,4.94)
- if(t>3.35){
-   box(0,0,X*2,Y*2,0,'rgba(246,243,235,'+(.86*ramp(t,3.4,3.98)+.14*pause)+')')
-   appear(1-pause,()=>words(['Creating has never','been easier.'],Y,dim(131,96),ink,reveal(t,3.47)))
-   words(['But knowing','what’s good?'],Y,dim(142,113),ink,pause)
-   strokeLine(X-173,Y+dim(119,98),385,ramp(t,4.98,5.4))
+// A single launch brief unfolds into three deliverables. Keep the type on
+// its own line, outside the cards' travel, even on the narrow canvas.
+function glide(t,a,b){
+ const u=clamp((t-a)/(b-a))
+ return u**3*(10+u*(6*u-15))
+}
+function asset(i,t){
+ const draw=glide(t,3.34+.09*Math.abs(i),4.08)
+ const col=i===0?clay:ink
+ fit(['Report','Strategy','Slides'][i+1],0,-66,352,61,col,true)
+ segment(-162,-24,162,-24,line,3)
+ if(i<0){
+  for(let j=0;j<5;j++){
+   const h=[62,84,72,109,136][j]*draw
+   box(-158+j*66,144-h,48,h,5,j===4?clay:'#d7cbbc')
+  }
+ }else if(i===0){
+  for(let j=0;j<3;j++){
+   const y=18+54*j
+   circle(-143,y,12,clay)
+   box(-112,y-7,[250,211,155][j]*draw,14,7,'#867e72')
+  }
+ }else{
+  circle(-78,82,66,'#ece6dc')
+  c.beginPath();c.moveTo(-78,82);c.arc(-78,82,66,-Math.PI/2,-Math.PI/2+draw*4.1);paint(clay)
+  circle(-78,82,33,white)
+  for(let j=0;j<3;j++)box(22,40+j*37,(133-21*j)*draw,13,6,'#a79e92')
  }
+}
+function opening(t){
+ if(t<=3.06){openFilm(t);return}
+ const fold=glide(t,3.06,3.69)
+ const spread=glide(t,3.29,3.99)
+ const exit=glide(t,4.51,4.88)
+ const lift=glide(t,3.18,3.71)
+ const s=dim(1,.61)
+ const y=Y+197.5+(dim(137,152)-197.5)*fold+exit*175
+ const w=dim(1250,846)*(1-fold)+452*s*fold,h=539*(1-fold)+376*s*fold
+ const gap=dim(515,299)*spread
+ // Let the opaque front sheet mask the side sheets until they separate.
+ wrap(()=>{
+  c.globalAlpha=1-exit
+  for(const i of [-1,1]){
+   if(!spread)continue
+   wrap(()=>{
+    c.translate(X+i*gap,y);c.scale(s,s)
+    box(-226,-188,452,376,25,white,line,3)
+    c.globalAlpha*=glide(t,3.54,3.8);asset(i,t)
+   })
+  }
+  panel(X-w/2,y-h/2,w,h,white,32*(1-fold)+25*s*fold)
+  wrap(()=>{
+   c.globalAlpha*=glide(t,3.24,3.48)
+   c.translate(X,y);c.scale(s,s);asset(0,t)
+  })
+ })
+ // Keep the original draft registered to its shrinking page.
+ appear(1-glide(t,3.06,3.32),()=>{brand(Y-dim(233,286),dim(.82,.79),1);mid('Introducing',Y-dim(341,393),45)})
+ if(t<3.35)wrap(()=>{
+  c.globalAlpha=1-glide(t,3.12,3.35)
+  c.translate(X,y);c.scale(w/dim(1250,846),w/dim(1250,846));c.translate(-X,-Y-197.5)
+  openFilm(3.06,true)
+ })
+ if(lift)wrap(()=>{
+  c.globalAlpha=lift*(1-glide(t,4.52,4.82))
+  c.translate(0,44*(1-lift)-exit*48)
+  if(phone){
+   title('AI made creation',X,Y-248,99)
+   title('effortless.',X,Y-139,105,clay)
+  }else title('AI made creation effortless.',X,Y-168,123)
+ })
+ const q=glide(t,4.67,5.08)
+ if(q)wrap(()=>{
+  c.translate(0,39*(1-q))
+  c.globalAlpha=q
+  const size=dim(142,113)
+  title('But knowing',X,Y-size*.52,size)
+  title('what’s good?',X,Y+size*.52,size)
+  strokeLine(X-173,Y+dim(119,98),385,glide(t,5.07,5.48))
+ })
 }
 function pipeline(t){
  box(0,0,X*2,Y*2,0,dark)
