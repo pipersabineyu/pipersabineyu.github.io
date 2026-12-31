@@ -6,7 +6,22 @@ This is an independent speculative product. The draft, data, methods and authors
 
 From the root of the review worktree, use Node 22 and npm ci. Run npm run build, then node reels/lenses/preview.cjs. Visit http://127.0.0.1:4137/work/claude-lenses. The preview serves only the static out directory on loopback and resolves the two top-level Next prefetch filenames locally. No site deployment is involved.
 
-## Film
+## Workspace film · 55 seconds
+
+The current composition lives in workflow/session.js. It draws the Artifact, anchored review, spreadsheet, tracked edits and team workspace in a continuous timeline. The interaction is scripted. All examples are fictional. The rendering script uses Chrome WebCodecs, Playwright, sharp and FFmpeg. PLAYWRIGHT_PATH and FFMPEG_PATH can override the default installations.
+
+    node reels/lenses/workflow/render.mjs --proof
+    node reels/lenses/workflow/render.mjs --mobile --proof
+    node reels/lenses/workflow/render.mjs
+    node reels/lenses/workflow/render.mjs --mobile
+
+This writes staged proofs, masters, posters and web cuts under build/workflow and build/workflow/mobile. Check both cuts before copying highlight.mp4 and poster.webp to public/media/claude-lenses. Use the -mobile suffix before the extension for the portrait files. Rebuild the static preview after promotion.
+
+The 54-second cut is preserved on checkpoint/lenses-before-workflow at 560ffa0. The 33-second original remains on checkpoint/lenses-before-redesign at 9ac65c7. To restore only the prior reel, revert the workspace film commit in the review worktree.
+
+## Legacy film · 54 seconds
+
+The following commands overwrite the embedded web files with the previous version.
 
 The animation uses Chrome Canvas at 60 fps. Install Chrome, Playwright, sharp and FFmpeg. PLAYWRIGHT_PATH can point at an external Playwright installation and FFMPEG_PATH can point at the encoder. Run these commands from the worktree root.
 
@@ -28,4 +43,4 @@ Run node reels/lenses/verify.mjs against the local preview. PREVIEW can override
 
 ## Recovery
 
-The original worktree remains on portfolio-redesign. Its tracked baseline, including both original videos, is checkpoint/lenses-before-redesign. Review changes are isolated on review/lenses-2027. To undo the change in the review worktree, use git revert --no-edit followed by the single redesign commit ID. Do not reset the original worktree.
+The original worktree remains on portfolio-redesign. Its tracked baseline, including both original videos, is checkpoint/lenses-before-redesign. Review changes are isolated on review/lenses-2027. To undo the change in the review worktree, revert the workspace film commit first and then revert b7aa8d3. Do not reset the original worktree.
