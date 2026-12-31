@@ -75,8 +75,8 @@ export const projects: Project[] = [
   {
     slug: "claude-lenses",
     title: "Bringing Expert Perspectives to Everyday Work",
-    company: "Anthropic, Claude Lenses",
-    blurb: "Apply expert-authored perspectives to your work in Claude, uncover blind spots, and make better-informed decisions.",
+    company: "Anthropic · Claude Lenses",
+    blurb: "Apply expert-authored thinking frameworks to your work in Claude, uncover blind spots, and make better-informed decisions.",
     timeframe: "Fall 2026",
     role: "AI Product Manager",
     team: "Piper Yu",

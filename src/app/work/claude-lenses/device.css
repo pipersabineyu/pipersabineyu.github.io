@@ -1,0 +1,8 @@
+.lens-stage{position:relative}
+.lens-stage canvas{width:100%;display:block;touch-action:pan-y pinch-zoom;cursor:grab;filter:drop-shadow(6px 11px 9px #34230c33)}
+.lens-stage canvas:active{cursor:grabbing}
+.lens-knob{position:absolute;transform:translate(-50%,-50%);width:max(6%,38px);aspect-ratio:1;border-radius:50%}
+.lens-knob:hover{outline:2px dotted var(--rust)}
+.lens-spin{position:absolute;bottom:7px;right:7px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fffdf9;color:#463f35;box-shadow:0 2px 9px #332a1815;transition:opacity .2s,background .2s}
+.lens-spin:hover,.lens-spin:focus-visible{background:#29251f;color:white}
+@media(hover:hover) and (pointer:fine){.lens-view:not(:hover):not(:focus-within) .lens-spin{opacity:0}}

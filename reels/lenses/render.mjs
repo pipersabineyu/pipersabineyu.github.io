@@ -13,7 +13,7 @@ const mobile=process.argv.includes('--mobile')
 const build=mobile?'build/lenses/mobile':'build/lenses'
 // Short, damped contact noises. The spring return is softer than the downstroke.
 function foley(){
-  const rate=48000, samples=new Float32Array(33.4*rate)
+  const rate=48000, samples=new Float32Array(54*rate)
   let seed=7
   function contact(at,level,hz,decay){
     for(let i=0;i<rate*decay*7;i++){
@@ -24,14 +24,15 @@ function foley(){
       samples[Math.round(at*rate)+i]+=level*(knock+.82*snap)
     }
   }
-  for(const at of [.03,1,1.72,2.23,2.65,3,3.28,3.5,3.68,3.82,4,5.8,8.2,10.65,12.95,20.9,24.7,28.5,30.25,31.76]) contact(at,.15,112,.06)
-  for(const at of [1.22,1.77,2.15,2.45,2.68,2.85,3.02,3.15,3.26,3.35,3.43,3.5,8.28,8.46,8.64,8.82,9,13.55,16.04,18.5,21.1,21.26,21.42,21.58,21.74,22.42,22.88,24.71,25.65,26.6,27.55]){
+  for(const at of [.78,2.45,3,3.45,3.77,4,4.2,4.32,4.57,5.94,7.6,10.9,20.45,23,26.05,27.93,28.82,30,32.05,34.1,36.15,38.2,42.42,44.06,47.95,49.74,51.62]) contact(at,.16,105,.052)
+  for(let i=0;i<41;i++)contact(.7+i*.04,.033,940+(i%5)*72,.004)
+  for(const at of [2.44,6.15,6.38,6.74,8.08,8.21,8.34,8.47,8.6,11.72,14,16.28,18,20.45,20.91,23,26.05,30.74,32.79,34.84,36.89,40.22,42.42,45.42]){
     contact(at,.32,245,.012)
     contact(at+.002,.11,1370,.004)
     contact(at+.065,.145,544,.007)
   }
   // Filtered paper movement under the cuts and passing highlights.
-  for(const [at,duration,level] of [[2.65,1.45,.13],[5.53,.35,.12],[7.9,1.1,.06],[10.16,.51,.11],[13.37,.36,.07],[15.9,.32,.07],[18.37,.32,.09],[24.58,.29,.08],[28.26,.39,.12],[31.54,.37,.1]]){
+  for(const [at,duration,level] of [[3,1.58,.14],[5.77,.35,.13],[7.73,1.1,.09],[10.65,.42,.1],[17.91,.48,.08],[22.91,.5,.08],[25.92,.61,.1],[29.82,.39,.09],[38.03,.42,.1],[42.34,.7,.1],[47.8,.39,.08],[51.44,.46,.11]]){
     let air=0
     for(let i=0;i<duration*rate;i++){
       seed=(Math.imul(seed,1664525)+1013904223)>>>0
@@ -52,11 +53,11 @@ try {
   const get=async f=>Buffer.from(await page.evaluate(i=>window.render(i),f),'base64')
   if(process.argv.includes('--proof')){
     const tiles=[]
-    for(const [i,f] of [27,68,103,149,199,286,349,419,447,519,595,649,711,813,842,887,935,988].entries()){
+    for(const [i,f] of [61,89,121,161,214,302,387,467,527,572,658,741,811,929,986,1045,1113,1191,1254,1300,1367,1421,1517,1580].entries()){
       const input=await sharp(await get(f)).resize(440,248,{fit:"contain",background:"#ddd"}).jpeg({quality:92}).toBuffer()
       tiles.push({input,left:i%3*440,top:Math.floor(i/3)*248})
     }
-    await sharp({create:{width:1320,height:1488,channels:3,background:'white'}}).composite(tiles).jpeg({quality:94}).toFile(build+'/proof.jpg')
+    await sharp({create:{width:1320,height:1984,channels:3,background:'white'}}).composite(tiles).jpeg({quality:94}).toFile(build+'/proof.jpg')
   }else{
     foley()
     const audio=['-c:a','aac','-b:a','96k']
@@ -68,15 +69,15 @@ try {
     const done=once(proc,'exit')
     // Hold still compositions without re-rasterizing the materials.
     let frame
-    const holds=[[139,165],[200,227],[349,383],[433,470],[507,546],[576,619],[719,734],[871,902],[929,947],[968,1001.5]]
+    const holds=[[157,172],[302,320],[566,594],[631,646],[708,758],[803,831],[1248,1268],[1295,1315],[1405,1431],[1462,1486],[1509,1542],[1567,1619.5]]
     // Half-frame samples keep the original 30 fps storyboard timebase.
-    for(let i=0;i<1002;i+=.5){
+    for(let i=0;i<1620;i+=.5){
       if(!holds.some(([start,end])=>i>start&&i<=end))frame=await get(i)
-      if(i===370)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
+      if(i===389)await sharp(frame).webp({quality:94}).toFile(dir+(mobile?'/poster-mobile.webp':'/poster.webp'))
       if(i===0)fs.writeFileSync(build+'/opening.jpg',frame)
-      if(i===1001.5&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
+      if(i===1619.5&&!frame.equals(fs.readFileSync(build+'/opening.jpg')))throw Error('Logo loop mismatch')
       if(!proc.stdin.write(frame))await once(proc.stdin,'drain')
-      if(i%150===0)console.log(i+'/1002')
+      if(i%150===0)console.log(i+'/1620')
     }
     proc.stdin.end()
     if((await done)[0])throw Error('Encoding failed')
