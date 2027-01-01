@@ -21,7 +21,7 @@ export default function AboutPage() {
         <div className="about-writing">
           <h1>Hi, I’m Piper.</h1>
           <p>
-            I’m a product manager with a <a href={profile.instagram}>design background</a>. I love seeing an idea go from a rough sketch to something people reach for every day.
+            I’m a product manager with a <a href={profile.instagram}>design background</a>. I like building things I wish I had, like a way to find our dinner plans without scrolling back 80 messages in the group chat.
           </p>
           <p>
             I grew up making art and started my <span className="first-company">first company</span> selling it at 16. Later, I joined Silicon Valley School of Design, a product design accelerator. Prototyping is still my favorite way to think through an idea.
