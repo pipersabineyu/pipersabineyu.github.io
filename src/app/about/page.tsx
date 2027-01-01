@@ -21,16 +21,19 @@ export default function AboutPage() {
         <div className="about-writing">
           <h1>Hi, I’m Piper.</h1>
           <p>
-            I’m a product manager with a soft spot for messy workarounds. Show me the spreadsheet you built because three apps almost did the job, and I’m all ears.
+            I’m a product manager who got my start selling art. I was 16 when I started my <span className="first-company">first company</span>, and my favorite part of every order was asking, “Who’s it for?”
           </p>
           <p>
-            At 16, running my <span className="first-company">first company</span>, I couldn’t wait to get my ideas into people’s hands. To build on my <a href={profile.instagram}>design background</a>, I joined Silicon Valley School of Design, where I learned how much a rough prototype could tell me. Seeing where people get stuck shapes what I think we should build.
+            If it was for your best friend, I wanted to hear your inside jokes. There was usually a good drawing in there somewhere.
           </p>
           <p>
-            Ever wish you could ask your textbook, “Wait, how did you get from step two to step three?” On the <a href={profile.acquisitionSource}>founding team at AnswersAI</a>, we made it possible to ask out loud without leaving the page. Over two million people used AnswersAI.
+            I joined Silicon Valley School of Design to build on my <a href={profile.instagram}>design background</a>. I’d show someone a prototype and end up way more interested in a problem they’d mentioned in passing. That’s what drew me to product.
+          </p>
+          <p>
+            On the <a href={profile.acquisitionSource}>founding team at AnswersAI</a>, we built for that moment when you’re staring at a textbook thinking, “Wait, how’d they get from step two to step three?” You could ask that out loud, right on the page.
           </p>
           <p>Off the clock, I crochet plushies and play tennis at questionable hours.</p>
-          <p>Have an idea you can’t stop thinking about? <a href={`mailto:${profile.email}`}>I’d love to hear it.</a></p>
+          <p>What are you working on? <a href={`mailto:${profile.email}`}>Tell me about it.</a></p>
         </div>
       </div>
       <div className="about-cv">
