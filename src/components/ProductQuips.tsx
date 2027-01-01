@@ -62,6 +62,7 @@ const guests = [
 
 export function Meeting({ step }: Frame) {
   const emailed = step === 4;
+  const current = guests[step-1];
   const total = guests.slice(0, step).reduce((sum, guest) => sum + guest.fee, 0);
   return <div className="calendar">
     <header><i>31</i>Calendar</header>
@@ -69,16 +70,14 @@ export function Meeting({ step }: Frame) {
     <div className="cal-event"><small>9 AM</small><div>Weekly sync<br/>9:00 – 9:30am</div></div>
     <section>
       <strong>Weekly sync</strong>
-      Every Monday · 9:00 – 9:30 am ET
+      Mondays · 9:00 – 9:30 am ET
       <div className="cal-guests">
-        {guests.map(({name,time,fee},i) => <div key={name} className="cal-guest" data-added={i<step}>
-          <i>{name[0]}</i><b>{name}</b>
-          {i<step && <span>{time}</span>}<em>{emailed ? <s>+${fee}</s> : i<step ? "+$"+fee : "+ Add"}</em>
-        </div>)}
+        {guests.slice(0,step).map(({name}) => <i key={name}>{name[0]}</i>)}
+        <div className="cal-add">{step<3 ? "+ Add "+guests[step].name : "3 guests"}</div>
       </div>
-      <div className="cal-bill">
-        <div>{emailed ? "Email sent · 90 minutes returned" : step ? "You owe your guests" : "Guests charge for their time"}</div>
-        <b key={step}>{emailed ? "$105 saved" : "$"+total+" / week"}</b>
+      <div className="cal-bill" key={step}>
+        <div>{emailed ? "Email sent" : current ? current.name+" · "+current.time : "Guests charge for their time"}</div>
+        <b>{emailed ? "$105 saved" : "$"+total+" / week"}</b>
       </div>
       <div className="cal-action">{emailed ? "Sam went back to sleep." : "Send an email instead"}</div>
     </section>

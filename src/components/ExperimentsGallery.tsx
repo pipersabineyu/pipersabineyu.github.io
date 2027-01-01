@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PrototypeFrame, ReplayIcon } from "./PrototypeFrame";
 import { Fries, Meeting, Salary, Receipt, Like, Flight, Jobs, Calculator } from "./ProductQuips";
-import { Payments, Eval, Rollout, Funnel } from "./TechnicalExperiments";
 import "./experiments.css";
 
 import { Studio, type Concept } from "./Studio";
@@ -19,42 +18,36 @@ type Tile = {
   concept?: Concept;
   src?: string;
   quip?: typeof displays[number]["demo"];
-  lab?: typeof displays[number]["demo"];
 };
 
 const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
-  { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
-  { title: "When to pause an app rollout", lab: Rollout, group: systems },
-  { title: "Pay people to sit through your sync", quip: Meeting, group: fun },
   { title: "Count every reread", quip: Receipt, group: fun },
-  { title: "Two payment alerts, one pizza", lab: Payments, group: systems },
+  { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
+  { title: "Get a reminder on your way out", group: future, concept: "door" },
+  { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
+  { title: "Order what they’re having", group: fun, concept: "dish" },
+  { title: "Choose dinner together", group: future, concept: "table" },
+  { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
+  { title: "Pay people to sit through your sync", quip: Meeting, group: fun },
   { title: "See coworkers’ salaries in Slack", quip: Salary, group: fun },
   { title: "Open the curtains for a forecast", src: "curtains-with-weather", group: future },
-  { title: "Test AI replies against refund rules", lab: Eval, group: systems },
   { title: "Will it fit in your carry-on?", src: "fits-reel", group: everyday },
   { title: "Snooze a text for later", src: "apple-messages-for-later", group: everyday },
   { title: "Filter out ghost jobs", quip: Jobs, group: everyday },
   { title: "Undo a like on an old post", quip: Like, group: fun },
   { title: "Get called out by your calculator", quip: Calculator, group: fun },
   { title: "Trade drinks for a window seat", quip: Flight, group: fun },
-  { title: "Find where new users drop off", lab: Funnel, group: systems },
-
   { title: "Decide when AI needs to ask", group: systems, concept: "travel" },
   { title: "Shop by what you kept", group: everyday, concept: "shop" },
-  { title: "Get a reminder on your way out", group: future, concept: "door" },
   { title: "Undo an AI chain reaction", group: systems, concept: "undo" },
   { title: "Edit one trip three ways", group: everyday, concept: "edit" },
   { title: "Find your friendship soundtrack", group: fun, concept: "mix" },
   { title: "Weigh conflicting expert advice", group: systems, concept: "lens" },
-  { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
-  { title: "Mute the internet", group: future, concept: "ring" },
-  { title: "Order what they’re having", group: fun, concept: "dish" },
+  { title: "Mute every device with one switch", group: future, concept: "hush" },
   { title: "Rethink a roadmap bet", group: systems, concept: "road" },
-  { title: "Read Tokyo in English", group: future, concept: "city" },
+  { title: "Translate signs through your glasses", group: future, concept: "city" },
   { title: "Turn 45 minutes into one email", group: fun, concept: "call" },
-  { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
-  { title: "Choose dinner together", group: future, concept: "table" },
 ];
 
 const displays = [
@@ -63,13 +56,9 @@ const displays = [
   { demo: Like, form: "phone", app: "post", targets: [".toast button", ".toast button", ".take-back"], times: [1950, 220, 2350] },
   { demo: Flight, form: "phone", app: "pass", targets: [".flight button"], times: [3350] },
   { demo: Calculator, form: "watch", app: "calculate", targets: [".math button:last-child", ".math button:first-child", ".math button:last-child"], times: [1700, 1050, 1300] },
-  { demo: Meeting, form: "desktop", app: "schedule", targets: [".cal-guest em", ".cal-guest:nth-child(2) em", ".cal-guest:nth-child(3) em", ".cal-action"], times: [2850, 1650, 1650, 2450] },
+  { demo: Meeting, form: "desktop", app: "schedule", targets: [".cal-add", ".cal-add", ".cal-add", ".cal-action"], times: [2850, 1650, 1650, 2450] },
   { demo: Jobs, form: "desktop", app: "hiring", targets: [".jobs i"], times: [3100] },
   { demo: Salary, form: "desktop", app: "chat", targets: [".slack-body button"], times: [3450, 2350] },
-  { demo: Eval, form: "desktop", app: "test", targets: [".inspect"] },
-  { demo: Rollout, form: "tablet", app: "release", targets: [".inspect"] },
-  { demo: Payments, form: "tablet", app: "checkout", targets: [".inspect"] },
-  { demo: Funnel, form: "desktop", app: "analysis", targets: [".inspect"] },
 ];
 
 function Walkthrough({ demo: Demo, title }: { demo: typeof Fries; title: string }) {
@@ -175,11 +164,18 @@ export function ExperimentsGallery() {
   // Size each grid span to its caption and demo, keeping DOM and tab order intact.
   useEffect(() => {
     const grid = collection.current!;
-    const resize = new ResizeObserver(entries => {
-      for (const entry of entries) {
-        const tile = entry.target as HTMLElement;
-        tile.style.gridRowEnd = "span " + Math.ceil(entry.contentRect.height + 34);
-      }
+    const tiles = Array.from(grid.children) as HTMLElement[];
+    const resize = new ResizeObserver(() => {
+      const columns = Number(getComputedStyle(grid).getPropertyValue("--gallery-columns")) || 1;
+      const bottom = Array<number>(columns).fill(1);
+      const heights = tiles.map(tile => Math.ceil(tile.getBoundingClientRect().height + 34));
+      tiles.forEach((tile, i) => {
+        // Keep the opening rows in reading order, then fill the shortest column.
+        const column = category === "All" && i < 9 ? i % columns : bottom.indexOf(Math.min(...bottom));
+        tile.style.gridColumn = String(column + 1);
+        tile.style.gridRow = bottom[column] + " / span " + heights[i];
+        bottom[column] += heights[i];
+      });
       grid.dataset.packed = "true";
     });
     for (const tile of grid.children) resize.observe(tile);
@@ -196,9 +192,8 @@ export function ExperimentsGallery() {
         ))}
       </div>
       <div className="collection" data-category={category} key={category} ref={collection}>
-        {tiles.map(({title, quip, lab, src, concept}) => {
+        {tiles.map(({title, quip: Demo, src, concept}) => {
           if (concept) return <Studio key={concept} id={concept} title={title}/>;
-          const Demo = quip ?? lab;
           if (Demo) return <Walkthrough key={title} title={title} demo={Demo}/>;
           return <article key={title} data-demo={src} aria-label={title}>
             <PrototypeFrame src={`/experiments/${src}.html`} title={title} drawBezel={src === "fits-reel"}/>

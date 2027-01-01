@@ -8,7 +8,6 @@ function Chat({ step }: Scene) {
   const plan = step >= 4;
   return (
     <>
-      <small>DINNER CLUB　 /　 5</small>
       <div className="ex-thread" data-plan={plan}>
         {[
           "Sushi at 6?",
@@ -44,7 +43,6 @@ function Dining({ step }: Scene) {
   const foods = ["Basil farfalle", "Garden bowl", "Margherita"];
   return (
     <>
-      <small>TABLE 08　/　2040</small>
       <div className="ex-seats">
         {["Jo · Vegetarian", "Kit · $40 total"].map((name, i) => (
           <span data-ui="" key={name} data-selected={step > i}>
@@ -97,27 +95,23 @@ export function Moments(props: Scene & { id: Concept }) {
       return (
         <>
           <div className="ex-tokyo" style={pic(7)}>
-            <div key={s}>
-              <b>{s ? "Shinjuku" : "新宿"}</b>　↑
-            </div>
-            <div key={"food" + s}>
-              {s ? "Ramen" : "ラーメン"} <br />
-              ¥850
-            </div>
-            <div key={"rail" + s}>
-              M　{s ? "Metro · Exit 3" : "地下鉄 · 出口 3"}　→
-            </div>
+            <div key={String(s>=2)}><b>{s>=2 ? "Shinjuku" : "新宿"}</b>　↑</div>
+            <div key={"food"+(s>=3)}>{s>=3 ? "Ramen" : "ラーメン"}<br/>¥850</div>
+            <div key={"rail"+(s>=4)}>M　{s>=4 ? "Metro · Exit 3" : "地下鉄 · 出口 3"}　→</div>
           </div>
-          <small>◉　TOKYO　 /　 2040</small>
+          <div className="live-glasses" aria-hidden>
+            <div/><i/><div/>
+          </div>
           <span data-ui="" className="ex-object-action">
-            {s ? "English　 /　 Translated" : "日本語　 /　 Original"}
+            <svg viewBox="0 0 36 20" aria-hidden><path d="M2 4q6-3 13 0v6a6 6 0 0 1-13 0Zm19 0q6-3 13 0v6a6 6 0 0 1-13 0ZM15 7q3-3 6 0"/></svg>
+            {s ? "Live · Japanese → English" : "Look to translate"}
           </span>
         </>
       );
     case "gate":
       return (
         <>
-          <small>SFO　 /　 UA 873　　 G6</small>
+          <small>SFO　·　UA 873　·　G6</small>
           <b key={s}>{s ? "Leave in 18 min" : "Flight at 12:40"}</b>
           <div className="ex-route">
             {["Traffic", "Bag drop", "Security", "Walk to G6", "Boarding"].map(
@@ -138,7 +132,7 @@ export function Moments(props: Scene & { id: Concept }) {
     case "mix":
       return (
         <>
-          <small>BLEND　/　 YOU + JUNE</small>
+          <small>You + June</small>
           <div className="ex-vinyl">
             <i />
             <i />
@@ -170,7 +164,6 @@ export function Moments(props: Scene & { id: Concept }) {
       return (
         <>
           <div className="ex-plate-photo" style={pic(10)} />
-          <small>OLIVA　/　 TABLE 12</small>
           <div className="ex-viewfinder" />
           <span data-ui="" className="ex-object-action">
             {
@@ -187,7 +180,7 @@ export function Moments(props: Scene & { id: Concept }) {
     case "call":
       return (
         <>
-          <small>●　45:00　 /　 Launch sync</small>
+          <small>●　45:00　 Launch sync</small>
           <div className="ex-faces">
             {[13, 14, 24, 15].map((n) => (
               <i key={n} style={pic(n)} />
@@ -221,7 +214,6 @@ export function Moments(props: Scene & { id: Concept }) {
     case "road":
       return (
         <>
-          <small>PLANNING　 /　 Q3</small>
           <b>Desktop first?</b>
           <div className="ex-fact">
             Most trials start on desktop.<small>January · 72% desktop</small>

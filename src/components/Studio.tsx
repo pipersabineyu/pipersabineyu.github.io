@@ -9,11 +9,11 @@ const durations = {
   lens: [1400, 2400, 2600],
   edit: [1250],
   door: [1300],
-  ring: [1400],
+  hush: [1550, 800],
   chat: [700, 550, 600, 1150],
   mix: [800, 950, 2200],
   gate: [1300, 1200, 1400],
-  city: [1500],
+  city: [1700, 850, 750, 800],
   dish: [1150, 950, 1850],
   table: [850, 850, 1200, 1750],
   call: [1900, 950, 2000],
@@ -84,7 +84,7 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
               <Shop {...scene} />
             ) : id === "edit" ? (
               <Cuts {...scene} />
-            ) : id === "door" || id === "ring" ? (
+            ) : id === "door" || id === "hush" ? (
               <ObjectStudy {...scene} door={id === "door"} />
             ) : (
               <Moments {...scene} id={id} />
@@ -140,7 +140,6 @@ function Travel({ step }: Scene) {
   return (
     <>
       <div className="ex-sky" style={{ backgroundImage: photo(17) }}>
-        <small>TRIP AGENT　/　12 JUN</small>
         <b>SFO　→　ZRH</b>
       </div>
       <Switch
@@ -196,7 +195,6 @@ function Undo({ step }: Scene) {
   const saved = step >= 3;
   return (
     <>
-      <small>AGENT HISTORY　 /　 {saved ? "V.03" : "V.02"}</small>
       <b>Launch moved to June 8.</b>
       <div className="ex-tree" data-error={step === 2} data-fixed={saved}>
         <svg viewBox="0 0 90 55" aria-hidden>
@@ -256,7 +254,6 @@ function Shop({ step }: Scene) {
   const ready = step >= 3;
   return (
     <>
-      <small>THE KEEP LIST　/　01</small>
       <b>In your wardrobe</b>
       <div className="ex-rack">
         {[4, 2, 5].map((n, i) => (
@@ -404,7 +401,7 @@ function Cuts({ step, active }: Scene) {
   }, [step, active, index, edit, cut]);
   return (
     <>
-      <small>✳ Stitch　 /　 Camera roll</small>
+      <small>✳ Stitch</small>
       <div className="ex-roll">
         {[16, 17, 18, 19, 20, 21].map((n) => (
           <i
@@ -449,7 +446,6 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
     <>
       {door ? (
         <div className="ex-hall" style={{ backgroundImage: photo(22) }}>
-          <small className="ex-year">ENTRY　/　2035</small>
           <div
             className="ex-wood"
             style={{ transform: on ? "rotateY(6deg)" : "rotateY(-7deg)" }}
@@ -483,12 +479,14 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
         </div>
       ) : (
         <>
-          <small>HUSH　 /　 2035</small>
-          <b>{on ? "Essentials only" : "All interruptions"}</b>
-          <div
-            className="ex-metal"
-            style={{ backgroundImage: photo("dial8") }}
-          />
+          <b>{step < 2 ? "24 notifications" : "All devices muted"}</b>
+          <div className="hush-switch" aria-hidden>
+            <div className="hush-brand">hush<i/></div>
+            <div className="hush-track">
+              <svg viewBox="0 0 32 32"><path d="M7 22h18l-2-5V12a7 7 0 0 0-14 0v5ZM13 26q3 4 6 0M4 4l24 24"/></svg>
+              <div className="hush-thumb"/>
+            </div>
+          </div>
           <div className="ex-devices">
             {["Phone", "Watch", "Laptop"].map((name, i) => (
               <div key={name}>
@@ -509,21 +507,13 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
                   />
                 </svg>
                 {name}
-                <small>{on ? "Muted" : [8, 2, 14][i]}</small>
+                <small>{step === 2 ? "Muted" : [8, 2, 14][i]}</small>
               </div>
             ))}
           </div>
         </>
       )}
-      <span data-ui="" className="ex-object-action" data-selected={on}>
-        {door
-          ? on
-            ? "Rain expected at 4"
-            : "Leaving home"
-          : on
-            ? "Family calls still ring"
-            : "Switching to quiet mode"}
-      </span>
+      {!door && <span className="hush-status">{step === 2 ? "Family calls still ring" : "One switch for all three"}</span>}
     </>
   );
 }
