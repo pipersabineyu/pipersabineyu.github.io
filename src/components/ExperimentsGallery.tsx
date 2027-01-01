@@ -6,31 +6,54 @@ import { Fries, Meeting, Salary, Receipt, Like, Flight, Jobs, Calculator } from 
 import { Payments, Eval, Rollout, Funnel } from "./TechnicalExperiments";
 import "./experiments.css";
 
-const categories = ["All", "Product Quips", "Prototypes", "Technical"] as const;
+import { Studio, type Concept } from "./Studio";
+import "./studio.css";
+
+const everyday="Everyday Friction", fun="Just for Fun", future="Future Interfaces", systems="AI & Product Systems";
+const categories = ["All", everyday, fun, future, systems] as const;
 type Category = typeof categories[number];
 
-const columns = [
-  [
-    { title: "Indoor directions to your Uber", src: "uber-indoor-directions" },
-    { title: "Count every reread", quip: Receipt },
-    { title: "Test AI replies against refund rules", lab: Eval },
-    { title: "Undo a like on an old post", quip: Like },
-  ], [
-    { title: "Tip your Dasher with 25% of lunch", quip: Fries },
-    { title: "Two payment alerts, one pizza", lab: Payments },
-    { title: "Will it fit in your carry-on?", src: "fits-reel" },
-    { title: "A calculator that offers tutoring", quip: Calculator },
-  ], [
-    { title: "When to pause an app rollout", lab: Rollout },
-    { title: "See coworkers’ salaries in Slack", quip: Salary },
-    { title: "Snooze a text for later", src: "apple-messages-for-later" },
-    { title: "Trade drinks for a window seat", quip: Flight },
-  ], [
-    { title: "What does this meeting cost?", quip: Meeting },
-    { title: "Open the curtains for a forecast", src: "curtains-with-weather" },
-    { title: "Filter out ghost jobs", quip: Jobs },
-    { title: "Find where new users drop off", lab: Funnel },
-  ],
+type Tile = {
+  title: string;
+  group: Exclude<Category, "All">;
+  concept?: Concept;
+  src?: string;
+  quip?: typeof displays[number]["demo"];
+  lab?: typeof displays[number]["demo"];
+};
+
+const gallery: Tile[] = [
+  { title: "Decide when AI needs to ask", group: systems, concept: "travel" },
+  { title: "Shop by what you kept", group: everyday, concept: "shop" },
+  { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
+  { title: "Get a reminder on your way out", group: future, concept: "door" },
+  { title: "Undo an AI chain reaction", group: systems, concept: "undo" },
+  { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
+  { title: "Edit one trip three ways", group: everyday, concept: "edit" },
+  { title: "Find your friendship soundtrack", group: fun, concept: "mix" },
+  { title: "Weigh conflicting expert advice", group: systems, concept: "lens" },
+  { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
+  { title: "See coworkers’ salaries in Slack", quip: Salary, group: fun },
+  { title: "Mute the internet", group: future, concept: "ring" },
+  { title: "Order what they’re having", group: fun, concept: "dish" },
+  { title: "Rethink a roadmap bet", group: systems, concept: "road" },
+  { title: "Will it fit in your carry-on?", src: "fits-reel", group: everyday },
+  { title: "Count every reread", quip: Receipt, group: fun },
+  { title: "Read Tokyo in English", group: future, concept: "city" },
+  { title: "Test AI replies against refund rules", lab: Eval, group: systems },
+  { title: "Turn 45 minutes into one email", group: fun, concept: "call" },
+  { title: "Filter out ghost jobs", quip: Jobs, group: everyday },
+  { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
+  { title: "Two payment alerts, one pizza", lab: Payments, group: systems },
+  { title: "Undo a like on an old post", quip: Like, group: fun },
+  { title: "Choose dinner together", group: future, concept: "table" },
+  { title: "When to pause an app rollout", lab: Rollout, group: systems },
+  { title: "Snooze a text for later", src: "apple-messages-for-later", group: everyday },
+  { title: "A calculator that offers tutoring", quip: Calculator, group: fun },
+  { title: "Trade drinks for a window seat", quip: Flight, group: fun },
+  { title: "What does this meeting cost?", quip: Meeting, group: everyday },
+  { title: "Open the curtains for a forecast", src: "curtains-with-weather", group: future },
+  { title: "Find where new users drop off", lab: Funnel, group: systems },
 ];
 
 const displays = [
@@ -161,11 +184,7 @@ export function ExperimentsGallery() {
     for (const tile of grid.children) resize.observe(tile);
     return () => resize.disconnect();
   }, [category]);
-  // Lead with checkout in Quips and the indoor pickup flow in All.
-  const order = category === "Product Quips" ? [1, 2, 0, 3] : [0, 1, 2, 3];
-  const tiles = columns[0].flatMap((_, row) => order.map(col => columns[col][row]))
-    .filter(({src, lab}) => category === "All" ||
-      category === (src ? "Prototypes" : lab ? "Technical" : "Product Quips"));
+  const tiles = gallery.filter(tile => category === "All" || tile.group === category);
   return (
     <section className="experiments">
       <h1 className="sr-only">Experiments</h1>
@@ -175,8 +194,10 @@ export function ExperimentsGallery() {
             onClick={() => setCategory(label)}>{label}</button>
         ))}
       </div>
+      <p className="studio-note">Concept prototypes · Simulated data</p>
       <div className="collection" data-category={category} key={category} ref={collection}>
-        {tiles.map(({title, quip, lab, src}) => {
+        {tiles.map(({title, quip, lab, src, concept}) => {
+          if (concept) return <Studio key={concept} id={concept} title={title}/>;
           const Demo = quip ?? lab;
           if (Demo) return <Walkthrough key={title} title={title} demo={Demo}/>;
           return <article key={title} data-demo={src} aria-label={title}>
