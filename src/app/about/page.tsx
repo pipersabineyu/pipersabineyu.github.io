@@ -21,19 +21,16 @@ export default function AboutPage() {
         <div className="about-writing">
           <h1>Hi, I’m Piper.</h1>
           <p>
-            I’m a product manager who got my start selling art. I was 16 when I started my <span className="first-company">first company</span>, and my favorite part of every order was asking, “Who’s it for?”
+            I’m a Bay Area product manager with a <a href={profile.instagram}>design background</a>. I work on AI tools for students and creators.
           </p>
           <p>
-            If it was for your best friend, I wanted to hear your inside jokes. There was usually a good drawing in there somewhere.
+            I grew up making art and started my <span className="first-company">first company</span> selling it at 16. Later, I joined Silicon Valley School of Design, a product design accelerator. Prototyping is still my favorite way to think through an idea.
           </p>
           <p>
-            I joined Silicon Valley School of Design to build on my <a href={profile.instagram}>design background</a>. I’d show someone a prototype and end up way more interested in a problem they’d mentioned in passing. That’s what drew me to product.
+            One of my favorite things we built on the <a href={profile.acquisitionSource}>founding team at AnswersAI</a> was a way to talk to your textbook. You could ask how a solution got from one step to the next without leaving the page.
           </p>
-          <p>
-            On the <a href={profile.acquisitionSource}>founding team at AnswersAI</a>, we built for that moment when you’re staring at a textbook thinking, “Wait, how’d they get from step two to step three?” You could ask that out loud, right on the page.
-          </p>
-          <p>Off the clock, I crochet plushies and play tennis at questionable hours.</p>
-          <p>What are you working on? <a href={`mailto:${profile.email}`}>Tell me about it.</a></p>
+          <p>I sang opera for nine years. These days I’m mostly making pottery, crocheting plushies, and playing late-night tennis.</p>
+          <p><a href={`mailto:${profile.email}`}>Say hi ↗</a></p>
         </div>
       </div>
       <div className="about-cv">
