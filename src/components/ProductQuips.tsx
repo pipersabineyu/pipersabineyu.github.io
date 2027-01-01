@@ -41,30 +41,46 @@ export function Fries({ step }: Frame) {
 export function Salary({ step }: Frame) {
   const show = step > 0;
   return <div className="slack">
-    <div className="thread"><b># general</b><p>Olive Park</p>Reminder to submit your self reviews today!<p>Max Chen</p>Done ✅</div>
+    <div className="thread"><b># general</b><p>Olive Park</p>No budget for raises this year.<p>Jules</p>So excited to start my internship!</div>
     <div className="workspace"><b>Acme Inc. ⌄</b><span>✎</span></div>
     <div className="slack-body">
-      <p>▾　Channels</p><p>＃　general</p><p>＃　watercooler</p>
+      <header className="raise"><b>Olive · HR</b><br/>“No budget for raises.”</header>
       <p>▾　Direct messages</p>
       {["Olive Park", "Max Chen", "Jules · Intern", "You"].map((name,i) =>
         <div key={name} className="teammate"><i>{i===3?"Y":""}</i>{name}{show && <span>{["$168k","$182k","$96k","$92k"][i]}</span>}</div>)}
       <button aria-pressed={show}>{show ? "Salaries visible" : "Show salaries"}</button>
-      {show && <aside role="status"><b># general</b>　 You left the channel.</aside>}
+      {step === 2 && <aside role="status"><b>You → Olive</b><br/>Is the internship still open?</aside>}
     </div>
   </div>;
 }
 
+const guests = [
+  { name: "Mia", time: "Focus block", fee: 15 },
+  { name: "Leo", time: "Only break today", fee: 30 },
+  { name: "Sam", time: "6 am in LA", fee: 60 },
+];
+
 export function Meeting({ step }: Frame) {
+  const emailed = step === 4;
+  const total = guests.slice(0, step).reduce((sum, guest) => sum + guest.fee, 0);
   return <div className="calendar">
     <header><i>31</i>Calendar</header>
     <div className="cal-date">MON <b>14</b></div>
     <div className="cal-event"><small>9 AM</small><div>Weekly sync<br/>9:00 – 9:30am</div></div>
     <section>
       <strong>Weekly sync</strong>
-      Monday, July 14 · 9:00 – 9:30am
-      <p>8 guests · 30 minutes</p>
-      <div className="price" key={step}>{step ? "Email sent" : "Meeting cost"}<b>{step ? "$462.50 saved" : "$462.50"}</b></div>
-      <div className="cal-action">{step ? "8 people reacted with ❤️" : "Make it an email"}</div>
+      Every Monday · 9:00 – 9:30 am ET
+      <div className="cal-guests">
+        {guests.map(({name,time,fee},i) => <div key={name} className="cal-guest" data-added={i<step}>
+          <i>{name[0]}</i><b>{name}</b>
+          {i<step && <span>{time}</span>}<em>{emailed ? <s>+${fee}</s> : i<step ? "+$"+fee : "+ Add"}</em>
+        </div>)}
+      </div>
+      <div className="cal-bill">
+        <div>{emailed ? "Email sent · 90 minutes returned" : step ? "You owe your guests" : "Guests charge for their time"}</div>
+        <b key={step}>{emailed ? "$105 saved" : "$"+total+" / week"}</b>
+      </div>
+      <div className="cal-action">{emailed ? "Sam went back to sleep." : "Send an email instead"}</div>
     </section>
   </div>;
 }
@@ -96,10 +112,11 @@ export function Like({ step }: Frame) {
   return <div className="toast">
     <div><i/>olivemakes <span>•••</span></div>
     <button aria-pressed={liked} aria-label={liked?"Undo like":"Like photo"}>
-      {liked && <><strong>♥</strong><b>That post is six years old.<br/>There goes your dignity.</b></>}
+      {liked && <><strong>♥</strong><b>You liked a post from 2020.<br/><span className="take-back">Undo before they see it</span></b></>}
+      {step === 3 && <b>Like removed. They saw it.</b>}
     </button>
     <p>{liked ? "❤️  198 likes" : "♡  197 likes"} <span>June 2020</span></p>
-    <p>olivemakes　<span>Sunday brunch ☀️</span></p>
+    <p>olivemakes　<span>Quarantine brunch</span></p>
   </div>;
 }
 
@@ -109,6 +126,7 @@ export function Flight({ step }: Frame) {
     <small>BOARDING PASS <span>UA 218</span></small>
     <strong>SFO ✈ JFK</strong>
     <p key={String(swap)} role="status">{swap ? "12A · Window · No drinks" : "12B · Middle · 2 drinks"}</p>
+    <small className="armrests">{swap ? "12A took the drinks." : "Both armrests already taken."}</small>
     <button>{swap ? "Window seat confirmed" : "Trade both drinks for 12A"}</button>
   </div></div>;
 }
@@ -119,16 +137,16 @@ export function Jobs({ step }: Frame) {
     <strong key={String(hide)}>{hide ? "1 open role" : "342 open roles"}</strong>
     <button role="switch" aria-checked={hide}>Hide ghost jobs <i/></button>
     {["Product Designer", "Product Manager", "Design Intern"].map((job,i) =>
-      <p key={job} hidden={hide && i!==0}>{job}<small>{i ? "Reposted 18 times" : "Interviewing this week"}</small></p>)}
-    {hide && <aside>That’s it. That’s the job market.</aside>}
+      <p key={job} hidden={hide && i!==0}>{job}<small>{i ? "Reposted 18 times · 0 hires" : "Interviewing this week"}</small></p>)}
+    {hide && <aside>The other 341 are collecting résumés.</aside>}
   </div>;
 }
 
 export function Calculator({ step }: Frame) {
-  const solved = step > 0;
+  const solved = step % 2 === 1;
   return <div className="math">
-    <small>Calculator</small><strong>{solved ? "16" : "8 × 2"}</strong>
+    <small>{step < 2 ? "Yesterday" : "Today"}</small><strong>{solved ? "16" : "8 × 2"}</strong>
     <div><button>AC</button><button>=</button></div>
-    {solved && <aside>Third time this week. Want a tutor?</aside>}
+    {step === 3 && <aside>Still 16.<br/>Find a tutor?</aside>}
   </div>;
 }

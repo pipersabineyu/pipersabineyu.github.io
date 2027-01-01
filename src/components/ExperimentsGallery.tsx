@@ -26,7 +26,7 @@ const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
   { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
   { title: "When to pause an app rollout", lab: Rollout, group: systems },
-  { title: "What does this meeting cost?", quip: Meeting, group: everyday },
+  { title: "Pay people to sit through your sync", quip: Meeting, group: fun },
   { title: "Count every reread", quip: Receipt, group: fun },
   { title: "Two payment alerts, one pizza", lab: Payments, group: systems },
   { title: "See coworkers’ salaries in Slack", quip: Salary, group: fun },
@@ -36,7 +36,7 @@ const gallery: Tile[] = [
   { title: "Snooze a text for later", src: "apple-messages-for-later", group: everyday },
   { title: "Filter out ghost jobs", quip: Jobs, group: everyday },
   { title: "Undo a like on an old post", quip: Like, group: fun },
-  { title: "A calculator that offers tutoring", quip: Calculator, group: fun },
+  { title: "Get called out by your calculator", quip: Calculator, group: fun },
   { title: "Trade drinks for a window seat", quip: Flight, group: fun },
   { title: "Find where new users drop off", lab: Funnel, group: systems },
 
@@ -60,12 +60,12 @@ const gallery: Tile[] = [
 const displays = [
   { demo: Fries, form: "phone", app: "order", targets: [".tips > :first-child", ".tips > :nth-child(2)", ".tips > :last-child", ".place"], times: [1950, 1250, 1350, 1700] },
   { demo: Receipt, form: "phone", app: "messages", targets: [".send"], times: [1250, 1100, 1700, 850, 1000, 1050, 1150, 1400, 1150] },
-  { demo: Like, form: "phone", app: "post", targets: [".toast button", ".toast button"], times: [1300, 220] },
-  { demo: Flight, form: "phone", app: "pass", targets: [".flight button"] },
-  { demo: Calculator, form: "watch", app: "calculate", targets: [".math button:last-child"] },
-  { demo: Meeting, form: "desktop", app: "schedule", targets: [".cal-action"] },
-  { demo: Jobs, form: "desktop", app: "hiring", targets: [".jobs i"] },
-  { demo: Salary, form: "desktop", app: "chat", targets: [".slack-body button"] },
+  { demo: Like, form: "phone", app: "post", targets: [".toast button", ".toast button", ".take-back"], times: [1950, 220, 2350] },
+  { demo: Flight, form: "phone", app: "pass", targets: [".flight button"], times: [3350] },
+  { demo: Calculator, form: "watch", app: "calculate", targets: [".math button:last-child", ".math button:first-child", ".math button:last-child"], times: [1700, 1050, 1300] },
+  { demo: Meeting, form: "desktop", app: "schedule", targets: [".cal-guest em", ".cal-guest:nth-child(2) em", ".cal-guest:nth-child(3) em", ".cal-action"], times: [2850, 1650, 1650, 2450] },
+  { demo: Jobs, form: "desktop", app: "hiring", targets: [".jobs i"], times: [3100] },
+  { demo: Salary, form: "desktop", app: "chat", targets: [".slack-body button"], times: [3450, 2350] },
   { demo: Eval, form: "desktop", app: "test", targets: [".inspect"] },
   { demo: Rollout, form: "tablet", app: "release", targets: [".inspect"] },
   { demo: Payments, form: "tablet", app: "checkout", targets: [".inspect"] },
@@ -104,7 +104,7 @@ function Walkthrough({ demo: Demo, title }: { demo: typeof Fries; title: string 
       if (!visible || document.hidden || index >= times.length) return;
       const delay = times[index];
       if (index === 0) {
-        zoomTimer = window.setTimeout(() => { camera.dataset.focus = "true"; }, delay - 720);
+        zoomTimer = window.setTimeout(() => { camera.dataset.focus = "true"; }, app === "schedule" ? 650 : delay - 720);
       }
       const target = targets[index] && root.querySelector(targets[index]);
       if (target && !reduced.matches) {
@@ -147,7 +147,7 @@ function Walkthrough({ demo: Demo, title }: { demo: typeof Fries; title: string 
       document.removeEventListener("visibilitychange", tick);
       reduced.removeEventListener("change", tick);
     };
-  }, [desktop, display, replay, targets]);
+  }, [app, desktop, display, replay, targets]);
   return <article ref={ref} aria-label={title} data-app={app}>
     <div className="quip-stage" data-form={form}>
       <div key={replay} className="demo-camera">

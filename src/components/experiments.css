@@ -143,16 +143,13 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .portions div:last-child img { transform:translateY(-20%); }
 .calendar { font-family:Arial,sans-serif; background:#f1f5fb; color:#3c4043; padding:6cqw; }
 .calendar header { display:flex; align-items:center; gap:3cqw; font-size:6cqw; }
-.calendar i { display:grid; place-items:center; width:10cqw; height:10cqw; background:white; border:1.9cqw solid #4285f4; border-bottom-color:#34a853; border-right-color:#fbbc04; font-style:normal; color:#1967d2; font-weight:700; font-size:4cqw; }
+.calendar header i { display:grid; place-items:center; width:10cqw; height:10cqw; background:white; border:1.9cqw solid #4285f4; border-bottom-color:#34a853; border-right-color:#fbbc04; font-style:normal; color:#1967d2; font-weight:700; font-size:4cqw; }
 .cal-date { font-size:3.5cqw; text-align:center; width:12cqw; margin:5cqw auto 3cqw; color:#1967d2; }
 .cal-date b { display:grid; place-items:center; border-radius:50%; background:#1967d2; color:white; font-size:6cqw; aspect-ratio:1; }
 .cal-event { display:flex; gap:3cqw; background:linear-gradient(transparent 13%,#dadce0 13% 14%,transparent 14%); }
 .cal-event div { flex:1; padding:2cqw 4cqw; background:#c2e7ff; color:#003355; border-radius:2cqw; margin-top:3cqw; font-size:4cqw; }
 .calendar section { margin-top:3cqw; background:white; border-radius:5cqw; box-shadow:0 1cqw 4cqw #23314526; padding:6cqw; font-size:4cqw; }
 .calendar strong { font-size:7cqw; margin-bottom:2cqw; }
-.calendar p { margin:4cqw 0; }
-.price { border-top:1px solid #ddd; padding-top:4cqw; }
-.price b { display:block; font-size:10cqw; letter-spacing:-.055em; }
 .cal-action { background:#0b57d0; color:white; text-align:center; border-radius:9cqw; padding:3cqw 1cqw; margin-top:4cqw; }
 .math { min-height:87cqw; }
 
@@ -181,7 +178,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .funnel > div { margin-top:5cqw; }
 .funnel i { display:block; background:#ad3907; margin-top:1cqw; height:3cqw; }
 @media (prefers-reduced-motion:no-preference) {
-  .teammate span,.price,.receipt small,.jobs strong,.jobs aside,.math aside,.toast b { animation:arrive .32s ease-out backwards; }
+  .teammate span,.receipt small,.jobs strong,.jobs aside,.math aside,.toast b { animation:arrive .32s ease-out backwards; }
   .food img,.portions img { transition:clip-path .38s ease; }
   .portions > div { animation:serve .68s cubic-bezier(.2,.75,.25,1) backwards; }
   .portions > div:nth-child(2) { --dx:-32cqw; --dy:-76cqw; }
@@ -252,15 +249,13 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .window-bar i:last-child{background:#38c85c}
 .mini-device .calendar {display:grid;grid-template-columns:33% 1fr;grid-template-rows:auto auto 1fr;gap:2cqw;padding:4cqw;height:68cqw}
 .calendar header {grid-column:1/-1;font-size:5cqw}
-.calendar i {width:7cqw;height:7cqw;font-size:3cqw;border-width:1cqw}
+.calendar header i {width:7cqw;height:7cqw;font-size:3cqw;border-width:1cqw}
 .calendar section {grid-area:2/2/4/3;margin:0;padding:4cqw;font-size:3.2cqw;border-radius:2cqw}
 .calendar strong {font-size:5cqw;margin-bottom:1cqw}
-.calendar p,.cal-date {margin:1.5cqw auto}
+.cal-date {margin:1.5cqw auto}
 .cal-date b {width:9cqw;margin:auto;font-size:4cqw}
 .cal-event {display:block}
 .cal-event div {padding:2cqw;font-size:3.4cqw}
-.price {padding-top:2cqw}
-.price b {font-size:7cqw}
 .cal-action {margin-top:2cqw;padding:2cqw 0}
 .mini-device .slack {display:grid;grid-template-columns:58% 42%;padding:2cqw;font-size:3.4cqw}
 .thread {grid-area:1/2/3/3;background:white;color:#29252a;border-radius:2cqw;padding:3cqw}
@@ -332,7 +327,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .flight button {min-height:0;margin-top:3cqw}
 .flight strong {margin:3cqw 0}
 .flight > div:after {margin-top:4cqw;height:9cqw}
-[data-app=schedule] {--frame:1/.98;--focus:translate(-24%, -10%) scale(1.64)}
+[data-app=schedule] {--frame:1/1.18;--focus:translate(-23%, -10%) scale(1.63)}
 [data-app=schedule] .calendar section {font-size:3.35cqw}
 [data-app=schedule] .calendar > :not(section),.thread,.dash strong {transition:opacity .32s ease}
 [data-focus] :is(.calendar > :not(section),.thread,.dash strong) {opacity:0}
@@ -360,4 +355,30 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
   .experiments .filters button { min-height:44px; padding:6px 1.6vw; min-width:36px; font-size:clamp(11px,3.25vw,14px) }
   .collection .replay-demo::before { content:""; position:absolute; inset:-7px; border-radius:50% }
   .collection h2 { font-size:min(14px,4.55cqw) }
+}
+
+/* Guest rates stay aligned as each invitation lands. */
+[data-app=schedule] .mini-device .calendar {height:88cqw}
+.calendar .cal-guests {margin:1.5cqw 0}
+.cal-guest {display:flex;align-items:center;gap:1.4cqw;height:7.8cqw;border-bottom:1px solid #e4e8ef}
+.cal-guest i {display:grid;place-items:center;width:5.8cqw;height:5.8cqw;border-radius:50%;background:#cce5ff;color:#164884;font:600 3cqw Arial}
+.cal-guest:nth-child(2) i {background:#f8dfba;color:#773a00}
+.cal-guest:nth-child(3) i {background:#ded4fd;color:#532d94}
+.cal-guest b {width:7.5cqw}
+.cal-guest span {color:#565e69;font-size:3.1cqw}
+.cal-guest em {margin-left:auto;color:#155aba;font-style:normal;font-weight:600}
+.cal-guest[data-added=true] em {color:#a33915}
+.cal-bill {padding:1.5cqw 2.6cqw;background:#f0f5ff;border-radius:2cqw}
+.cal-bill b {display:block;font-size:6cqw;letter-spacing:-.04em;color:#1f2937}
+.calendar .cal-action {font-weight:600;font-size:3.6cqw;padding:1.65cqw 0}
+.cal-guest em s {color:#676e77}
+.cal-bill div {font-size:3.25cqw}
+.raise {padding:2cqw;background:#ffffff14;border-radius:1.5cqw;font-size:3.65cqw}
+.slack .slack-body aside {top:0;left:0;right:0;padding:2cqw;font-size:3.55cqw;animation-delay:0s}
+.toast b .take-back {float:none;display:inline-block;color:#0762ca;font-weight:650;margin-top:1cqw}
+.flight .armrests {font-size:4.45cqw;margin-top:1.5cqw;color:#565965}
+[data-app=pass] {--frame:1/.98}
+[data-app=hiring] .jobs aside {font-size:4.2cqw;margin-top:4cqw}
+@media (prefers-reduced-motion:no-preference) {
+  .cal-guest[data-added=true] :is(span,em),.cal-bill b {animation:arrive .32s ease-out backwards}
 }

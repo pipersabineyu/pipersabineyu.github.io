@@ -195,9 +195,9 @@ export function Moments(props: Scene & { id: Concept }) {
           </div>
           {!s ? (
             <div className="ex-transcript">
-              “Friday works. Beta list first?”
+              “Can everyone see my screen?”
               <br />
-              “Same price. Who’s on support?”
+              “You’re still on mute, Dan.”
             </div>
           ) : (
             <div className="ex-email">
@@ -213,7 +213,7 @@ export function Moments(props: Scene & { id: Concept }) {
             {!s
               ? "Turn transcript into email"
               : s === 3
-                ? "Copied to drafts ✓"
+                ? "Next week’s sync canceled ✓"
                 : "Save draft"}
           </span>
         </>
