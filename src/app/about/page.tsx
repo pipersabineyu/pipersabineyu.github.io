@@ -24,7 +24,7 @@ export default function AboutPage() {
             I’m a product manager with a <a href={profile.instagram}>design background</a>. I like building things I wish I had, like a way to find our dinner plans without scrolling back 80 messages in the group chat.
           </p>
           <p>
-            I grew up making art and started my <span className="first-company">first company</span> selling it at 16. Later, I joined Silicon Valley School of Design, a product design accelerator. Prototyping is still my favorite way to think through an idea.
+            I grew up making art and started my <span className="first-company">first company</span> selling it at 16. Later, I joined Silicon Valley School of Design, a product design accelerator. I still like to hand someone a rough prototype and see what they tap first. It tells me what they expect the product to do before I say a word.
           </p>
           <p>
             One of my favorite things we built on the <a href={profile.acquisitionSource}>founding team at AnswersAI</a> was a way to talk to your textbook. You could ask how a solution got from one step to the next without leaving the page.
