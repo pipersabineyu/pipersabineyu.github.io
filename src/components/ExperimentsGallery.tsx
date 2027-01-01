@@ -23,37 +23,38 @@ type Tile = {
 };
 
 const gallery: Tile[] = [
+  { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
+  { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
+  { title: "When to pause an app rollout", lab: Rollout, group: systems },
+  { title: "What does this meeting cost?", quip: Meeting, group: everyday },
+  { title: "Count every reread", quip: Receipt, group: fun },
+  { title: "Two payment alerts, one pizza", lab: Payments, group: systems },
+  { title: "See coworkers’ salaries in Slack", quip: Salary, group: fun },
+  { title: "Open the curtains for a forecast", src: "curtains-with-weather", group: future },
+  { title: "Test AI replies against refund rules", lab: Eval, group: systems },
+  { title: "Will it fit in your carry-on?", src: "fits-reel", group: everyday },
+  { title: "Snooze a text for later", src: "apple-messages-for-later", group: everyday },
+  { title: "Filter out ghost jobs", quip: Jobs, group: everyday },
+  { title: "Undo a like on an old post", quip: Like, group: fun },
+  { title: "A calculator that offers tutoring", quip: Calculator, group: fun },
+  { title: "Trade drinks for a window seat", quip: Flight, group: fun },
+  { title: "Find where new users drop off", lab: Funnel, group: systems },
+
   { title: "Decide when AI needs to ask", group: systems, concept: "travel" },
   { title: "Shop by what you kept", group: everyday, concept: "shop" },
-  { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
   { title: "Get a reminder on your way out", group: future, concept: "door" },
   { title: "Undo an AI chain reaction", group: systems, concept: "undo" },
-  { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
   { title: "Edit one trip three ways", group: everyday, concept: "edit" },
   { title: "Find your friendship soundtrack", group: fun, concept: "mix" },
   { title: "Weigh conflicting expert advice", group: systems, concept: "lens" },
   { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
-  { title: "See coworkers’ salaries in Slack", quip: Salary, group: fun },
   { title: "Mute the internet", group: future, concept: "ring" },
   { title: "Order what they’re having", group: fun, concept: "dish" },
   { title: "Rethink a roadmap bet", group: systems, concept: "road" },
-  { title: "Will it fit in your carry-on?", src: "fits-reel", group: everyday },
-  { title: "Count every reread", quip: Receipt, group: fun },
   { title: "Read Tokyo in English", group: future, concept: "city" },
-  { title: "Test AI replies against refund rules", lab: Eval, group: systems },
   { title: "Turn 45 minutes into one email", group: fun, concept: "call" },
-  { title: "Filter out ghost jobs", quip: Jobs, group: everyday },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
-  { title: "Two payment alerts, one pizza", lab: Payments, group: systems },
-  { title: "Undo a like on an old post", quip: Like, group: fun },
   { title: "Choose dinner together", group: future, concept: "table" },
-  { title: "When to pause an app rollout", lab: Rollout, group: systems },
-  { title: "Snooze a text for later", src: "apple-messages-for-later", group: everyday },
-  { title: "A calculator that offers tutoring", quip: Calculator, group: fun },
-  { title: "Trade drinks for a window seat", quip: Flight, group: fun },
-  { title: "What does this meeting cost?", quip: Meeting, group: everyday },
-  { title: "Open the curtains for a forecast", src: "curtains-with-weather", group: future },
-  { title: "Find where new users drop off", lab: Funnel, group: systems },
 ];
 
 const displays = [
@@ -194,7 +195,6 @@ export function ExperimentsGallery() {
             onClick={() => setCategory(label)}>{label}</button>
         ))}
       </div>
-      <p className="studio-note">Concept prototypes · Simulated data</p>
       <div className="collection" data-category={category} key={category} ref={collection}>
         {tiles.map(({title, quip, lab, src, concept}) => {
           if (concept) return <Studio key={concept} id={concept} title={title}/>;

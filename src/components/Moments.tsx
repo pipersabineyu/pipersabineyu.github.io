@@ -1,11 +1,10 @@
-import { useState } from "react";
 import type { Scene, Concept } from "./Studio";
 
 const pic = (n: number) => ({
   backgroundImage: "url(/experiments/studio/" + n + ".webp)",
 });
 
-function Chat({ step, go }: Scene) {
+function Chat({ step }: Scene) {
   const plan = step >= 4;
   return (
     <>
@@ -29,69 +28,52 @@ function Chat({ step, go }: Scene) {
       </div>
       <div className="ex-plan">
         <b>Flour + Water</b>Friday · 7 pm · 5 people
-        <small>
-          {step === 4
-            ? "Open vote · Inside or out?"
-            : "Your vote · " + (step === 5 ? "Inside" : "Outside")}
-        </small>
-        <button onClick={() => go(5)}>Inside</button>
-        <button onClick={() => go(6)}>Outside</button>
+        <small>Seating still open · Inside or outside?</small>
       </div>
       {!plan && (
-        <button className="ex-primary" onClick={() => go(4)}>
+        <span data-ui="" className="ex-primary">
           Pull out the plan
-        </button>
+        </span>
       )}
     </>
   );
 }
 
-function Dining({ step, go }: Scene) {
-  const [dish, choose] = useState(0);
+function Dining({ step }: Scene) {
+  const dish = step >= 3 ? 0 : 1;
   const foods = ["Basil farfalle", "Garden bowl", "Margherita"];
   return (
     <>
       <small>TABLE 08　/　2040</small>
       <div className="ex-seats">
         {["Jo · Vegetarian", "Kit · $40 total"].map((name, i) => (
-          <button
-            key={name}
-            disabled={i === 1 && step === 0}
-            aria-pressed={step > i}
-            onClick={() => go(step > i ? i : i + 1)}
-          >
+          <span data-ui="" key={name} data-selected={step > i}>
             {step > i ? "✓ " : "Join · "}
             {name}
-          </button>
+          </span>
         ))}
       </div>
       {step >= 2 ? (
         <>
           <div className="ex-plates">
             {foods.map((name, i) => (
-              <button
+              <span
+                data-ui=""
                 key={name}
                 aria-label={name}
-                aria-pressed={i === dish}
+                data-selected={i === dish}
                 style={pic([9, 12, 11][i])}
-                onClick={() => {
-                  choose(i);
-                  go(2);
-                }}
               />
             ))}
           </div>
           <b>{foods[dish]}</b>For two · ${[32, 28, 36][dish]}
-          <button
-            className="ex-primary"
-            onClick={() => go(step === 4 ? 2 : step + 1)}
-          >
+          <span data-ui="" className="ex-primary">
             {step === 2
               ? "Jo · Pick dish"
               : step === 3
-                ? "Jo picked this · Kit, agree?"
+                ? "Jo picked this · Waiting for Kit"
                 : "Both agreed ✓"}
-          </button>
+          </span>
         </>
       ) : (
         <b>
@@ -105,7 +87,7 @@ function Dining({ step, go }: Scene) {
 }
 
 export function Moments(props: Scene & { id: Concept }) {
-  const { step: s, go, id } = props;
+  const { step: s, id } = props;
   switch (id) {
     case "chat":
       return <Chat {...props} />;
@@ -127,9 +109,9 @@ export function Moments(props: Scene & { id: Concept }) {
             </div>
           </div>
           <small>◉　TOKYO　 /　 2040</small>
-          <button className="ex-object-action" onClick={() => go(+!s)}>
-            {s ? "English　 /　 Show original" : "日本語　 /　 Translate"}
-          </button>
+          <span data-ui="" className="ex-object-action">
+            {s ? "English　 /　 Translated" : "日本語　 /　 Original"}
+          </span>
         </>
       );
     case "gate":
@@ -148,9 +130,9 @@ export function Moments(props: Scene & { id: Concept }) {
               ),
             )}
           </div>
-          <button className="ex-primary" onClick={() => go(3)}>
+          <span data-ui="" className="ex-primary">
             {s === 3 ? "Reminder set · 10:38" : "Remind me at 10:38"}
-          </button>
+          </span>
         </>
       );
     case "mix":
@@ -163,9 +145,9 @@ export function Moments(props: Scene & { id: Concept }) {
           </div>
           <b key={s}>{s < 2 ? "Compare our plays?" : "Both on repeat"}</b>
           {s < 2 ? (
-            <button className="ex-primary" onClick={() => go(s + 1)}>
+            <span data-ui="" className="ex-primary">
               {s ? "June · Join blend" : "You · Share history"}
-            </button>
+            </span>
           ) : (
             <>
               <div className="ex-track">
@@ -177,9 +159,9 @@ export function Moments(props: Scene & { id: Concept }) {
               <div className="ex-track">
                 03　Moth Lake <em>June · Folk</em>
               </div>
-              <button className="ex-primary" onClick={() => go(3)}>
+              <span data-ui="" className="ex-primary">
                 {s === 3 ? "Saved to both libraries ✓" : "Save our playlist"}
-              </button>
+              </span>
             </>
           )}
         </>
@@ -190,19 +172,16 @@ export function Moments(props: Scene & { id: Concept }) {
           <div className="ex-plate-photo" style={pic(10)} />
           <small>OLIVA　/　 TABLE 12</small>
           <div className="ex-viewfinder" />
-          <button
-            className="ex-object-action"
-            onClick={() => go(s === 0 ? 2 : 3)}
-          >
+          <span data-ui="" className="ex-object-action">
             {
               [
-                "Allow camera to match dish",
+                "Camera access allowed",
                 "Matching Oliva’s menu…",
-                "Truffle tagliatelle　·　Add $18",
-                "Added to your order ✓",
+                "Truffle tagliatelle　·　$18",
+                "Truffle tagliatelle added ✓",
               ][s]
             }
-          </button>
+          </span>
         </>
       );
     case "call":
@@ -230,13 +209,13 @@ export function Moments(props: Scene & { id: Concept }) {
               <div>?　Who’s on support?</div>
             </div>
           )}
-          <button className="ex-primary" onClick={() => go(s ? 3 : 2)}>
+          <span data-ui="" className="ex-primary">
             {!s
               ? "Turn transcript into email"
               : s === 3
                 ? "Copied to drafts ✓"
                 : "Save draft"}
-          </button>
+          </span>
         </>
       );
     case "road":
@@ -270,13 +249,13 @@ export function Moments(props: Scene & { id: Concept }) {
               </div>
             ),
           )}
-          <button className="ex-primary" onClick={() => go(s < 2 ? 2 : 3)}>
+          <span data-ui="" className="ex-primary">
             {s < 2
               ? "Check dependencies"
               : s === 3
                 ? "Added to planning ✓"
                 : "Flag both for review"}
-          </button>
+          </span>
         </>
       );
   }

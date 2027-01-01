@@ -3,26 +3,25 @@ import { ReplayIcon } from "./PrototypeFrame";
 import { Moments } from "./Moments";
 
 const durations = {
-  travel: [800, 780, 840],
-  undo: [900, 1100, 2000],
+  travel: [950, 900, 900, 2400],
+  undo: [900, 1100, 2000, 2300],
   shop: [900, 950, 980],
-  lens: [1400, 2400],
+  lens: [1400, 2400, 2600],
   edit: [1250],
   door: [1300],
   ring: [1400],
   chat: [700, 550, 600, 1150],
-  mix: [800, 950],
-  gate: [1300, 1200],
+  mix: [800, 950, 2200],
+  gate: [1300, 1200, 1400],
   city: [1500],
-  dish: [1150, 950],
-  table: [850, 850, 1200],
-  call: [1400, 950],
-  road: [1450, 1150],
+  dish: [1150, 950, 1850],
+  table: [850, 850, 1200, 1750],
+  call: [1900, 950, 2000],
+  road: [1450, 1150, 2100],
 };
 export type Concept = keyof typeof durations;
 export type Scene = {
   step: number;
-  go: (step: number) => void;
   active: boolean;
 };
 const photo = (id: number | string) => `url(/experiments/studio/${id}.webp)`;
@@ -33,7 +32,7 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
   const [ready, mount] = useState(false);
   const [reduce, reduceMotion] = useState(false);
   const [take, replay] = useState(0);
-  const [frame, set] = useState({ step: 0, manual: false });
+  const [frame, set] = useState(0);
   const times = durations[id];
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -59,20 +58,16 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  const skip = reduce && !take && !frame.manual;
-  const step = skip ? times.length : frame.step;
+  const skip = reduce && !take;
+  const step = skip ? times.length : frame;
   useEffect(() => {
-    if (!visible || frame.manual || !times[step]) return;
-    const timer = setTimeout(
-      () => set({ step: step + 1, manual: false }),
-      times[step],
-    );
+    if (!visible || !times[step]) return;
+    const timer = setTimeout(() => set(step + 1), times[step]);
     return () => clearTimeout(timer);
-  }, [visible, step, frame.manual, times, take]);
+  }, [visible, step, times, take]);
   const scene = {
     step,
     active: visible && !reduce,
-    go: (n: number) => set({ step: n, manual: true }),
   };
   return (
     <article ref={ref} data-demo={id} aria-label={title}>
@@ -100,7 +95,7 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
           className="replay-demo"
           aria-label={"Replay " + title}
           onClick={() => {
-            set({ step: 0, manual: false });
+            set(0);
             replay((n) => n + 1);
           }}
         >
@@ -115,27 +110,25 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
 function Switch({
   items,
   value,
-  choose,
   label,
 }: {
   items: string[];
   value: number;
-  choose: (i: number) => void;
   label: string;
 }) {
   return (
     <div className="ex-switch" role="group" aria-label={label}>
       {items.map((item, i) => (
-        <button key={item} aria-pressed={value === i} onClick={() => choose(i)}>
+        <span data-ui="" key={item} data-selected={value === i}>
           {item}
-        </button>
+        </span>
       ))}
     </div>
   );
 }
 
-function Travel({ step, go }: Scene) {
-  const [level, change] = useState(1);
+function Travel({ step }: Scene) {
+  const level = step === 0 ? 0 : 1;
   const stages = [
     "Compare 12 flights",
     "Draft itinerary",
@@ -154,10 +147,6 @@ function Travel({ step, go }: Scene) {
         items={["Research", "Plan for me"]}
         value={level}
         label="Agent permissions"
-        choose={(i) => {
-          change(i);
-          go(3);
-        }}
       />
       <div className="ex-flow">
         {stages.map((text, i) => {
@@ -184,23 +173,17 @@ function Travel({ step, go }: Scene) {
           );
         })}
       </div>
-      <div className="ex-confirm" aria-live="polite" key={step + "-" + level}>
+      <div className="ex-confirm" key={step + "-" + level}>
         {!done ? (
           ["Finding flights…", "Comparing fares…", "Preparing your trip…"][step]
         ) : step === 4 ? (
-          level ? (
-            "Booking approved · Demo only"
-          ) : (
-            "Itinerary drafted · Booking on hold"
-          )
-        ) : step === 5 ? (
-          "On hold · No purchase made"
+          "Approved once ·  fare booked"
         ) : (
           <>
             {level ? "Nonrefundable · Book now?" : "Allow itinerary drafting?"}
             <div>
-              <button onClick={() => go(5)}>Hold</button>
-              <button onClick={() => go(4)}>Approve</button>
+              <span data-ui="">Hold</span>
+              <span data-ui="">Approve</span>
             </div>
           </>
         )}
@@ -209,7 +192,7 @@ function Travel({ step, go }: Scene) {
   );
 }
 
-function Undo({ step, go }: Scene) {
+function Undo({ step }: Scene) {
   const saved = step >= 3;
   return (
     <>
@@ -221,10 +204,10 @@ function Undo({ step, go }: Scene) {
           <path d="M45 10V40" />
           <path d="M45 10 V21 Q45 23 50 23 H71 Q76 23 76 28 V40" />
         </svg>
-        <button onClick={() => go(2)} aria-pressed={step === 2}>
+        <span data-ui="" data-selected={step === 2}>
           {saved ? "Restored · June 8" : "Agent used June 1"}{" "}
           {saved ? "✓" : "!"}
-        </button>
+        </span>
         {step > 0 && (
           <div>
             {["Timeline", "Tasks", "Press email"].map((item, i) => (
@@ -245,7 +228,7 @@ function Undo({ step, go }: Scene) {
           </div>
         )}
       </div>
-      <div className="ex-result" aria-live="polite" key={step}>
+      <div className="ex-result" key={step}>
         {step < 2
           ? "Tracing changes…"
           : step === 2
@@ -254,11 +237,7 @@ function Undo({ step, go }: Scene) {
               ? "Restored both edits. Email still sent."
               : "“Correction — we launch June 8.”"}
       </div>
-      <button
-        className="ex-primary"
-        disabled={step === 4}
-        onClick={() => go(step < 2 ? 2 : step + 1)}
-      >
+      <span data-ui="" className="ex-primary">
         {step < 2
           ? "Inspect June 1"
           : step === 2
@@ -266,17 +245,15 @@ function Undo({ step, go }: Scene) {
             : step === 3
               ? "Draft a correction"
               : "Saved for review ✓"}
-      </button>
+      </span>
     </>
   );
 }
 
-function Shop({ step, go }: Scene) {
-  const [fit, setFit] = useState(2);
-  const [kept, mark] = useState<boolean | null>(null);
-  const yes = kept ?? step >= 1;
+function Shop({ step }: Scene) {
+  const fit = step >= 2 ? 0 : 2;
+  const yes = step >= 1;
   const ready = step >= 3;
-  const image = !yes ? 6 : fit === 1 ? 1 : 0;
   return (
     <>
       <small>THE KEEP LIST　/　01</small>
@@ -286,15 +263,9 @@ function Shop({ step, go }: Scene) {
           <div key={n}>
             <div style={{ backgroundImage: photo(n) }} />
             {i === 0 ? (
-              <button
-                aria-pressed={yes}
-                onClick={() => {
-                  mark(!yes);
-                  go(3);
-                }}
-              >
+              <span data-ui="" data-selected={yes}>
                 {yes ? "✓ Kept" : "+ Keep"}
-              </button>
+              </span>
             ) : i === 1 ? (
               "Returned"
             ) : step >= 2 ? (
@@ -310,37 +281,16 @@ function Shop({ step, go }: Scene) {
         items={["Too tight", "Too loose", "Skip"]}
         value={fit}
         label="Why did you return the jeans?"
-        choose={(i) => {
-          setFit(i);
-          go(3);
-        }}
       />
       <div
         className="ex-look"
-        aria-live="polite"
-        key={ready + "-" + image}
-        style={{ backgroundImage: photo(ready ? image : 2) }}
+        key={step >= 3 ? "coat" : "jeans"}
+        style={{ backgroundImage: photo(ready ? 0 : 2) }}
       >
         <div>
           <small>{ready ? "PICKED FOR YOU" : "BASED ON ORDERS"}</small>
-          <b>
-            {!ready
-              ? "Slim denim"
-              : !yes
-                ? "Leather jacket"
-                : fit === 1
-                  ? "Belted trench"
-                  : "Relaxed coat"}
-          </b>
-          {ready
-            ? yes
-              ? fit === 0
-                ? "Like your coat, with more room"
-                : fit === 1
-                  ? "A closer fit at the waist"
-                  : "Inspired by your coat"
-              : "Pairs with your tee"
-            : "Updating your picks…"}
+          <b>{ready ? "Relaxed coat" : "Slim denim"}</b>
+          {ready ? "Like your coat, with more room" : "Updating your picks…"}
         </div>
       </div>
     </>
@@ -377,8 +327,8 @@ function Seal({ blue = false }: { blue?: boolean }) {
   );
 }
 
-function Experts({ step, go }: Scene) {
-  const speed = step === 1 || step === 4;
+function Experts({ step }: Scene) {
+  const speed = step === 1;
   return (
     <>
       <small>✳　Claude Lenses</small>
@@ -399,28 +349,21 @@ function Experts({ step, go }: Scene) {
         label="Decision priority"
         items={["Speed", "Stability"]}
         value={speed ? 0 : 1}
-        choose={(i) => go(i + 1)}
       />
-      <div key={step} className="ex-verdict" aria-live="polite">
-        {step === 4
-          ? "Your call · Internal only"
-          : step === 3
-            ? "Your call · Launch on hold"
-            : speed
-              ? "Stage internally. Ship after the fix."
-              : "Delay for a fix and a full retest."}
+      <div key={step} className="ex-verdict">
+        {step === 3
+          ? "Your call · Launch on hold"
+          : speed
+            ? "Stage internally. Ship after the fix."
+            : "Delay for a fix and a full retest."}
       </div>
-      <button
-        className="ex-primary"
-        onClick={() => go(speed ? 4 : 3)}
-        disabled={step >= 3}
-      >
+      <span data-ui="" className="ex-primary">
         {step >= 3
           ? "Decision recorded"
           : speed
             ? "Stage internally"
             : "Keep launch on hold"}
-      </button>
+      </span>
     </>
   );
 }
@@ -445,21 +388,20 @@ const edits = [
     lines: ["A little distance", "A quiet morning", "Room to breathe"],
   },
 ];
-function Cuts({ step, go, active }: Scene) {
+function Cuts({ step, active }: Scene) {
   const [cut, select] = useState(0);
-  const [picked, lock] = useState(false);
   const [index, next] = useState(0);
   const edit = edits[cut];
   useEffect(() => {
     if (!step || !active) return;
     const last = index === edit.order.length - 1;
-    if (last && (picked || cut === edits.length - 1)) return;
+    if (last && cut === edits.length - 1) return;
     const timer = setTimeout(() => {
       if (last) select(cut + 1);
       next(last ? 0 : index + 1);
     }, edit.ms);
     return () => clearTimeout(timer);
-  }, [step, active, index, edit, picked, cut]);
+  }, [step, active, index, edit, cut]);
   return (
     <>
       <small>✳ Stitch　 /　 Camera roll</small>
@@ -487,36 +429,21 @@ function Cuts({ step, go, active }: Scene) {
       </div>
       <div className="ex-film">
         {edit.order.map((n, i) => (
-          <button
+          <span
+            data-ui=""
             key={n}
             aria-label={"Frame " + (i + 1)}
-            aria-pressed={i === index}
+            data-selected={i === index}
             style={{ backgroundImage: photo(n) }}
-            onClick={() => {
-              lock(true);
-              next(i);
-              go(1);
-            }}
           />
         ))}
       </div>
-      <Switch
-        label="Story edit"
-        items={edits.map((e) => e.name)}
-        value={cut}
-        choose={(i) => {
-          lock(true);
-          select(i);
-          next(0);
-          go(1);
-        }}
-      />
+      <Switch label="Story edit" items={edits.map((e) => e.name)} value={cut} />
     </>
   );
 }
 
-function ObjectStudy({ step, go, door }: Scene & { door: boolean }) {
-  const [angle, rotate] = useState(8);
+function ObjectStudy({ step, door }: Scene & { door: boolean }) {
   const on = !!step;
   return (
     <>
@@ -525,7 +452,7 @@ function ObjectStudy({ step, go, door }: Scene & { door: boolean }) {
           <small className="ex-year">ENTRY　/　2035</small>
           <div
             className="ex-wood"
-            style={{ transform: "rotateY(" + (-12 + angle * 2.2) + "deg)" }}
+            style={{ transform: on ? "rotateY(6deg)" : "rotateY(-7deg)" }}
           >
             <div className="ex-plate">
               <div className="ex-pixel" key={step}>
@@ -560,7 +487,7 @@ function ObjectStudy({ step, go, door }: Scene & { door: boolean }) {
           <b>{on ? "Essentials only" : "All interruptions"}</b>
           <div
             className="ex-metal"
-            style={{ backgroundImage: photo("dial" + angle) }}
+            style={{ backgroundImage: photo("dial8") }}
           />
           <div className="ex-devices">
             {["Phone", "Watch", "Laptop"].map((name, i) => (
@@ -588,28 +515,15 @@ function ObjectStudy({ step, go, door }: Scene & { door: boolean }) {
           </div>
         </>
       )}
-      <small className="ex-drag">↔ Drag to rotate</small>
-      <input
-        type="range"
-        min="0"
-        max="16"
-        value={angle}
-        aria-label={door ? "Rotate door" : "Rotate ring"}
-        onChange={(e) => rotate(Number(e.target.value))}
-      />
-      <button
-        className="ex-object-action"
-        aria-pressed={on}
-        onClick={() => go(on ? 0 : 1)}
-      >
+      <span data-ui="" className="ex-object-action" data-selected={on}>
         {door
           ? on
-            ? "Back inside"
-            : "Approach the door"
+            ? "Rain expected at 4"
+            : "Leaving home"
           : on
-            ? "Unmute · Family calls always ring"
-            : "Turn to quiet mode"}
-      </button>
+            ? "Family calls still ring"
+            : "Switching to quiet mode"}
+      </span>
     </>
   );
 }
