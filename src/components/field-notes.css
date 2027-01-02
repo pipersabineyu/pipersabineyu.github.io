@@ -175,7 +175,7 @@
 .studio.ex-grammar {height:108cqw;background:radial-gradient(ellipse at 50% 28%,#223940,#131f24 54%);color:white;font:700 5cqw/1.25 var(--font-figtree),Arial,sans-serif;text-align:center;letter-spacing:-.02em}
 .duo-lesson {padding:4cqw 7cqw}
 .duo-time {color:#ffc74f;letter-spacing:.08em;font-weight:850;animation:ex-enter .4s both}
-.duo-owl {width:33cqw;margin:1cqw auto;display:block}
+.duo-owl {overflow:visible;width:33cqw;margin:1cqw auto;display:block}
 .duo-lid {transform-origin:0 27px;transform:scaleY(0);transition:transform .32s}
 .duo-lesson[data-again=true] .duo-lid {transform:none}
 .duo-line,.duo-terms {font-size:5.5cqw;letter-spacing:-.025em}
@@ -223,3 +223,30 @@
 @media (prefers-reduced-motion: reduce) {
   .ex-mail[data-step="7"] .mail-laptop {transform:translate(5cqw,17cqw) scale(2.2)}
 }
+
+.duo-body {transform-origin:65px 122px}
+.duo-wing {transform-origin:32px 63px}
+.duo-wing.right {transform-origin:98px 63px}
+.duo-shadow {transform-origin:64px 122px}
+.duo-count {display:flex;align-items:center;justify-content:center;gap:2cqw;color:#ffac1c;font-size:8cqw;letter-spacing:-.04em;font-weight:850}
+.duo-count svg {width:7cqw}
+.duo-calendar {display:grid;grid-template-columns:repeat(10,1fr);gap:1cqw;margin:5cqw auto}
+.duo-calendar div {display:grid;place-items:center;aspect-ratio:1;border-radius:50%;font-size:3.5cqw;background:#354750;color:#bbccd3;transition:background .18s,color .18s}
+.duo-calendar [data-done=true] {color:#503002;background:#ffb524;font-size:4.5cqw}
+@media (prefers-reduced-motion:no-preference) {
+  [data-dancing=true] .duo-body {animation:duo-hop .48s ease-in-out 6 alternate}
+  [data-dancing=true] .duo-shadow {animation:duo-shadow .48s ease-in-out 6}
+  [data-dancing=true] .duo-wing {animation:duo-flap .24s ease-in-out 12 alternate}
+  [data-dancing=true] .duo-wing.right {--flap:-85deg}
+  .duo-count,.duo-days [data-chosen=true] {animation:duo-pop .32s ease-out}
+  [data-again=true] .duo-body {animation:duo-stop .38s ease-out}
+}
+@keyframes duo-hop {
+  0%,100% {transform:scale(1.04,.96)}
+  45%,55% {transform:translateY(-12px) rotate(6deg) scale(.98,1.03)}
+  85% {transform:scale(1.09,.91)}
+}
+@keyframes duo-shadow {50% {transform:scaleX(.7);opacity:.4}}
+@keyframes duo-flap {to {transform:rotate(var(--flap,85deg))}}
+@keyframes duo-pop {from {transform:scale(.88)} 65% {transform:scale(1.06)}}
+@keyframes duo-stop {30% {transform:translateX(-5px)} 65% {transform:translateX(3px)}}

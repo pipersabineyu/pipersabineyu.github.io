@@ -84,8 +84,28 @@ export function Meeting({ step }: Frame) {
   </div>;
 }
 
+// Keep the typing cadence on the gallery clock so scrolling away pauses the draft.
+const draft = [
+  ...Array.from({ length: 55 }, (_, i) => 3 + i),
+  ...Array.from({ length: 49 }, (_, i) => 56 - i),
+  ...Array.from({ length: 86 }, (_, i) => 9 + i),
+];
+
+export const receiptTimes = [
+  1250, 950,
+  ...draft.map((dots, i) => {
+    if (dots === 57 || dots === 94) return 580;
+    if (dots === 8 && draft[i - 1] === 9) return 460;
+    if (dots < draft[i - 1]) return 19;
+    if (i === 0) return 320;
+    return dots % 17 === 0 ? 126 : [37, 45, 30, 34, 42][i % 5];
+  }),
+  620, // Clear the whole draft and let the silence sit before the reply.
+];
+
 export function Receipt({ step }: Frame) {
-  const replied = step >= 6;
+  const cleared = step === receiptTimes.length - 1;
+  const dots = draft[step - 2 - (cleared ? 1 : 0)];
   return <div className="receipt">
     <header>Alex</header>
     <div className="compose">{step ? "iMessage" : "I’m sorry about last night"}{!step && <i className="send">↑</i>}</div>
@@ -93,9 +113,12 @@ export function Receipt({ step }: Frame) {
       <small>Today 9:41 PM</small>
       <div className="outgoing">I’m sorry about last night</div>
       <p>Read 9:41 PM</p>
-      {step >= 2 && <div className="alex-reply" data-sent={replied}>
-        {replied ? "k" : Array.from({length:[0,0,3,24,60,96][step]},(_,i)=><i key={i}/>)}
+      {dots && <div className="alex-reply" data-cleared={cleared}
+        style={{width: (8 + Math.min(dots, 12) * 4.6 - 1.6) + "cqw",
+          height: (6 + Math.ceil(dots / 12) * 4.6 - 1.6) + "cqw"}}>
+        {Array.from({length: dots}, (_, i) => <i key={i}/>)}
       </div>}
+      {step === receiptTimes.length && <div className="alex-reply alex-sent">k</div>}
     </>}
   </div>;
 }

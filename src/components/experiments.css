@@ -354,13 +354,21 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .receipt .compose {bottom:9cqw;line-height:6cqw}
 .receipt .outgoing {width:fit-content;background:#1684ff}
 .receipt p,.receipt small {font-size:3.9cqw}
-.alex-reply {background:#28282c;color:white;display:grid;grid-template-columns:repeat(12,3cqw);gap:1.6cqw;padding:3cqw 4cqw;width:62cqw;height:42cqw;overflow:hidden;border-radius:6cqw 6cqw 6cqw 1cqw;transition:width .32s,height .45s}
-.alex-reply:where(:not(:has(i:nth-child(61)))) {height:28cqw}
-.alex-reply:where(:not(:has(i:nth-child(25)))) {height:14cqw}
-.alex-reply:where(:not(:has(i:nth-child(4)))) {width:21cqw;height:10cqw}
-.alex-reply[data-sent=true] {display:flex;align-items:center;width:12cqw;height:12cqw;transition-duration:.2s}
-.alex-reply i {width:3cqw;height:3cqw;border-radius:100%;background:#64646b;animation:alex-dot .38s both}
-.alex-reply i:nth-last-child(-n+3) {animation:alex-dot .8s infinite alternate}
-.alex-reply i:nth-last-child(2) {animation-delay:.14s}
-.alex-reply i:last-child {animation-delay:.28s}
-@keyframes alex-dot {from {background:#eee;scale:.75} to {background:#606066}}
+.alex-reply {
+  background:#28282c;color:white;display:grid;grid-template-columns:repeat(12,3cqw);
+  grid-auto-rows:3cqw;gap:1.6cqw;padding:3cqw 4cqw;border-radius:6cqw 6cqw 6cqw 1cqw;
+  transform-origin:bottom left;
+  transition:width 90ms ease-out,height 150ms ease-out,opacity 150ms,transform 190ms ease-in;
+}
+.alex-reply[data-cleared=true] {opacity:0;transform:translateY(2cqw) scale(.86)}
+.alex-reply i {width:3cqw;height:3cqw;border-radius:100%;background:#626268;transition:background .18s}
+.alex-reply i:nth-last-child(3) {background:#85858b}
+.alex-reply i:nth-last-child(2) {background:#ababaf}
+.alex-reply i:last-child {background:#dedee1}
+.alex-sent {display:flex;width:fit-content;min-width:12cqw;justify-content:center}
+@media (prefers-reduced-motion:no-preference) {
+  .alex-reply {animation:alex-in .2s cubic-bezier(.2,.8,.2,1)}
+  .alex-reply i {animation:alex-type 100ms ease-out}
+}
+@keyframes alex-type {from {opacity:0;transform:scale(.55)}}
+@keyframes alex-in {from {opacity:0;transform:translateY(1.5cqw) scale(.85)}}

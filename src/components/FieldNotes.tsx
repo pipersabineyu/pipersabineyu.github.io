@@ -118,14 +118,17 @@ function Seat({step:s}: Scene) {
 
 function Grammar({step}: Scene) {
   const reviewing = step === 3 || step === 4;
-  const pledged = step === 5;
-  const missed = step >= 6;
-  return <div className="duo-lesson" data-again={missed}>
-    <div className="duo-time">{missed ? "DAY 29 · STREAK BROKEN" : pledged ? "DAY 1 OF 30" : "STREAK PLEDGE"}</div>
+  const days = [1, 7, 14, 21, 27, 28];
+  const day = days[step - 5];
+  const missed = step >= 5 + days.length;
+  return <div className="duo-lesson" data-again={missed} data-dancing={!!day}>
+    <div className="duo-time">{missed ? "DAY 29 · STREAK BROKEN" : day ? "30-DAY PLEDGE" : "STREAK PLEDGE"}</div>
     <svg className="duo-owl" viewBox="0 0 132 132" aria-hidden>
-        <ellipse cx="64" cy="122" rx="45" ry="5" fill="#091b22"/>
+        <ellipse className="duo-shadow" cx="64" cy="122" rx="45" ry="5" fill="#091b22"/>
+        <g className="duo-body">
         <g fill="#ff9900"><rect x="37" y="101" width="18" height="23" rx="9"/><rect x="74" y="101" width="18" height="23" rx="9"/></g>
-        <path fill="#58bb00" d="M35 57Q9 52 3 86Q2 100 25 85L35 76M94 56q27 3 35 33Q125 104 97 82"/>
+        <path className="duo-wing" fill="#58bb00" d="M35 57Q9 52 3 86Q2 100 25 85L35 76"/>
+        <path className="duo-wing right" fill="#58bb00" d="M94 56q27 3 35 33Q125 104 97 82"/>
         <g fill="#58cc02">
           <path d="M20 15Q22 7 28 11L47 20Q64 17 83 20L103 11Q110 8 110 20V72Q110 114 65 114T20 72Z"/>
           <ellipse cx="65" cy="41" rx="44" ry="24"/>
@@ -141,11 +144,20 @@ function Grammar({step}: Scene) {
         <path d="M55 72Q65 94 75 72" fill="#ff9000"/>
         <path d="M53 72Q65 54 77 72Q66 79 53 72" fill="#ffca00"/>
         <path d="M61 68l5-1" stroke="#fff28a" strokeWidth="3.5" strokeLinecap="round"/>
+        </g>
       </svg>
-    {pledged || missed ? <div key={step} className="duo-outcome">
-      {missed ? <>Cinco dólares.<div>You missed day 29 of your 30-day pledge. We charged $5 to Visa •••• 4242.</div></> :
-        <>It’s a promise!<div>One lesson a day for 30 days.<br/>Your $5 is safe. For now.</div></>}
-      <div className="duo-check">{missed ? "Learn from my mistake" : "Start my first lesson"}</div>
+    {missed ? <div className="duo-outcome">
+      Cinco dólares.
+      <div>You missed day 29 of your 30-day pledge. We charged $5 to Visa •••• 4242.</div>
+      <div className="duo-check">Learn from my mistake</div>
+    </div> : day ? <div className="duo-run">
+      <div className="duo-count" key={day}>
+        <svg viewBox="0 0 32 38" aria-hidden><path fill="#ff9600" d="M14 1Q27 7 26 19Q30 18 30 13C38 45 -6 43 2 19L8 10L9 18Q17 11 14 1"/><path fill="#ffdf31" d="M17 17C15 24 8 24 10 31C13 39 30 33 17 17"/></svg>
+        {day} day{day===1 ? "" : "s"}
+      </div>
+      <div className="duo-calendar">{Array.from({length:30}, (_,i)=>
+        <div key={i} data-done={i<day} style={{transitionDelay: (i%7)*38+"ms"}}>{i<day ? "✓" : i+1}</div>
+      )}</div>
     </div> : <>
       <div className="duo-line">I promise to practice for</div>
       <div className="duo-days">{[30,60,90].map(days=>
@@ -222,7 +234,7 @@ export const notes = {
   finder: {view: Files, times:[1200,1250,950]},
   sheet: {view: Sheet, times:[1600,1600,950]},
   seat: {view: Seat, times:[2850,1050,1650]},
-  grammar: {view: Grammar, times:[1550,1100,1450,2350,1100,2250]},
+  grammar: {view: Grammar, times:[1400,1000,1350,2050,1050,720,480,480,480,480,1050]},
   date: {view: DateCard, times:[2150,1750]},
   essay: {view: Typing, times:[1000,850,850,1600]},
   policy: {view: Meal, times:[1450,1300,1900]},
