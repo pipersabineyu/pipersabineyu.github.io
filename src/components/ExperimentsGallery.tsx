@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PrototypeFrame, ReplayIcon } from "./PrototypeFrame";
+import { PrototypeFrame } from "./PrototypeFrame";
 import { Fries, Meeting, Salary, Receipt, Like, Flight, Jobs, Calculator } from "./ProductQuips";
 import "./experiments.css";
 
@@ -24,7 +24,7 @@ const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
   { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
-  { title: "Get a reminder on your way out", group: future, concept: "door" },
+  { title: "Feel a rain alert in the door handle", group: future, concept: "door" },
   { title: "Order what they’re having", group: fun, concept: "dish" },
   { title: "Count every reread", quip: Receipt, group: fun },
   { title: "Choose dinner together", group: future, concept: "table" },
@@ -85,12 +85,20 @@ function Walkthrough({ demo: Demo, title }: { demo: typeof Fries; title: string 
       clearTimeout(timer);
       clearTimeout(zoomTimer);
       motion?.cancel();
-      if (reduced.matches && !replay) {
+      if (reduced.matches) {
         camera.dataset.focus = "true";
         setStep(times.length);
         return;
       }
-      if (!visible || document.hidden || index >= times.length) return;
+      if (!visible || document.hidden) return;
+      if (index >= times.length) {
+        timer = window.setTimeout(() => {
+          setStep(0);
+          setReplay(n => n + 1);
+        }, 3200);
+        return;
+      }
+      setStep(index);
       const delay = times[index];
       if (index === 0) {
         zoomTimer = window.setTimeout(() => { camera.dataset.focus = "true"; }, app === "schedule" ? 650 : delay - 720);
@@ -149,10 +157,6 @@ function Walkthrough({ demo: Demo, title }: { demo: typeof Fries; title: string 
         {desktop && <svg viewBox="0 0 24 28"><path d="M2 2L21 16L13 17L17 24L12 26L8 18L2 23Z" strokeLinejoin="round" stroke="#fff" strokeWidth="2" fill="#181818"/></svg>}
       </div>
       </div>
-      <button type="button" className="replay-demo" aria-label={`Replay ${title}`}
-        onClick={() => { setStep(0); setReplay(n => n + 1); }}>
-        <ReplayIcon/>
-      </button>
     </div>
     <h2>{title}</h2>
   </article>;

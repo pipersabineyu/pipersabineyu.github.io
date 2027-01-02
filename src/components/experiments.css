@@ -117,11 +117,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .math button { border-radius:50%; height:16cqw; width:16cqw; font-size:6cqw; }
 .math button:first-child { background:#aaa; }
 .quip-stage { position:relative; }
-.collection .replay-demo {
-  position:absolute; top:8px; right:8px; z-index:10; display:grid; place-items:center;
-  width:30px; height:30px; background:#fff; color:#202124; border-radius:50%; box-shadow:0 1px 5px #0002;
-}
-.collection .replay-demo:hover { color:var(--accent); }
 .dash strong { font-size:6cqw; margin:5cqw 0 2cqw; }
 .food { display:grid; grid-template-columns:17cqw 1fr auto; align-items:center; gap:3cqw; padding:1cqw 0; border-bottom:1px solid #eee; }
 .food img { width:17cqw; }
@@ -205,7 +200,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 @media (prefers-reduced-motion:reduce) { .receipt .typing { display:none; } .collection * { transition:none !important; } }
 @media (max-width: 520px) { .filters { gap:1vw; justify-content:space-between; } .filters button { padding:7px 1.2vw; white-space:nowrap; font-size:clamp(10px,3vw,13px); } }
 
-/* Content-sized gallery with an untransformed stage for replay controls. */
+/* Content-sized gallery. */
 .collection {row-gap:34px;align-items:start}
 .collection[data-packed] {grid-auto-rows:1px;row-gap:0}
 .collection article {margin:0}
@@ -347,7 +342,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 @media (max-width:700px) {
   .experiments .filters { gap:2px; justify-content:space-between; margin-bottom:18px }
   .experiments .filters button { min-height:44px; padding:6px 1.6vw; min-width:36px; font-size:clamp(11px,3.25vw,14px) }
-  .collection .replay-demo::before { content:""; position:absolute; inset:-7px; border-radius:50% }
   .collection h2 { font-size:min(14px,4.55cqw) }
 }
 

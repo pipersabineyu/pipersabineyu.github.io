@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ReplayIcon } from "./PrototypeFrame";
 import { Moments } from "./Moments";
 
 const durations = {
@@ -8,9 +7,9 @@ const durations = {
   shop: [900, 950, 980],
   lens: [1400, 2400, 2600],
   edit: [1250],
-  door: [1300],
+  door: [1150, 1500, 950],
   hush: [1550, 800],
-  chat: [850, 1050, 1300, 1050, 1150, 1450, 650, 1450, 650],
+  chat: [850, 1050, 1150, 650, 1150, 650, 1050, 1150, 1450, 650, 1450, 650],
   mix: [800, 950, 2200],
   gate: [1300, 1200, 1400],
   city: [1700, 850, 750, 800],
@@ -58,13 +57,19 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-  const skip = reduce && !take;
-  const step = skip ? times.length : frame;
+  const step = reduce ? times.length : frame;
   useEffect(() => {
-    if (!visible || !times[step]) return;
+    if (!visible || reduce) return;
+    if (step === times.length) {
+      const restart = setTimeout(() => {
+        set(0);
+        replay(n => n + 1);
+      }, 3200);
+      return () => clearTimeout(restart);
+    }
     const timer = setTimeout(() => set(step + 1), times[step]);
     return () => clearTimeout(timer);
-  }, [visible, step, times, take]);
+  }, [visible, reduce, step, times]);
   const scene = {
     step,
     active: visible && !reduce,
@@ -91,16 +96,6 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
             )}
           </div>
         )}
-        <button
-          className="replay-demo"
-          aria-label={"Replay " + title}
-          onClick={() => {
-            set(0);
-            replay((n) => n + 1);
-          }}
-        >
-          <ReplayIcon />
-        </button>
       </div>
       <h2>{title}</h2>
     </article>
@@ -448,10 +443,10 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
         <div className="ex-hall" style={{ backgroundImage: photo(22) }}>
           <div
             className="ex-wood"
-            style={{ transform: on ? "rotateY(6deg)" : "rotateY(-7deg)" }}
+            data-opening={step >= 2}
           >
             <div className="ex-plate">
-              <div className="ex-pixel" key={step}>
+              <div className="ex-pixel" key={Number(on)}>
                 {on ? (
                   <>
                     <svg viewBox="0 0 40 34" aria-hidden>
@@ -473,9 +468,13 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
                 )}
               </div>
               <i />
-              <div className="ex-handle" />
+              <div className="ex-handle" data-rain={on} />
             </div>
           </div>
+          {step >= 2 && <div className="ex-buzz">
+            <svg viewBox="0 0 28 22" aria-hidden><path d="M4 4Q0 11 4 18M8 6Q5 11 8 16M20 6Q23 11 20 16M24 4Q28 11 24 18M12 5h4v12h-4Z"/></svg>
+            Two taps as you turn the handle
+          </div>}
         </div>
       ) : (
         <>

@@ -43,26 +43,6 @@ const SCREEN_RADIUS_RATIO = 32 / 260;
 // truncated sliver of it.
 const CLIP_MARGIN = 1;
 
-// Same refresh glyph as the home page's "Replay intro" control, so the two
-// replay affordances read as the same action across the site.
-export function ReplayIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 12a9 9 0 1 1-3-6.7" />
-      <polyline points="21 3 21 9 15 9" />
-    </svg>
-  );
-}
-
 // The bezel is always within a few levels of <body>, so a shallow
 // breadth-first walk finds it without touching the thousands of nodes some
 // of these prototypes render inside the screen. One prototype nests it 7
@@ -107,25 +87,23 @@ export function PrototypeFrame({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [fit, setFit] = useState<Fit | null>(null);
-  // Bumping this remounts the iframe (fresh `key`), which is a reliable way
-  // to restart a self-contained prototype from its own beginning — reusing
-  // the same DOM node's `src` isn't guaranteed to force a reload.
-  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
-    const sync = () => setShouldLoad(visible && !reduced.matches);
+    const sync = () => setShouldLoad(visible && !document.hidden && !reduced.matches);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
     observer.observe(el);
+    document.addEventListener("visibilitychange", sync);
     reduced.addEventListener("change", sync);
     return () => {
       reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
       observer.disconnect();
     };
   }, []);
@@ -212,13 +190,11 @@ export function PrototypeFrame({
   // (plus a couple of beats after, for fonts and entry animations that
   // settle late) is what keeps the fit correct rather than locked to the
   // placeholder that was there first.
-  // Re-runs the same settle-in retry timers a fresh load gets, so a manual
-  // replay re-fits the bezel exactly like the first load did.
   useEffect(() => {
     if (!shouldLoad) return;
     const timers = [400, 1200, 2500].map((ms) => setTimeout(measure, ms));
     return () => timers.forEach(clearTimeout);
-  }, [shouldLoad, measure, reloadKey]);
+  }, [shouldLoad, measure]);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -227,12 +203,6 @@ export function PrototypeFrame({
     resize.observe(box);
     return () => resize.disconnect();
   }, [measure]);
-
-  const replay = useCallback(() => {
-    setShouldLoad(true);
-    setFit(null);
-    setReloadKey((k) => k + 1);
-  }, []);
 
   return (
     <div className="group relative w-full">
@@ -288,7 +258,6 @@ export function PrototypeFrame({
           )}
           {shouldLoad ? (
             <iframe
-              key={reloadKey}
               ref={iframeRef}
               title={title}
               src={src}
@@ -322,14 +291,6 @@ export function PrototypeFrame({
           )}
         </div>
 
-      <button
-        type="button"
-        onClick={replay}
-        aria-label={`Replay ${title}`}
-        className="replay-demo"
-      >
-        <ReplayIcon />
-      </button>
     </div>
   );
 }

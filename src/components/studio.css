@@ -499,6 +499,24 @@
     ),
     repeating-linear-gradient(91deg, #79462c, #a8693d 6cqw, #734328 17cqw);
 }
+.ex-wood[data-opening=true] {transform:translateX(4%) rotateY(-15deg)}
+.ex-handle {transition:transform .38s ease-out,box-shadow .35s}
+.ex-handle[data-rain=true] {
+  box-shadow:0 0 0 .85cqw #b8eeff,0 0 5cqw 1.2cqw #49bfff,2cqw 3cqw 3cqw #0008;
+}
+.ex-wood[data-opening=true] .ex-handle {transform:rotate(14deg)}
+.ex-door[data-step="2"] .ex-handle:after {animation:handle-buzz .24s ease-out 2}
+@keyframes handle-buzz {
+  15%,55% {transform:translateY(.48cqw)}
+  35%,75% {transform:translateY(-.48cqw)}
+}
+.ex-buzz {
+  position:absolute;bottom:6cqw;left:50%;translate:-50% 0;
+  display:flex;align-items:center;gap:2cqw;white-space:nowrap;
+  padding:2.6cqw 4cqw;border-radius:10cqw;font-size:3.95cqw;
+  background:#171510e8;color:white;animation:ex-enter .35s backwards;
+}
+.ex-buzz svg {width:6cqw;stroke:#b8eeff;stroke-width:1.8;stroke-linecap:round;fill:none}
 .ex-plate {
   position: absolute;
   top: 11%;
@@ -735,6 +753,19 @@
 .msg-shared {font-size:3.55cqw;color:#4b5952;margin-top:3cqw}
 .msg-compose {position:absolute;bottom:3.2cqw;left:4cqw;right:4cqw;gap:2cqw;color:#86868c}
 .msg-compose i {display:grid;place-items:center;width:6cqw;height:6cqw;font:5cqw/1 Arial;border-radius:50%;background:#eeeef1}
+.msg-compose i {position:relative}
+.msg-compose i[data-open=true] {background:#d6d6db;color:#353539}
+.msg-menu {
+  position:absolute;bottom:11cqw;left:3cqw;
+  background:#fafafaeF;backdrop-filter:blur(10px);
+  padding:1.2cqw;border-radius:3cqw;box-shadow:0 2cqw 6cqw #10102028,0 0 0 1px #0002;
+  transform-origin:5cqw bottom;animation:msg-pop .22s cubic-bezier(.18,.83,.27,1.1);
+}
+@keyframes msg-pop {from {transform:translateY(1cqw) scale(.86);opacity:0}}
+.msg-menu>div {position:relative;display:flex;align-items:center;gap:2.4cqw;padding:1.8cqw 4cqw 1.8cqw 2cqw;border-radius:1.8cqw}
+.msg-menu svg:not(.msg-click) {width:4.6cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.msg-menu [data-click=true] {animation:msg-choose .12s .27s forwards}
+@keyframes msg-choose {to {background:#087cf6;color:white}}
 .msg-compose div {flex:1;border:1px solid #dedee3;border-radius:7cqw;padding:1.15cqw 3cqw;font-size:3.65cqw}
 .ex-call .ex-primary {
   position: absolute;
@@ -1015,6 +1046,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .collection .studio *,
+  .collection .studio *::after,
   .collection article {
     animation: none !important;
     transition: none !important;

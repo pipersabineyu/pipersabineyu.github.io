@@ -5,11 +5,11 @@ const pic = (n: number) => ({
 });
 
 function Chat({ step }: Scene) {
-  const reading = step >= 3;
-  const details = step >= 4;
-  const options = step >= 5;
-  const patio = step >= 7;
-  const booked = step >= 9;
+  const reading = step >= 6;
+  const details = step >= 7;
+  const options = step >= 8;
+  const patio = step >= 10;
+  const booked = step >= 12;
   return (
     <div className="msg-window" data-options={options}>
       <header>
@@ -44,12 +44,20 @@ function Chat({ step }: Scene) {
         {details && <div className="msg-details">Friday · 7 pm · 5 guests{booked && " · Patio"}</div>}
         {options && !booked && <div className="msg-actions">
           <div>Inside</div>
-          <div data-picked={patio}>Patio{patio && " ✓"}{step === 6 && <Click/>}</div>
-          {patio && <div>Book for 5{step === 8 && <Click/>}</div>}
+          <div data-picked={patio}>Patio{patio && " ✓"}{step === 9 && <Click/>}</div>
+          {patio && <div>Book for 5{step === 11 && <Click/>}</div>}
         </div>}
         {booked && <div className="msg-shared">Shared with Dinner club</div>}
       </div>}
-      <div className="msg-compose"><i>+</i><div>iMessage</div></div>
+      <div className="msg-compose">
+        <i data-open={step === 4 || step === 5}>+{step === 3 && <Click/>}</i>
+        <div>iMessage</div>
+      </div>
+      {(step === 4 || step === 5) && <div className="msg-menu">
+        <div><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 4 3 5-6 5 6"/></svg>Photos</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Location</div>
+        <div data-click={step === 5}><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 3 3 5-5"/></svg>Make plans{step === 5 && <Click/>}</div>
+      </div>}
     </div>
   );
 }
