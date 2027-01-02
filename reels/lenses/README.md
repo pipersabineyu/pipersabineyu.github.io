@@ -4,7 +4,7 @@ This is an independent speculative product. The draft, data, methods and authors
 
 ## Preview
 
-From the root of the review worktree, use Node 22 and npm ci. Run npm run build, then node reels/lenses/preview.cjs. Visit http://127.0.0.1:4137/work/claude-lenses. The preview serves only the static out directory on loopback and resolves the two top-level Next prefetch filenames locally. No site deployment is involved.
+From the root of the review worktree, use Node 22 and npm ci. Run npm run build, then node reels/lenses/preview.cjs. Visit http://127.0.0.1:4137/work/claude. The preview serves only the static out directory on loopback and resolves the two top-level Next prefetch filenames locally. No site deployment is involved.
 
 ## Workspace film · 55 seconds
 
@@ -35,7 +35,7 @@ The last two commands regenerate the web cuts and posters under public/media/cla
 - src/lib/lenses.js holds the shared fictional review content.
 - model.js, portrait.js and motion.js draw both layouts. The shots array controls transitions.
 - render.mjs synthesizes the original tactile sounds and encodes both quality levels.
-- src/app/work/claude-lenses contains the chapter layout, prototype state and Margin viewer.
+- src/app/work/claude contains the chapter layout, prototype state and Margin viewer.
 
 ## Checks
 

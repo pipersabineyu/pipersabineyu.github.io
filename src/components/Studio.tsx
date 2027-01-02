@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Moments } from "./Moments";
+import { Pickup } from "./Pickup";
 import { notes } from "./FieldNotes";
 
 const edits = [
@@ -24,6 +25,7 @@ const edits = [
 ];
 const cutDuration = edits.reduce((sum, edit) => sum + edit.order.length * edit.ms, 0);
 const durations = {
+  pickup: [2000, 2000, 1850, 1700],
   travel: [950, 900, 900, 2400],
   undo: [900, 1100, 2000, 2300],
   shop: [900, 950, 980],
@@ -103,7 +105,7 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
       <div className={"studio ex-" + id} data-live={visible} data-step={step}>
         {ready && (
           <div key={take} className="ex-stage">
-            {Note ? <Note {...scene}/> : id === "travel" ? (
+            {id === "pickup" ? <Pickup {...scene}/> : Note ? <Note {...scene}/> : id === "travel" ? (
               <Travel {...scene} />
             ) : id === "undo" ? (
               <Undo {...scene} />

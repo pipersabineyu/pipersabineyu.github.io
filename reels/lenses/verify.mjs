@@ -11,7 +11,7 @@ for (const width of [1440,390,320,768,1024]){
  p.setDefaultTimeout(4700)
  p.on('pageerror',err=>errors.push(err.message))
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
- await p.goto((process.env.PREVIEW||'http://127.0.0.1:4137')+'/work/claude-lenses')
+ await p.goto((process.env.PREVIEW||'http://127.0.0.1:4137')+'/work/claude')
  const find=s=>p.locator(s), shot=async (name,node=p,w=width)=>sharp(await node.screenshot()).resize(Math.min(w,960)).jpeg().toFile('build/lenses/'+name+width+'.jpg')
  await p.waitForFunction(()=>[...document.querySelectorAll('video')].some(v=>v.currentTime>.15))
  const v=find('video:visible')

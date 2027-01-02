@@ -1,0 +1,41 @@
+.studio.ex-pickup {
+  height: 139cqw;
+  background: #d7ead9;
+  font: 400 4cqw/1.25 Arial, sans-serif;
+  color: #060606;
+}
+.ex-pickup .ex-stage {padding:0}
+.pu-app {position:absolute;inset:0;isolation:isolate}
+.pu-map {position:absolute;width:100%;top:1cqw;overflow:visible}
+.pu-location,.pu-car,.pu-camera {transition:transform 1.15s cubic-bezier(.42,0,.21,1)}
+.pu-trail {transition:stroke-dashoffset 1.15s cubic-bezier(.42,0,.21,1)}
+.pu-camera {transition-duration:1.45s}
+.pu-guide {
+  position:absolute;inset:4cqw 4cqw auto;
+  display:flex;align-items:center;gap:3.6cqw;
+  height:19cqw;padding:0 4cqw;
+  color:#d5d5d5;background:#090909;
+  border-radius:3.8cqw;box-shadow:0 1cqw 3cqw #17261728;
+}
+.pu-guide svg {width:10cqw;color:white}
+.pu-guide div {line-height:1.32}
+.pu-app .pu-guide strong {font-size:5.1cqw;color:white;letter-spacing:-.035em;margin-bottom:.5cqw}
+.pu-sheet {
+  position:absolute;inset:auto 0 0;
+  background:#fff;border-radius:5cqw 5cqw 0 0;
+  box-shadow:0 -1cqw 4cqw #151e281a;
+  padding:2.2cqw 5cqw 4cqw;
+}
+.pu-sheet:before {content:"";display:block;width:10cqw;height:1cqw;border-radius:2cqw;background:#d3d3d3;margin:0 auto 2.6cqw}
+.pu-eta,.pu-driver,.pu-action {display:flex;align-items:center}
+.pu-eta {font-size:6cqw;letter-spacing:-.045em;font-weight:600;justify-content:space-between}
+.pu-eta span {color:white;background:#080808;padding:1.4cqw 2.4cqw;font-size:4cqw;letter-spacing:-.02em}
+.pu-driver {gap:3cqw;margin:3cqw 0;color:#555}
+.pu-driver i {width:12cqw;height:12cqw;background:url(/experiments/studio/13.webp) center/cover;border-radius:50%}
+.pu-driver div strong {color:#111;letter-spacing:.025em;font-size:4.7cqw;font-weight:bold}
+.pu-driver svg {margin-left:auto;width:11cqw;height:11cqw;padding:2.7cqw;border-radius:50%;background:#eee}
+.pu-action {position:relative;justify-content:center;border-radius:6cqw;height:10cqw;background:#f1f1f1;font-weight:600}
+.ex-pickup[data-step="3"] .pu-action {background:#080808;color:white}
+.ex-pickup[data-step="4"] .pu-action {background:#e0f3e7;color:#126343}
+.pu-action i {position:absolute;left:68%;width:7cqw;height:7cqw;background:#fff9;border-radius:50%;animation:pu-press .45s 1.2s both}
+@keyframes pu-press {0%,100%{opacity:0;scale:1.35}55%{opacity:1;scale:.85}}

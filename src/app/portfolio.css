@@ -151,9 +151,9 @@ footer abbr { text-decoration: none; }
 }
 .scene .full-bleed { position: absolute; width: 100%; height: 100%; object-fit: cover; }
 .scene[data-project="stitch-ai"] { background: var(--background); }
-.scene[data-project="idle-songwriting"], .scene[data-project="digital-pool"] { background: #080808; }
+.scene[data-project="untitled"], .scene[data-project="digital-pool"] { background: #080808; }
 [data-project="notability"] { background: #edf3fb; }
-.scene[data-project="self-serve-email-imports"] { background: #ae433c; }
+.scene[data-project="patreon"] { background: #ae433c; }
 .patreon-mark { position: relative; width: 35%; height: auto; pointer-events: none; }
 [data-project="notability"] .story {
   inset: 0;
@@ -272,8 +272,8 @@ body:has(.showcase[data-coming-soon] > .frame:hover) .project-cursor {
 }
 .study-pitch { color:var(--muted); font-size:clamp(16px,1.25vw,21px); line-height:1.48; max-width:48ch; }
 .study-hero { position:relative; aspect-ratio:1.74; }
-.study-hero[data-project="claude-lenses"] { aspect-ratio:16/9; }
-.frame:has(.scene[data-project="claude-lenses"]) { aspect-ratio:16/9; }
+.study-hero[data-project="claude"] { aspect-ratio:16/9; }
+.frame:has(.scene[data-project="claude"]) { aspect-ratio:16/9; }
 .study-hero[data-project="notability"] { aspect-ratio:1120/660; }
 .study-hero .cover-reel { object-fit:cover; }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -284,8 +284,8 @@ body:has(.showcase[data-coming-soon] > .frame:hover) .project-cursor {
   .study-lead h1 { text-wrap:pretty; }
   .study-pitch { max-width:none; }
 }
-.study-hero[data-project="self-serve-email-imports"] img { object-position: 50% 22%; }
-.study-hero[data-project="idle-songwriting"] img { object-position: 50% 23%; }
+.study-hero[data-project="patreon"] img { object-position: 50% 22%; }
+.study-hero[data-project="untitled"] img { object-position: 50% 23%; }
 .study-hero[data-project="stitch-ai"] img { object-position: 50% 57%; }
 .study-content { grid-column: 2; }
 .study-back { display:none; }

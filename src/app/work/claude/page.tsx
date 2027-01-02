@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/profile";
 
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { CaseVideo } from "@/components/CaseVideo";
@@ -7,8 +8,8 @@ import { Review, Alternatives, Chapters } from "./Lab";
 import { Hardware } from "./Hardware";
 import "./lenses.css";
 
-const project=getProject("claude-lenses")!;
-export const metadata:Metadata={title:project.title+" | Claude Lenses",description:project.blurb};
+const project=getProject("claude")!;
+export const metadata:Metadata={title: `Claude | ${profile.name}`,description:project.blurb};
 
 
 const chapters=[

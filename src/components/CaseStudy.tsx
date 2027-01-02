@@ -222,7 +222,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <p className="study-pitch">{project.blurb}</p>
         </div>
         <div className="study-hero" data-project={project.slug}>
-          {project.slug === "claude-lenses" && reel ? (
+          {project.slug === "claude" && reel ? (
             <CaseVideo className="cover-reel story" src={reel} poster={hero}
               muted playsInline controls loop aria-label="Anthropic, Claude Lenses concept highlight reel" />
           ) : reel ? (

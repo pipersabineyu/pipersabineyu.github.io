@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/profile";
 import { CaseStudy } from "@/components/CaseStudy";
 import { getProject } from "@/lib/projects";
 
 const project = getProject("notability")!;
 
 export const metadata: Metadata = {
-  title: `${project.title} | ${project.company}`,
+  title: `${project.company} | ${profile.name}`,
   description: project.blurb,
 };
 

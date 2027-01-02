@@ -9,7 +9,7 @@ import { Studio, type Concept } from "./Studio";
 import "./studio.css";
 import "./field-notes.css";
 
-const everyday="Everyday Friction", fun="Just for Fun", future="Future Interfaces", systems="AI & Product Systems";
+const everyday="Everyday Friction", fun="Funny", future="Future & Hardware", systems="AI & Product Systems";
 const categories = ["All", everyday, fun, future, systems] as const;
 type Category = typeof categories[number];
 
@@ -22,7 +22,7 @@ type Tile = {
 };
 
 const gallery: Tile[] = [
-  { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
+  { title: "Indoor directions to your Uber", concept: "pickup", group: everyday },
   { title: "Catch hidden tabs before sending", group: everyday, concept: "mail" },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
   { title: "Feel a rain alert in the door handle", group: future, concept: "door" },

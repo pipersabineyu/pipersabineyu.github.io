@@ -73,7 +73,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "claude-lenses",
+    slug: "claude",
     title: "Bringing Expert Perspectives to Everyday Work",
     company: "Anthropic · Claude Lenses",
     blurb: "One click brings the right expert methods to your draft. See what could change your decision, check the evidence, and choose what to revise.",
@@ -257,7 +257,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "self-serve-email-imports",
+    slug: "patreon",
     comingSoon: true,
     title: "Grow paid memberships with free posts",
     company: "Patreon",
@@ -465,7 +465,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "idle-songwriting",
+    slug: "untitled",
     title: "Catch a hook before you forget it",
     company: "[untitled]",
     blurb:
@@ -578,7 +578,7 @@ export const projects: Project[] = [
   {
     slug: "notability",
     title: "How can a teacher spot mistakes while everyone writes at once?",
-    company: "Notability / Ginger Labs",
+    company: "Notability @ GingerLabs",
     blurb:
       "Notability Classrooms is a proposal for schools. Students work on one live page. AI flags a possible mistake privately, and the teacher decides whether to turn it into a question for everyone.",
     timeframe: "Fall 2025",

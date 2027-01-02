@@ -5,7 +5,7 @@ import { CaseVideo } from "../CaseVideo";
 import { Gallery } from "./Gallery";
 
 const showcases: Record<string, { name: string; description: string; poster?: string }> = {
-  "claude-lenses": {
+  "claude": {
     name: "Anthropic · Claude Lenses",
     description: "One click brings the right expert methods to your draft. See what could change your decision, check the evidence, and choose what to revise.",
   },
@@ -14,17 +14,17 @@ const showcases: Record<string, { name: string; description: string; poster?: st
     description: "Tell your story out loud, then edit the video with words.",
     poster: "highlight.jpg",
   },
-  "self-serve-email-imports": {
+  "patreon": {
     name: "Patreon",
     description: "I designed the first in-product guide to sharing posts for free.",
     poster: "pigment.jpg",
   },
-  "idle-songwriting": {
+  "untitled": {
     name: "[untitled]",
     description: "Record a spark anywhere. Reopen the take with its beat and work on the lyrics later.",
   },
   notability: {
-    name: "Notability Classrooms",
+    name: "Notability @ GingerLabs",
     description: "Spot a mistake on a live class board and help everyone work through it.",
   },
   "digital-pool": {
@@ -38,7 +38,8 @@ export function HomeExperience() {
     <Gallery>
       {projects.map(({ slug, cover, coverReel, title, comingSoon }) => {
         const { name, description, poster } = showcases[slug];
-        const patreon = slug === "self-serve-email-imports";
+        const patreon = slug === "patreon";
+        const mediaDir = patreon ? "self-serve-email-imports" : slug;
         const framing = poster && !patreon ? "story" : "full-bleed";
         const content = (
           <>
@@ -49,7 +50,7 @@ export function HomeExperience() {
                 )}
                 {poster && <CaseVideo className={framing}
                   loop muted playsInline aria-hidden="true"
-                  poster={`/media/${slug}/${poster}`} src={`/media/${slug}/${patreon ? "pigment" : "highlight"}.mp4`} />}
+                  poster={`/media/${mediaDir}/${poster}`} src={`/media/${mediaDir}/${patreon ? "pigment" : "highlight"}.mp4`} />}
                 {patreon && <Image className="patreon-mark" alt="" width={1826} height={620}
                   src="/media/self-serve-email-imports/patreon.svg" />}
               </div>

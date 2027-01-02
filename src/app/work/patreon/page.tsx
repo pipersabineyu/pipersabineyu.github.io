@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/profile";
 import { CaseStudy } from "@/components/CaseStudy";
 import { getProject } from "@/lib/projects";
 
-const project = getProject("self-serve-email-imports")!;
+const project = getProject("patreon")!;
 
 export const metadata: Metadata = {
-  title: "Patreon | Coming soon",
+  title: `${project.company} | ${profile.name}`,
   robots: { index: false },
 };
 

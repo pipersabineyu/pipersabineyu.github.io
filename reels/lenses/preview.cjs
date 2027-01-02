@@ -14,5 +14,5 @@ require('node:http').createServer((req, res) => {
     res.end()
   }).pipe(res)
 }).listen(port, '127.0.0.1', () => {
-  console.log('http://127.0.0.1:4137/work/claude-lenses')
+  console.log('http://127.0.0.1:4137/work/claude')
 })
