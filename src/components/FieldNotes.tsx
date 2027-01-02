@@ -11,9 +11,9 @@ function Bar({children}: {children: React.ReactNode}) {
 }
 
 function Mail({step}: Scene) {
-  const review = step === 2 || step === 3;
-  const safe = step >= 4;
-  const sent = step >= 6;
+  const sent = step >= 2;
+  const choosing = step === 4 || step === 5;
+  const updated = step >= 6;
   return <div className="mail-laptop">
     <div className="mail-screen">
       <div className="mail-chrome">
@@ -41,42 +41,38 @@ function Mail({step}: Scene) {
         </div>
       </div>
       <div className="mail-compose">
-      <div className="mail-caption">New Message<span>–　⤢　×</span></div>
+      <div className="mail-caption">{sent ? "Sent message" : "New Message"}<span>–　⤢　×</span></div>
       <div className="mail-draft">
-        <div className="mail-to">To <span>Alex Chen</span><small>Client</small></div>
-        <div className="mail-subject">Project estimate</div>
-        <div className="mail-message">Hi Alex, here’s our quote for the campaign.</div>
-        <div className="mail-file" key={String(safe)}>
-          <svg viewBox="0 0 18 20" aria-hidden>
-            <path d="M1 0H12L17 5V20H1Z" fill="#188038"/>
-            <path d="M12 0V5H17" fill="#8ad4ac"/>
-            <path d="M4 8H14V16H4ZM4 12H14M8 8V16" stroke="white" fill="none"/>
-          </svg>
-          {safe ? "Quote (client copy).xlsx" : "Quote.xlsx"}
-          <span>×</span>
+        <div className="mail-to">To <span>Alex Chen</span></div>
+        <div className="mail-subject">Friday’s pitch</div>
+        <div className="mail-message">Hi Alex, here’s the final deck!</div>
+        <div className="mail-deck" key={String(updated)}>
+          <div className="mail-cover">{updated ? "02" : "01"}</div>
+          <div>{updated ? "Pitch – Final.pdf" : "Pitch – Draft.pdf"}
+            <div className="mail-source"><svg width="14" viewBox="0 0 30 26"><path fill="#0f9d58" d="M10 0h10L5 26 0 17Z"/><path fill="#4285f4" d="M10 17h20l-5 9H5Z"/><path fill="#fbbc04" d="M10 0h10l10 17H20Z"/></svg>Drive link</div>
+          </div>
         </div>
-        <div className="mail-tools">
-          <div className="mail-send">{sent ? "Sent ✓" : <>Send<i/></>}
-            {(step === 1 || step === 5) && <Pointer/>}
+        {sent ? <div className="mail-status">
+          {updated ? <div className="mail-success">✓　Alex’s link now opens the final deck.</div> :
+            <>Message sent<div className="mail-swap">Replace file{step===3 && <Pointer/>}</div></>}
+        </div> : <div className="mail-tools">
+          <div className="mail-send">Send<i/>
+            {step === 1 && <Pointer/>}
           </div>
           <svg viewBox="0 0 156 22" aria-hidden>
             <path d="M2 16L8 3L14 16M5 11H11M1 20H15M18 9q8-3 6 5v3m0-5q-8 0-6 4t6-1M50 8v7a5 5 0 0 1-10 0V5a3 3 0 0 1 6 0v10a1 1 0 0 1-2 0V6M71 6h-2a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 0 0-10h-2m-8 5h10"/>
             <circle cx="107" cy="11" r="9"/><path d="M103 13q4 5 8 0m-6-6v2m4-2v2M133 3h19v16h-19zM133 16l6-6 4 4 4-3 5 5"/>
           </svg>
           <svg viewBox="0 0 20 22" aria-hidden><path d="M2 5h16M7 2h6M4 5l1 15h10l1-15M8 9v7m4-7v7"/></svg>
-        </div>
+        </div>}
       </div>
-      {review && <div className="mail-scrim">
+      {choosing && <div className="mail-scrim">
         <div className="mail-alert">
-          <strong>Alex could see your profit margin</strong>
-          <div>A hidden tab in Quote.xlsx lists your costs.</div>
-          <div className="mail-private">Internal costs <span>40% profit</span></div>
-          <div className="mail-actions">Cancel<div>Remove sheet from copy{step===3 && <Pointer/>}</div></div>
+          <strong>Replace the sent file</strong>
+          Alex will keep the same Drive link.
+          <div className="mail-choice"><div className="mail-cover">02</div>Pitch – Final.pdf</div>
+          <div className="mail-actions">Cancel<div>Replace{step===5 && <Pointer/>}</div></div>
         </div>
-      </div>}
-      {safe && <div className="mail-confirm" key={String(sent)}>
-        <strong>{sent ? "Sent to Alex" : "Client copy ready"}</strong>
-        {sent ? "Profit margin excluded. Original kept." : "Internal costs removed from this copy."}
       </div>}
     </div>
     </div>
@@ -121,18 +117,12 @@ function Seat({step:s}: Scene) {
 }
 
 function Grammar({step}: Scene) {
-  const wrong = step === 2;
-  const charged = step >= 3;
-  const correct = step === 4;
-  return <div className="duo-lesson" data-wrong={wrong} data-paid={charged}>
-    <div className="duo-top">
-      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>
-      <div className="duo-track"><i/></div>
-      <div className="duo-balance"><i>$</i><span key={String(charged)}>{charged ? "$4.00" : "$5.00"}</span></div>
-    </div>
-    <strong>Translate this sentence</strong>
-    <div className="duo-question">
-      <svg className="duo-owl" viewBox="0 0 132 132" aria-hidden>
+  const checkout = step === 2 || step === 3;
+  const paid = step === 4;
+  const again = step >= 5;
+  return <div className="duo-lesson" data-again={again}>
+    <div className="duo-time" key={String(again)}>{again ? "12:59 AM" : paid ? "12:00 AM" : "11:59 PM"}</div>
+    <svg className="duo-owl" viewBox="0 0 132 132" aria-hidden>
         <ellipse cx="64" cy="122" rx="45" ry="5" fill="#091b22"/>
         <g fill="#ff9900"><rect x="37" y="101" width="18" height="23" rx="9"/><rect x="74" y="101" width="18" height="23" rx="9"/></g>
         <path fill="#58bb00" d="M35 57Q9 52 3 86Q2 100 25 85L35 76M94 56q27 3 35 33Q125 104 97 82"/>
@@ -151,17 +141,22 @@ function Grammar({step}: Scene) {
         <path d="M55 72Q65 94 75 72" fill="#ff9000"/>
         <path d="M53 72Q65 54 77 72Q66 79 53 72" fill="#ffca00"/>
         <path d="M61 68l5-1" stroke="#fff28a" strokeWidth="3.5" strokeLinecap="round"/>
-        {charged && <g className="duo-coin"><circle cx="108" cy="88" r="18" fill="#ed9800"/><circle cx="108" cy="85" r="17" fill="#ffcf00" stroke="#ffe569" strokeWidth="3"/><text x="108" y="93" fill="#bd7700" textAnchor="middle" fontSize="22" fontWeight="bold">$</text></g>}
       </svg>
-      <div>I have {correct && <del>five </del>}<span key={String(correct)}>{correct ? "four" : "five"}</span> dollars.</div>
+    <div className="duo-line" key={step < 4 ? 0 : step}>
+      {again ? "We meet again." : paid ? "You bought an hour!" : "One minute left!"}
+      <div>{again ? "You paid $0.99 to put off a 2‑minute lesson." : paid ? "Visa •••• 4242 charged $0.99. Finish by 1 AM." : "Start a lesson now to save your 364-day streak."}</div>
     </div>
-    <div className="duo-words"><div>Tengo</div><div>cuatro</div><div>dólares</div></div>
-    <div className="duo-result" key={step < 2 ? 0 : step}>
-      {step<2 ? <div className="duo-check">Check{step===1 && <Pointer tap/>}</div> :
-        wrong ? <><strong>Not quite!</strong>“Cuatro” means four.</> :
-        correct ? <><strong>Correct! Now you do.</strong>$1 mistake fee paid · $5 → $4</> :
-        <><strong>−$1 mistake fee</strong>New balance · $4.00</>}
-    </div>
+    <div className="duo-check">Start lesson · 2 min</div>
+    <div className="duo-delay">{again ? "Buy another hour · $0.99" : paid ? "60 minutes left" : "Buy an hour · $0.99"}{step===1 && <Pointer tap/>}</div>
+    {checkout && <div className="duo-shade">
+      <div className="duo-order">
+        <div>Streak extension</div>
+        <div>1 hour · One-time purchase</div>
+        <div className="duo-card"><div>VISA</div> Credit card •••• 4242</div>
+        <div className="duo-check">Pay $0.99{step===3 && <Pointer tap/>}</div>
+        <div className="duo-delay">Cancel</div>
+      </div>
+    </div>}
   </div>;
 }
 
@@ -217,11 +212,11 @@ function Pods({step:s}:Scene) {
 }
 
 export const notes = {
-  mail: {view: Mail, times:[1450,2350,2600,900,1450,900,1950]},
+  mail: {view: Mail, times:[1150,2250,1600,950,1550,950,2650]},
   finder: {view: Files, times:[1200,1250,950]},
   sheet: {view: Sheet, times:[1600,1600,950]},
   seat: {view: Seat, times:[2850,1050,1650]},
-  grammar: {view: Grammar, times:[1850,1000,1800,1850]},
+  grammar: {view: Grammar, times:[1950,1050,1650,1050,2150]},
   date: {view: DateCard, times:[2150,1750]},
   essay: {view: Typing, times:[1000,850,850,1600]},
   policy: {view: Meal, times:[1450,1300,1900]},
