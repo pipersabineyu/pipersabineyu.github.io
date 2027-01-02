@@ -16,6 +16,10 @@ function Terminal({ step }: Pick<Scene,"step">) {
   const anchorY = [345, 308, 288, 246][stop];
   return <svg viewBox="0 0 400 400" className="pu-map" aria-hidden>
     <defs>
+      <radialGradient id="pu-beam" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#166aff" stopOpacity=".64"/>
+        <stop offset="1" stopColor="#166aff" stopOpacity="0"/>
+      </radialGradient>
       <pattern id="pu-tile" width="18" height="18" patternUnits="userSpaceOnUse">
         <rect width="18" height="18" fill="#f9f9f6"/>
         <path d="M18 0H0V18" fill="none" stroke="#ebece8"/>
@@ -88,6 +92,9 @@ function Terminal({ step }: Pick<Scene,"step">) {
       </g>
       </g>
       <g className="pu-location">
+        <g className="pu-beam-camera">
+          <path className="pu-beam" d="M0 0L-57-82A100 100 0 0 1 57-82Z" fill="url(#pu-beam)"/>
+        </g>
         <circle r="23" fill="#2279ff" opacity=".17"/>
         <circle r="11" stroke="white" strokeWidth="3.5" fill="#2375eb"/>
       </g>

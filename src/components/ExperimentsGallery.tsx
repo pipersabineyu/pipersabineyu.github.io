@@ -24,11 +24,11 @@ type Tile = {
 const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", concept: "pickup", group: everyday },
   { title: "Keep profit margins out of client emails", group: everyday, concept: "mail" },
-  { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
+  { title: "Pay for your mistakes on Duolingo", group: fun, concept: "grammar" },
   { title: "Feel a rain alert in the door handle", group: future, concept: "door" },
   { title: "Order what they’re having", group: fun, concept: "dish" },
   { title: "Count every reread", quip: Receipt, group: fun },
-  { title: "Pay for every extra word", group: fun, concept: "grammar" },
+  { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
   { title: "Choose dinner together", group: future, concept: "table" },
   { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
   { title: "Pay people to sit through your sync", quip: Meeting, group: fun },

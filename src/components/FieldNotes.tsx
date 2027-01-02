@@ -11,9 +11,9 @@ function Bar({children}: {children: React.ReactNode}) {
 }
 
 function Mail({step}: Scene) {
-  const review = step === 1 || step === 2;
-  const safe = step >= 3;
-  const sent = step === 5;
+  const review = step === 2 || step === 3;
+  const safe = step >= 4;
+  const sent = step >= 6;
   return <div className="mail-laptop">
     <div className="mail-screen">
       <div className="mail-chrome">
@@ -25,7 +25,23 @@ function Mail({step}: Scene) {
           <path fill="#fbbc04" d="M24 0V5L19 8.33V.75L20 0Z"/>
         </svg>
         Gmail
+        <div className="mail-search">Search mail</div>
+        <div className="mail-avatar">P</div>
       </div>
+      <div className="mail-inbox" aria-hidden>
+        <div className="mail-folders">
+          <div>＋　Compose</div>
+          {["Inbox", "Starred", "Snoozed", "Sent", "Drafts"].map((label,i)=><div key={label}>{["▣","☆","◷","➤","▤"][i]}　{label}</div>)}
+        </div>
+        <div className="mail-threads">
+          <div>□　 ⌄　　 ↻　　 ⋮</div>
+          <div>Primary　　　　　　 Promotions　　　　　 Social</div>
+          {["Alex Chen", "Google Drive", "Studio team", "Rachel Lin", "Notion", "Sofia Lee", "Figma", "Calendar", "Amir Khan", "Google Docs", "Design team"].map((name,i)=>
+            <div key={name}>□　☆　<span>{name}</span>{["Spring campaign estimate", "Shared with you · Project plan", "Review notes", "Budget approval", "Weekly updates", "Contract draft", "New comment", "Invite", "Checking in", "Proposal", "Friday review"][i]}</div>)}
+        </div>
+      </div>
+      <div className="mail-compose">
+      <div className="mail-caption">New Message<span>–　⤢　×</span></div>
       <div className="mail-draft">
         <div className="mail-to">To <span>Alex Chen</span><small>Client</small></div>
         <div className="mail-subject">Project estimate</div>
@@ -41,7 +57,7 @@ function Mail({step}: Scene) {
         </div>
         <div className="mail-tools">
           <div className="mail-send">{sent ? "Sent ✓" : <>Send<i/></>}
-            {(step === 0 || step === 4) && <Pointer/>}
+            {(step === 1 || step === 5) && <Pointer/>}
           </div>
           <svg viewBox="0 0 156 22" aria-hidden>
             <path d="M2 16L8 3L14 16M5 11H11M1 20H15M18 9q8-3 6 5v3m0-5q-8 0-6 4t6-1M50 8v7a5 5 0 0 1-10 0V5a3 3 0 0 1 6 0v10a1 1 0 0 1-2 0V6M71 6h-2a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 0 0-10h-2m-8 5h10"/>
@@ -55,13 +71,14 @@ function Mail({step}: Scene) {
           <strong>Alex could see your profit margin</strong>
           <div>A hidden tab in Quote.xlsx lists your costs.</div>
           <div className="mail-private">Internal costs <span>40% profit</span></div>
-          <div className="mail-actions">Cancel<div>Remove sheet from copy{step===2 && <Pointer/>}</div></div>
+          <div className="mail-actions">Cancel<div>Remove sheet from copy{step===3 && <Pointer/>}</div></div>
         </div>
       </div>}
       {safe && <div className="mail-confirm" key={String(sent)}>
         <strong>{sent ? "Sent to Alex" : "Client copy ready"}</strong>
         {sent ? "Profit margin excluded. Original kept." : "Internal costs removed from this copy."}
       </div>}
+    </div>
     </div>
     <div className="mail-base"/>
   </div>;
@@ -103,14 +120,48 @@ function Seat({step:s}: Scene) {
   </div>;
 }
 
-function Grammar({step:s}: Scene) {
-  return <div className="fn-phone fn-grammar">
-    <div className="fn-progress">×<i/> ♥ 1</div>
+function Grammar({step}: Scene) {
+  const wrong = step === 2;
+  const charged = step >= 3;
+  const correct = step === 4;
+  return <div className="duo-lesson" data-wrong={wrong} data-paid={charged}>
+    <div className="duo-top">
+      <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>
+      <div className="duo-track"><i/></div>
+      <div className="duo-balance"><i>$</i><span key={String(charged)}>{charged ? "$4.00" : "$5.00"}</span></div>
+    </div>
     <strong>Translate this sentence</strong>
-    <div className="fn-french">Je suis fatigué.</div>
-    <div className="fn-answer">I am tired{s>0 && <span> of this app</span>}</div>
-    <div className="fn-check" data-wrong={s>=2}>{s>=2?"Extra words detected":"Check"}{s===1 && <Pointer tap/>}</div>
-    {s>=3 && <div className="fn-wallet"><span>Wallet　 ·　 now</span><strong>Duolingo　 −$3.00</strong>$1 per unnecessary word.</div>}
+    <div className="duo-question">
+      <svg className="duo-owl" viewBox="0 0 132 132" aria-hidden>
+        <ellipse cx="64" cy="122" rx="45" ry="5" fill="#091b22"/>
+        <g fill="#ff9900"><rect x="37" y="101" width="18" height="23" rx="9"/><rect x="74" y="101" width="18" height="23" rx="9"/></g>
+        <path fill="#58bb00" d="M35 57Q9 52 3 86Q2 100 25 85L35 76M94 56q27 3 35 33Q125 104 97 82"/>
+        <g fill="#58cc02">
+          <path d="M20 15Q22 7 28 11L47 20Q64 17 83 20L103 11Q110 8 110 20V72Q110 114 65 114T20 72Z"/>
+          <ellipse cx="65" cy="41" rx="44" ry="24"/>
+        </g>
+        <ellipse cx="65" cy="58" rx="48" ry="31" fill="#89e219"/>
+        {[0,1].map(i=><g key={i} transform={i ? "translate(130 0) scale(-1 1)" : undefined}>
+          <rect x="24" y="32" width="39" height="50" rx="19.5" fill="white"/>
+          <rect x="39" y="42" width="19" height="29" rx="9.5" fill="#3c3c3c"/>
+          <circle cx="41" cy="47" r="5" fill="white"/>
+          <path className="duo-lid" fill="#58cc02" d="M21 27H65V50Q31 47 21 36Z"/>
+          <path d="M46 91q6 10 13 0m12 0q7 10 13 0" stroke="#89e219" strokeWidth="6" strokeLinecap="round" fill="none"/>
+        </g>)}
+        <path d="M55 72Q65 94 75 72" fill="#ff9000"/>
+        <path d="M53 72Q65 54 77 72Q66 79 53 72" fill="#ffca00"/>
+        <path d="M61 68l5-1" stroke="#fff28a" strokeWidth="3.5" strokeLinecap="round"/>
+        {charged && <g className="duo-coin"><circle cx="108" cy="88" r="18" fill="#ed9800"/><circle cx="108" cy="85" r="17" fill="#ffcf00" stroke="#ffe569" strokeWidth="3"/><text x="108" y="93" fill="#bd7700" textAnchor="middle" fontSize="22" fontWeight="bold">$</text></g>}
+      </svg>
+      <div>I have {correct && <del>five </del>}<span key={String(correct)}>{correct ? "four" : "five"}</span> dollars.</div>
+    </div>
+    <div className="duo-words"><div>Tengo</div><div>cuatro</div><div>dólares</div></div>
+    <div className="duo-result" key={step < 2 ? 0 : step}>
+      {step<2 ? <div className="duo-check">Check{step===1 && <Pointer tap/>}</div> :
+        wrong ? <><strong>Not quite!</strong>“Cuatro” means four.</> :
+        correct ? <><strong>Correct! Now you do.</strong>$1 mistake fee paid · $5 → $4</> :
+        <><strong>−$1 mistake fee</strong>New balance · $4.00</>}
+    </div>
   </div>;
 }
 
@@ -166,11 +217,11 @@ function Pods({step:s}:Scene) {
 }
 
 export const notes = {
-  mail: {view: Mail, times:[2350,2900,900,1450,900]},
+  mail: {view: Mail, times:[1450,2350,2600,900,1450,900,1950]},
   finder: {view: Files, times:[1200,1250,950]},
   sheet: {view: Sheet, times:[1600,1600,950]},
   seat: {view: Seat, times:[2850,1050,1650]},
-  grammar: {view: Grammar, times:[1250,1650,1200]},
+  grammar: {view: Grammar, times:[1850,1000,1800,1850]},
   date: {view: DateCard, times:[2150,1750]},
   essay: {view: Typing, times:[1000,850,850,1600]},
   policy: {view: Meal, times:[1450,1300,1900]},
