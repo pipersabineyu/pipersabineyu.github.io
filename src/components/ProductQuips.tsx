@@ -84,24 +84,18 @@ export function Meeting({ step }: Frame) {
   </div>;
 }
 
-const reads = [
-  ["9:41 PM", 0], ["9:41 PM", 1], ["9:42 PM", 1], ["9:44 PM", 1],
-  ["9:51 PM", 2], ["10:15 PM", 4], ["11:37 PM", 9], ["1:26 AM", 18],
-  ["3:04 AM", 27], ["3:05 AM", 27],
-] as const;
-
 export function Receipt({ step }: Frame) {
-  const [time, count] = reads[step];
+  const replied = step >= 6;
   return <div className="receipt">
     <header>Alex</header>
-    <div className="compose">{step ? "iMessage" : "I had a really nice time tonight :)"}<i className="send">↑</i></div>
+    <div className="compose">{step ? "iMessage" : "I’m sorry about last night"}{!step && <i className="send">↑</i>}</div>
     {step > 0 && <>
-    <small>{step < 7 ? "Today" : "Yesterday"} 9:41 PM</small>
-    <div className="outgoing">I had a really nice time tonight :)</div>
-    <p>{count ? `Read ${count} ${count === 1 ? "time" : "times"}` : "Delivered"}</p>
-    <small key={time}>{time}</small>
-    {step === 2 && <div className="typing"><i/><i/><i/></div>}
-    {step === 9 && <b>k</b>}
+      <small>Today 9:41 PM</small>
+      <div className="outgoing">I’m sorry about last night</div>
+      <p>Read 9:41 PM</p>
+      {step >= 2 && <div className="alex-reply" data-sent={replied}>
+        {replied ? "k" : Array.from({length:[0,0,3,24,60,96][step]},(_,i)=><i key={i}/>)}
+      </div>}
     </>}
   </div>;
 }

@@ -38,8 +38,8 @@
 .receipt small { text-align:center; }
 .receipt .outgoing { display:block; margin: 6cqw 0 1.5cqw auto; padding: 3.5cqw 5cqw; color:white; background:#0079fb; border-radius: 8cqw 8cqw 1cqw 8cqw; }
 .receipt p { text-align:right; font-size: 4cqw; }
-.receipt .typing { display:flex; gap:1.7cqw; background:white; width:fit-content; padding:4cqw; border-radius:8cqw 8cqw 8cqw 1cqw; }
-.receipt .typing i { background:#9ca0ab; width:3cqw; height:3cqw; border-radius:50%; }
+
+
 .jobs { padding: 9cqw; background:#f3f0eb; }
 .jobs strong { font-size:7cqw; }
 .jobs button { display:flex; width:100%; align-items:center; justify-content:space-between; margin:4cqw 0 7cqw; }
@@ -56,14 +56,14 @@
 .math button { background:#ffad33; color:#211303; }
 @media (prefers-reduced-motion:no-preference) {
   .collection article { animation: reveal-demo .4s ease-out; }
-  .receipt .typing i { animation: dots 1.3s ease-in-out 3; }
-  .receipt .typing i:nth-child(2) { animation-delay: .14s; }
-  .receipt .typing i:last-child { animation-delay: .28s; }
+
+
+
 }
 @keyframes dots { 35% { transform:translateY(-1.2cqw); background:#606373; } 70% { transform:none; } }
 @keyframes arrive { from { opacity:0; transform:translateY(6cqw); } }
 @keyframes reveal-demo { from { opacity:0; transform:translateY(6px); } }
-@media (max-width: 1100px) { .collection { --gallery-columns:2; } }
+@media (max-width: 759px) { .collection { --gallery-columns:2; } }
 @media (max-width: 620px) { .collection { --gallery-columns:1; } }
 .dash { padding:6cqw; color:#191919; background:#fff; border:1px solid #e1e1e1; }
 .dash header { color:#eb1700; letter-spacing:.11em; font-weight:850; display:flex; align-items:center; gap:2cqw; }
@@ -104,8 +104,8 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .toast b { background:#fffe; padding:3cqw; position:absolute; bottom:3cqw; left:3cqw; right:3cqw; border-radius:3cqw; font-size:4cqw; }
 .receipt { min-height:90cqw; }
 .receipt p { height:8cqw; }
-.receipt b { display:block; width:fit-content; background:white; padding:3cqw; border-radius:6cqw; font-weight:500; color:#111; }
-.receipt .typing, .receipt b { margin-top:3cqw; }
+
+
 
 .jobs aside,.math aside { margin-top:5cqw; }
 .math div { display:flex; justify-content:flex-end; gap:3cqw; }
@@ -182,7 +182,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
   .teammate:nth-of-type(4) span { animation-delay:.5s; }
   .slack aside { animation:arrive .32s .8s backwards; }
   .toast strong { animation:stamp .45s ease-out; }
-  .receipt b { animation:arrive .25s backwards; }
+
 
 
 
@@ -191,7 +191,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 
 @keyframes stamp { 0% {transform:scale(.7);opacity:0} 55% {transform:scale(1.1)} 100% {transform:none} }
 
-@media (prefers-reduced-motion:reduce) { .receipt .typing { display:none; } .collection * { transition:none !important; } }
+@media (prefers-reduced-motion:reduce) { .collection * { transition:none !important; } }
 @media (max-width: 520px) { .filters { gap:1vw; justify-content:space-between; } .filters button { padding:7px 1.2vw; white-space:nowrap; font-size:clamp(10px,3vw,13px); } }
 
 /* Content-sized gallery. */
@@ -223,7 +223,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .receipt {padding:0 5cqw;background:white;color:#666}
 .receipt header {text-align:center;color:#111;font-weight:650;border-bottom:1px solid #eee;padding:4cqw;margin-bottom:6cqw}
 .receipt header:before {content:"A";display:grid;place-items:center;background:#98a4b6;color:white;width:15cqw;height:15cqw;border-radius:50%;margin:auto;font-size:7cqw}
-.receipt .typing,.receipt b {background:#eee}
+
 .compose {position:absolute;bottom:9cqw;inset-inline:4cqw;padding:3cqw 13cqw 3cqw 5cqw;border-radius:8cqw;border:1px solid #ccc}
 .send {position:absolute;bottom:2cqw;right:2cqw;background:#0079fb;color:white;border-radius:50%;width:9cqw;text-align:center;line-height:9cqw;font-style:normal;font-size:7cqw}
 .toast {border:none;padding-top:4cqw}
@@ -345,3 +345,22 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 @media (prefers-reduced-motion:no-preference) {
   .cal-guests i,.cal-bill {animation:arrive .32s ease-out backwards}
 }
+
+[data-app=messages] .mini-device,.receipt {background:#000;color:#929299}
+[data-app=messages] .status-bar,.receipt header {color:white}
+[data-app=messages] .status-bar:before {background:#19191b}
+.receipt header,.receipt .compose {border-color:#363638}
+.receipt header:before {background:linear-gradient(#b4bfcd,#768398)}
+.receipt .compose {bottom:9cqw;line-height:6cqw}
+.receipt .outgoing {width:fit-content;background:#1684ff}
+.receipt p,.receipt small {font-size:3.9cqw}
+.alex-reply {background:#28282c;color:white;display:grid;grid-template-columns:repeat(12,3cqw);gap:1.6cqw;padding:3cqw 4cqw;width:62cqw;height:42cqw;overflow:hidden;border-radius:6cqw 6cqw 6cqw 1cqw;transition:width .32s,height .45s}
+.alex-reply:where(:not(:has(i:nth-child(61)))) {height:28cqw}
+.alex-reply:where(:not(:has(i:nth-child(25)))) {height:14cqw}
+.alex-reply:where(:not(:has(i:nth-child(4)))) {width:21cqw;height:10cqw}
+.alex-reply[data-sent=true] {display:flex;align-items:center;width:12cqw;height:12cqw;transition-duration:.2s}
+.alex-reply i {width:3cqw;height:3cqw;border-radius:100%;background:#64646b;animation:alex-dot .38s both}
+.alex-reply i:nth-last-child(-n+3) {animation:alex-dot .8s infinite alternate}
+.alex-reply i:nth-last-child(2) {animation-delay:.14s}
+.alex-reply i:last-child {animation-delay:.28s}
+@keyframes alex-dot {from {background:#eee;scale:.75} to {background:#606066}}

@@ -117,11 +117,11 @@ function Seat({step:s}: Scene) {
 }
 
 function Grammar({step}: Scene) {
-  const checkout = step === 2 || step === 3;
-  const paid = step === 4;
-  const again = step >= 5;
-  return <div className="duo-lesson" data-again={again}>
-    <div className="duo-time" key={String(again)}>{again ? "12:59 AM" : paid ? "12:00 AM" : "11:59 PM"}</div>
+  const reviewing = step === 3 || step === 4;
+  const pledged = step === 5;
+  const missed = step >= 6;
+  return <div className="duo-lesson" data-again={missed}>
+    <div className="duo-time">{missed ? "DAY 29 · STREAK BROKEN" : pledged ? "DAY 1 OF 30" : "STREAK PLEDGE"}</div>
     <svg className="duo-owl" viewBox="0 0 132 132" aria-hidden>
         <ellipse cx="64" cy="122" rx="45" ry="5" fill="#091b22"/>
         <g fill="#ff9900"><rect x="37" y="101" width="18" height="23" rx="9"/><rect x="74" y="101" width="18" height="23" rx="9"/></g>
@@ -142,18 +142,24 @@ function Grammar({step}: Scene) {
         <path d="M53 72Q65 54 77 72Q66 79 53 72" fill="#ffca00"/>
         <path d="M61 68l5-1" stroke="#fff28a" strokeWidth="3.5" strokeLinecap="round"/>
       </svg>
-    <div className="duo-line" key={step < 4 ? 0 : step}>
-      {again ? "We meet again." : paid ? "You bought an hour!" : "One minute left!"}
-      <div>{again ? "You paid $0.99 to put off a 2‑minute lesson." : paid ? "Visa •••• 4242 charged $0.99. Finish by 1 AM." : "Start a lesson now to save your 364-day streak."}</div>
-    </div>
-    <div className="duo-check">Start lesson · 2 min</div>
-    <div className="duo-delay">{again ? "Buy another hour · $0.99" : paid ? "60 minutes left" : "Buy an hour · $0.99"}{step===1 && <Pointer tap/>}</div>
-    {checkout && <div className="duo-shade">
+    {pledged || missed ? <div key={step} className="duo-outcome">
+      {missed ? <>Cinco dólares.<div>You missed day 29 of your 30-day pledge. We charged $5 to Visa •••• 4242.</div></> :
+        <>It’s a promise!<div>One lesson a day for 30 days.<br/>Your $5 is safe. For now.</div></>}
+      <div className="duo-check">{missed ? "Learn from my mistake" : "Start my first lesson"}</div>
+    </div> : <>
+      <div className="duo-line">I promise to practice for</div>
+      <div className="duo-days">{[30,60,90].map(days=>
+        <div key={days} data-chosen={days===30 && step>=2}>{days} days{days===30 && step===1 && <Pointer tap/>}</div>
+      )}</div>
+      <div className="duo-terms">If I miss a day, I’ll pay $5.</div>
+      <div className="duo-check" data-disabled={step<2}>Review pledge{step===2 && <Pointer tap/>}</div>
+    </>}
+    {reviewing && <div className="duo-shade">
       <div className="duo-order">
-        <div>Streak extension</div>
-        <div>1 hour · One-time purchase</div>
+        <div>30-day pledge</div>
+        <div>$0 today. If you miss a day, we’ll charge $5 once and end the pledge.</div>
         <div className="duo-card"><div>VISA</div> Credit card •••• 4242</div>
-        <div className="duo-check">Pay $0.99{step===3 && <Pointer tap/>}</div>
+        <div className="duo-check">I agree · Start pledge{step===4 && <Pointer tap/>}</div>
         <div className="duo-delay">Cancel</div>
       </div>
     </div>}
@@ -216,7 +222,7 @@ export const notes = {
   finder: {view: Files, times:[1200,1250,950]},
   sheet: {view: Sheet, times:[1600,1600,950]},
   seat: {view: Seat, times:[2850,1050,1650]},
-  grammar: {view: Grammar, times:[1950,1050,1650,1050,2150]},
+  grammar: {view: Grammar, times:[1550,1100,1450,2350,1100,2250]},
   date: {view: DateCard, times:[2150,1750]},
   essay: {view: Typing, times:[1000,850,850,1600]},
   policy: {view: Meal, times:[1450,1300,1900]},

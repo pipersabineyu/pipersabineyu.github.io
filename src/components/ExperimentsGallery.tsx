@@ -24,10 +24,10 @@ type Tile = {
 const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", concept: "pickup", group: everyday },
   { title: "Swap a file after hitting send", group: everyday, concept: "mail" },
-  { title: "Buy another hour on Duolingo", group: fun, concept: "grammar" },
+  { title: "Put $5 on your Duolingo streak", group: fun, concept: "grammar" },
   { title: "Feel a rain alert in the door handle", group: future, concept: "door" },
   { title: "Order what they’re having", group: fun, concept: "dish" },
-  { title: "Count every reread", quip: Receipt, group: fun },
+  { title: "See how much Alex is typing", quip: Receipt, group: fun },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
   { title: "Choose dinner together", group: future, concept: "table" },
   { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },
@@ -62,7 +62,7 @@ const gallery: Tile[] = [
 
 const displays = [
   { demo: Fries, form: "phone", app: "order", targets: [".tips > :first-child", ".tips > :nth-child(2)", ".tips > :last-child", ".place"], times: [1950, 1250, 1350, 1700] },
-  { demo: Receipt, form: "phone", app: "messages", targets: [".send"], times: [1250, 1100, 1700, 850, 1000, 1050, 1150, 1400, 1150] },
+  { demo: Receipt, form: "phone", app: "messages", targets: [".send"], times: [1350, 1250, 950, 750, 700, 1850] },
   { demo: Like, form: "phone", app: "post", targets: [".toast button", ".toast button", ".take-back"], times: [1950, 220, 2350] },
   { demo: Calculator, form: "watch", app: "calculate", targets: [".math button:last-child", ".math button:first-child", ".math button:last-child"], times: [1700, 1050, 1300] },
   { demo: Meeting, form: "desktop", app: "schedule", targets: [".cal-add", ".cal-add", ".cal-add", ".cal-action"], times: [2850, 1650, 1650, 2450] },

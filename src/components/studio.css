@@ -1163,3 +1163,27 @@
 .ex-table .ex-seats {margin-top:11cqw}
 .ex-table .ex-plates {margin-block:9cqw}
 .ex-road .ex-stage>b,.ex-undo .ex-stage>b,.ex-shop .ex-stage>b {margin-top:7cqw}
+
+/* Fit the opening demos above their captions, including short laptop windows. */
+.studio.ex-pickup {--demo-width:78cqw;--ratio:1.39}
+.studio.ex-mail {--demo-width:100cqw;--ratio:1.16}
+.studio.ex-grammar {--demo-width:100cqw;--ratio:1.08}
+.collection .studio:is(.ex-pickup,.ex-mail,.ex-grammar) {
+  --available:calc(100svh - var(--header) - 116px);
+  height:min(116cqw,var(--available));
+}
+.collection .studio.ex-grammar {height:min(108cqw,var(--available))}
+.collection .studio:is(.ex-pickup,.ex-mail,.ex-grammar) .ex-stage {
+  container-type:inline-size;
+  width:min(var(--demo-width),var(--available) / var(--ratio));
+  height:auto;
+  aspect-ratio:1 / var(--ratio);
+  margin:auto;
+}
+.ex-pickup .pu-app {font-size:4cqw}
+.ex-mail .mail-laptop {font-size:3.45cqw}
+.studio.ex-grammar .ex-stage {padding:0}
+.ex-grammar .duo-lesson {font-size:5cqw}
+@media(max-width:759px) {
+  .collection .studio:is(.ex-pickup,.ex-mail,.ex-grammar) {--available:150cqw}
+}

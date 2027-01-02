@@ -173,13 +173,20 @@
 .mail-success {animation:ex-enter .3s both}
 .mail-send .fn-pointer {animation-delay:1.3s}
 .studio.ex-grammar {height:108cqw;background:radial-gradient(ellipse at 50% 28%,#223940,#131f24 54%);color:white;font:700 5cqw/1.25 var(--font-figtree),Arial,sans-serif;text-align:center;letter-spacing:-.02em}
-.duo-lesson {padding:2.5cqw 7cqw}
+.duo-lesson {padding:4cqw 7cqw}
 .duo-time {color:#ffc74f;letter-spacing:.08em;font-weight:850;animation:ex-enter .4s both}
 .duo-owl {width:33cqw;margin:1cqw auto;display:block}
 .duo-lid {transform-origin:0 27px;transform:scaleY(0);transition:transform .32s}
 .duo-lesson[data-again=true] .duo-lid {transform:none}
-.duo-line {height:29cqw;font-size:7cqw;font-weight:850;letter-spacing:-.035em;animation:ex-enter .35s both}
-.duo-line div,.duo-order>div:nth-child(2) {text-wrap:balance;font-size:4.6cqw;font-weight:550;letter-spacing:0;color:#d5e1e7;max-width:77cqw;margin:2cqw auto}
+.duo-line,.duo-terms {font-size:5.5cqw;letter-spacing:-.025em}
+.duo-days {display:flex;gap:2cqw;margin:4cqw 0}
+.duo-days>div {position:relative;flex:1;border:.5cqw solid #435761;border-radius:3cqw;padding:3cqw 0;font-size:4.5cqw;box-shadow:0 .7cqw #435761}
+.duo-days [data-chosen=true] {color:#51c9ff;background:#173c51;border-color:#46bffa;box-shadow:0 .7cqw #239bd7}
+.duo-terms {font-size:4.7cqw;color:#ffd482;margin:5cqw 0}
+.duo-check[data-disabled=true] {background:#384950;color:#9baeb8;box-shadow:0 1cqw #283740}
+.duo-outcome {animation:ex-enter .3s both;font-size:7.5cqw;font-weight:850}
+.duo-outcome>div:first-child {min-height:25cqw;padding:3cqw 2cqw;font-size:4.65cqw;font-weight:550;color:#d5e1e7;text-wrap:balance}
+.duo-order>div:nth-child(2) {text-wrap:balance;font-size:4.6cqw;font-weight:550;letter-spacing:0;color:#d5e1e7;max-width:77cqw;margin:2cqw auto}
 .duo-check,.duo-delay {position:relative;display:grid;place-items:center;text-transform:uppercase;letter-spacing:.065em;font-size:4.15cqw;font-weight:850;height:12cqw}
 .duo-check {background:#58cc02;box-shadow:0 1.1cqw #499d08;border-radius:3.7cqw;color:#122421}
 .duo-delay {color:#49c0fc;margin-top:3cqw}

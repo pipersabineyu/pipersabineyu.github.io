@@ -1,10 +1,10 @@
 .studio.ex-pickup {
-  height: 139cqw;
-  background: #d7ead9;
+  height: 116cqw;
+  background: #e4ebe6;
   font: 400 4cqw/1.25 Arial, sans-serif;
   color: #060606;
 }
-.ex-pickup .ex-stage {padding:0}
+.ex-pickup .ex-stage {padding:0;overflow:hidden;background:#d7ead9;border-radius:5%;box-shadow:0 1cqw 4cqw #253b3021}
 .pu-app {position:absolute;inset:0;isolation:isolate}
 .pu-map {position:absolute;width:100%;top:1cqw;overflow:visible}
 .pu-world,.pu-car,.pu-camera {transition:transform 1.85s cubic-bezier(.35,0,.32,1)}
