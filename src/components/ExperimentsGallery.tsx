@@ -23,7 +23,7 @@ type Tile = {
 
 const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", concept: "pickup", group: everyday },
-  { title: "Catch hidden tabs before sending", group: everyday, concept: "mail" },
+  { title: "Keep profit margins out of client emails", group: everyday, concept: "mail" },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
   { title: "Feel a rain alert in the door handle", group: future, concept: "door" },
   { title: "Order what they’re having", group: fun, concept: "dish" },

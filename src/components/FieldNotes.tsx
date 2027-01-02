@@ -10,20 +10,60 @@ function Bar({children}: {children: React.ReactNode}) {
   return <div className="fn-bar"><i/>{children}<span>•••</span></div>;
 }
 
-function Mail({step:s}: Scene) {
-  return <div className="fn-window fn-mail">
-    <div className="fn-bar">New Message<span>–　⤢　×</span></div>
-    <div className="fn-mail-row">To　<span>Alex Chen　×</span>　External</div>
-    <div className="fn-mail-row">Spring campaign budget</div>
-    <div className="fn-letter">Hi Alex,<br/>Here’s the breakdown we discussed.</div>
-    <div className="fn-file"><i/>Budget{s >= 3 && " (client)"}.xlsx <span>×</span></div>
-    {s > 0 && <div key={s>=3?1:0} className="fn-warning" data-fixed={s>=3}>
-      <strong>{s>=3 ? "✓ Client copy attached" : "Hidden tab in this attachment"}</strong>
-      {s>=3 ? "Internal rates removed. Original saved." : "Alex could unhide “Internal rates”."}
-      {s<3 && <div>Attach a copy without it{s===2 && <Pointer/>}</div>}
-    </div>}
-    <div className="fn-tools"><div>Send　│⌄{!s && <Pointer/>}</div>
-    <u>A</u><svg viewBox="0 0 72 22"><path d="M13 6v9a5 5 0 0 1-10 0V5a3 3 0 0 1 6 0v10a1 1 0 0 1-2 0V6M31 6h-2a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 1 0 10h-2m-8-5h10"/><circle cx="61" cy="11" r="9"/><path d="M57 13q4 5 8 0m-6-6v2m4-2v2"/></svg>⋮</div>
+function Mail({step}: Scene) {
+  const review = step === 1 || step === 2;
+  const safe = step >= 3;
+  const sent = step === 5;
+  return <div className="mail-laptop">
+    <div className="mail-screen">
+      <div className="mail-chrome">
+        <i/>
+        <svg viewBox="0 0 24 18" aria-hidden>
+          <path fill="#4285f4" d="M0 3L5 6V18H0Z"/>
+          <path fill="#34a853" d="M19 6L24 3V18H19Z"/>
+          <path fill="#ea4335" d="M0 0H4L12 6L20 0H24V5L12 13L0 5Z"/>
+          <path fill="#fbbc04" d="M24 0V5L19 8.33V.75L20 0Z"/>
+        </svg>
+        Gmail
+      </div>
+      <div className="mail-draft">
+        <div className="mail-to">To <span>Alex Chen</span><small>Client</small></div>
+        <div className="mail-subject">Project estimate</div>
+        <div className="mail-message">Hi Alex, here’s our quote for the campaign.</div>
+        <div className="mail-file" key={String(safe)}>
+          <svg viewBox="0 0 18 20" aria-hidden>
+            <path d="M1 0H12L17 5V20H1Z" fill="#188038"/>
+            <path d="M12 0V5H17" fill="#8ad4ac"/>
+            <path d="M4 8H14V16H4ZM4 12H14M8 8V16" stroke="white" fill="none"/>
+          </svg>
+          {safe ? "Quote (client copy).xlsx" : "Quote.xlsx"}
+          <span>×</span>
+        </div>
+        <div className="mail-tools">
+          <div className="mail-send">{sent ? "Sent ✓" : <>Send<i/></>}
+            {(step === 0 || step === 4) && <Pointer/>}
+          </div>
+          <svg viewBox="0 0 156 22" aria-hidden>
+            <path d="M2 16L8 3L14 16M5 11H11M1 20H15M18 9q8-3 6 5v3m0-5q-8 0-6 4t6-1M50 8v7a5 5 0 0 1-10 0V5a3 3 0 0 1 6 0v10a1 1 0 0 1-2 0V6M71 6h-2a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 0 0-10h-2m-8 5h10"/>
+            <circle cx="107" cy="11" r="9"/><path d="M103 13q4 5 8 0m-6-6v2m4-2v2M133 3h19v16h-19zM133 16l6-6 4 4 4-3 5 5"/>
+          </svg>
+          <svg viewBox="0 0 20 22" aria-hidden><path d="M2 5h16M7 2h6M4 5l1 15h10l1-15M8 9v7m4-7v7"/></svg>
+        </div>
+      </div>
+      {review && <div className="mail-scrim">
+        <div className="mail-alert">
+          <strong>Alex could see your profit margin</strong>
+          <div>A hidden tab in Quote.xlsx lists your costs.</div>
+          <div className="mail-private">Internal costs <span>40% profit</span></div>
+          <div className="mail-actions">Cancel<div>Remove sheet from copy{step===2 && <Pointer/>}</div></div>
+        </div>
+      </div>}
+      {safe && <div className="mail-confirm" key={String(sent)}>
+        <strong>{sent ? "Sent to Alex" : "Client copy ready"}</strong>
+        {sent ? "Profit margin excluded. Original kept." : "Internal costs removed from this copy."}
+      </div>}
+    </div>
+    <div className="mail-base"/>
   </div>;
 }
 
@@ -126,7 +166,7 @@ function Pods({step:s}:Scene) {
 }
 
 export const notes = {
-  mail: {view: Mail, times:[2250,1900,950]},
+  mail: {view: Mail, times:[2350,2900,900,1450,900]},
   finder: {view: Files, times:[1200,1250,950]},
   sheet: {view: Sheet, times:[1600,1600,950]},
   seat: {view: Seat, times:[2850,1050,1650]},

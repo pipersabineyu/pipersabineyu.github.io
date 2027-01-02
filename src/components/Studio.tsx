@@ -25,7 +25,7 @@ const edits = [
 ];
 const cutDuration = edits.reduce((sum, edit) => sum + edit.order.length * edit.ms, 0);
 const durations = {
-  pickup: [2000, 2000, 1850, 1700],
+  pickup: [1700, 2700, 2700, 2300],
   travel: [950, 900, 900, 2400],
   undo: [900, 1100, 2000, 2300],
   shop: [900, 950, 980],
