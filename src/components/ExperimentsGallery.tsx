@@ -22,10 +22,10 @@ type Tile = {
 
 const gallery: Tile[] = [
   { title: "Indoor directions to your Uber", src: "uber-indoor-directions", group: everyday },
-  { title: "Order what they’re having", group: fun, concept: "dish" },
+  { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
   { title: "Know when to leave for the airport", group: everyday, concept: "gate" },
   { title: "Get a reminder on your way out", group: future, concept: "door" },
-  { title: "Turn a group chat into plans", group: everyday, concept: "chat" },
+  { title: "Order what they’re having", group: fun, concept: "dish" },
   { title: "Count every reread", quip: Receipt, group: fun },
   { title: "Choose dinner together", group: future, concept: "table" },
   { title: "Tip your Dasher with 25% of lunch", quip: Fries, group: fun },

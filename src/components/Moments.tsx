@@ -5,36 +5,60 @@ const pic = (n: number) => ({
 });
 
 function Chat({ step }: Scene) {
-  const plan = step >= 4;
+  const reading = step >= 3;
+  const details = step >= 4;
+  const options = step >= 5;
+  const patio = step >= 7;
+  const booked = step >= 9;
   return (
-    <>
-      <div className="ex-thread" data-plan={plan}>
-        {[
-          "Sushi at 6?",
-          "Can’t do 6. Pizza?",
-          "Flour + Water, Friday?",
-          "7 works for all five!",
-          "Outside or inside?",
-        ].map(
-          (s, i) =>
-            i <= step && (
-              <div key={s}>
-                <i style={pic([13, 14, 15, 24, 13][i])} />
-                {s}
-              </div>
-            ),
-        )}
+    <div className="msg-window" data-options={options}>
+      <header>
+        <div className="msg-lights"><i/><i/><i/></div>
+        <div className="msg-friends">{[14,13,24].map(n=><i key={n} style={pic(n)}/>)}</div>
+        Dinner club
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <rect x="2" y="6" width="14" height="12" rx="3"/>
+          <path d="M16 10l6-4v12l-6-4Z"/>
+        </svg>
+      </header>
+      <div className="msg-conversation">
+        <div className="msg-history">
+          <div className="msg-in"><i style={pic(14)}/><div>Dinner at 6?</div></div>
+          <div className="msg-in"><i style={pic(13)}/><div>Still at work then</div></div>
+          {step >= 1 && <div className="msg-out"><div data-found={reading}>
+            <mark>Flour + Water</mark> on <mark>Friday</mark>?
+          </div></div>}
+          {step >= 2 && <div className="msg-in"><i style={pic(24)}/><div data-found={details}>
+            <mark>7 pm</mark> works for all <mark>5 of us</mark>
+          </div></div>}
+        </div>
       </div>
-      <div className="ex-plan">
-        <b>Flour + Water</b>Friday · 7 pm · 5 people
-        <small>Seating still open · Inside or outside?</small>
-      </div>
-      {!plan && (
-        <span data-ui="" className="ex-primary">
-          Pull out the plan
-        </span>
-      )}
-    </>
+      {reading && <div className="msg-booking" data-booked={booked}>
+        <div className="msg-source">
+          <svg viewBox="0 0 20 20" aria-hidden>
+            {booked ? <path d="M3 10l5 5 9-10"/> : <path d="M2 3h16v11H9l-5 3v-3H2ZM6 7h8M6 10h5"/>}
+          </svg>
+          {booked ? "Reservation confirmed" : "From this conversation"}
+        </div>
+        <b>Flour + Water</b>
+        {details && <div className="msg-details">Friday · 7 pm · 5 guests{booked && " · Patio"}</div>}
+        {options && !booked && <div className="msg-actions">
+          <div>Inside</div>
+          <div data-picked={patio}>Patio{patio && " ✓"}{step === 6 && <Click/>}</div>
+          {patio && <div>Book for 5{step === 8 && <Click/>}</div>}
+        </div>}
+        {booked && <div className="msg-shared">Shared with Dinner club</div>}
+      </div>}
+      <div className="msg-compose"><i>+</i><div>iMessage</div></div>
+    </div>
+  );
+}
+
+function Click() {
+  return (
+    <svg className="msg-click" viewBox="0 0 24 28" aria-hidden>
+      <path d="M2 2L21 16L13 17L17 24L12 26L8 18L2 23Z" strokeLinejoin="round" stroke="white" strokeWidth="2" fill="#181818"/>
+    </svg>
   );
 }
 
