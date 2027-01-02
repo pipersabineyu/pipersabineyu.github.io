@@ -26,12 +26,11 @@
 
 
 
-.flight button, .math button {
+.math button {
   display: block; width: 100%; background: #ef461d; color: white;
   padding: 3cqw; margin-top: 4cqw; font-weight: 650; border-radius: 8cqw;
 }
 
-.flight > div { background: white; padding: 6cqw; border-radius: 5cqw; box-shadow: 0 2cqw 5cqw #0001; }
 
 
 
@@ -41,10 +40,6 @@
 .receipt p { text-align:right; font-size: 4cqw; }
 .receipt .typing { display:flex; gap:1.7cqw; background:white; width:fit-content; padding:4cqw; border-radius:8cqw 8cqw 8cqw 1cqw; }
 .receipt .typing i { background:#9ca0ab; width:3cqw; height:3cqw; border-radius:50%; }
-.flight { background: #accdff; padding: 15cqw 7cqw 8cqw; }
-.flight strong { font-size: 10cqw; margin:5cqw 0; letter-spacing:-.03em; }
-.flight p { border-top:1px dashed #acb3bf; padding-top:4cqw; }
-.flight button { background:#193cbe; }
 .jobs { padding: 9cqw; background:#f3f0eb; }
 .jobs strong { font-size:7cqw; }
 .jobs button { display:flex; width:100%; align-items:center; justify-content:space-between; margin:4cqw 0 7cqw; }
@@ -148,7 +143,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .cal-action { background:#0b57d0; color:white; text-align:center; border-radius:9cqw; padding:3cqw 1cqw; margin-top:4cqw; }
 .math { min-height:87cqw; }
 
-.flight button { min-height:18cqw; }
 .pm { padding: 7cqw; color: #192120; }
 .pm strong { font-size: 8cqw; line-height:1.05; margin:6cqw 0 3cqw; }
 .pm small { opacity:.8; }
@@ -187,7 +181,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
   .teammate:nth-of-type(3) span { animation-delay:.24s; }
   .teammate:nth-of-type(4) span { animation-delay:.5s; }
   .slack aside { animation:arrive .32s .8s backwards; }
-  .flight p,.toast strong { animation:stamp .45s ease-out; }
+  .toast strong { animation:stamp .45s ease-out; }
   .receipt b { animation:arrive .25s backwards; }
 
 
@@ -211,7 +205,7 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 [data-app=post] .quip-stage,[data-app=checkout] .quip-stage {background:#eee7db}
 [data-app=calculate] .quip-stage,[data-app=analysis] .quip-stage {background:#f7e6cf}
 [data-app=release] .quip-stage,[data-app=hiring] .quip-stage {background:#dcebe5}
-[data-app=pass] .quip-stage,[data-app=schedule] .quip-stage {background:#dfeafd}
+[data-app=schedule] .quip-stage {background:#dfeafd}
 .mini-device {position:relative;container-type:inline-size;overflow:hidden;box-shadow:0 3cqw 6cqw -1cqw #12193026,0 .5cqw 1cqw #12193018;background:white}
 .mini-device > div {font-size:4.6cqw}
 [data-form=phone] .mini-device {width:59%;height:91%;border:1cqw solid #171718;border-radius:7.5cqw;padding-bottom:3cqw}
@@ -234,9 +228,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .send {position:absolute;bottom:2cqw;right:2cqw;background:#0079fb;color:white;border-radius:50%;width:9cqw;text-align:center;line-height:9cqw;font-style:normal;font-size:7cqw}
 .toast {border:none;padding-top:4cqw}
 .toast button {height:89cqw}
-[data-app=pass] .mini-device {background:#accdff}
-.flight {padding:15cqw 6cqw 0}
-.flight > div:after {content:"";display:block;height:12cqw;margin-top:6cqw;background:repeating-linear-gradient(90deg,#141414 0 1px,white 1px 2px,#141414 2px 4px,white 4px 6px)}
 [data-form=desktop] .mini-device {width:88%;border-radius:3cqw;outline:1px solid #0001}
 .window-bar {height:7cqw;display:flex;gap:1.4cqw;align-items:center;padding-left:3cqw;background:#fafafa}
 .window-bar i {width:2.5cqw;height:2.5cqw;border-radius:50%;background:#ff635b}
@@ -309,13 +300,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 [data-app=post] {--frame:1/1.26;--anchor:50% 70%;--focus:scale(1.23)}
 [data-app=post] .mini-device {width:82%;height:137cqw;align-self:start;margin-top:6cqw}
 .toast b {font-size:5cqw}
-[data-app=pass] {--frame:1/.87;--focus:scale(1.14)}
-[data-app=pass] .mini-device {width:83%;height:auto;border:none;padding:0;background:none;overflow:visible;box-shadow:none}
-[data-app=pass] .status-bar,[data-app=pass] .mini-device:after {display:none}
-[data-app=pass] .flight {background:none;padding:0;font-size:5cqw}
-.flight button {min-height:0;margin-top:3cqw}
-.flight strong {margin:3cqw 0}
-.flight > div:after {margin-top:4cqw;height:9cqw}
 [data-app=schedule] {--frame:1/1.18;--focus:translate(-23%, -10%) scale(1.63)}
 [data-app=schedule] .calendar section {font-size:3.35cqw}
 [data-app=schedule] .calendar > :not(section),.thread,.dash strong {transition:opacity .32s ease}
@@ -357,8 +341,6 @@ body:has(.experiments .collection :is(button,input):hover) .project-cursor::befo
 .raise {padding:2cqw;background:#ffffff14;border-radius:1.5cqw;font-size:3.65cqw}
 .slack .slack-body aside {top:0;left:0;right:0;padding:2cqw;font-size:3.55cqw;animation-delay:0s}
 .toast b .take-back {float:none;display:inline-block;color:#0762ca;font-weight:650;margin-top:1cqw}
-.flight .armrests {font-size:4.45cqw;margin-top:1.5cqw;color:#565965}
-[data-app=pass] {--frame:1/.98}
 [data-app=hiring] .jobs aside {font-size:4.2cqw;margin-top:4cqw}
 @media (prefers-reduced-motion:no-preference) {
   .cal-guests i,.cal-bill {animation:arrive .32s ease-out backwards}

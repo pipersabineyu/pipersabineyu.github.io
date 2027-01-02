@@ -119,17 +119,6 @@ export function Like({ step }: Frame) {
   </div>;
 }
 
-export function Flight({ step }: Frame) {
-  const swap = step > 0;
-  return <div className="flight"><div>
-    <small>BOARDING PASS <span>UA 218</span></small>
-    <strong>SFO ✈ JFK</strong>
-    <p key={String(swap)} role="status">{swap ? "12A · Window · No drinks" : "12B · Middle · 2 drinks"}</p>
-    <small className="armrests">{swap ? "12A took the drinks." : "Both armrests already taken."}</small>
-    <button>{swap ? "Window seat confirmed" : "Trade both drinks for 12A"}</button>
-  </div></div>;
-}
-
 export function Jobs({ step }: Frame) {
   const hide = step > 0;
   return <div className="jobs">

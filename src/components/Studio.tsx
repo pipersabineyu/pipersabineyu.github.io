@@ -1,24 +1,46 @@
 import { useEffect, useRef, useState } from "react";
 import { Moments } from "./Moments";
+import { notes } from "./FieldNotes";
 
+const edits = [
+  {
+    name: "Nostalgic",
+    order: [18, 19, 16, 20],
+    ms: 1750,
+    lines: ["That summer", "Our little lake", "The cabin", "One last sunset"],
+  },
+  {
+    name: "Adventurous",
+    order: [20, 18, 17, 21, 19],
+    ms: 850,
+    lines: ["5 AM", "On the road", "Up we go", "Over the pass", "Made it!"],
+  },
+  {
+    name: "Reflective",
+    order: [21, 16, 19],
+    ms: 2400,
+    lines: ["A little distance", "A quiet morning", "Room to breathe"],
+  },
+];
+const cutDuration = edits.reduce((sum, edit) => sum + edit.order.length * edit.ms, 0);
 const durations = {
   travel: [950, 900, 900, 2400],
   undo: [900, 1100, 2000, 2300],
   shop: [900, 950, 980],
   lens: [1400, 2400, 2600],
-  edit: [1250],
+  edit: [1250, cutDuration],
   door: [1150, 1500, 950],
   hush: [1550, 800],
   chat: [850, 1050, 1150, 650, 1150, 650, 1050, 1150, 1450, 650, 1450, 650],
   mix: [800, 950, 2200],
-  gate: [1300, 1200, 1400],
+  gate: [1350, 1900, 2200],
   city: [1700, 850, 750, 800],
   dish: [1150, 950, 1850],
   table: [850, 850, 1200, 1750],
   call: [1900, 950, 2000],
   road: [1450, 1150, 2100],
 };
-export type Concept = keyof typeof durations;
+export type Concept = keyof typeof durations | keyof typeof notes;
 export type Scene = {
   step: number;
   active: boolean;
@@ -32,7 +54,9 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
   const [reduce, reduceMotion] = useState(false);
   const [take, replay] = useState(0);
   const [frame, set] = useState(0);
-  const times = durations[id];
+  const note = id in notes ? notes[id as keyof typeof notes] : undefined;
+  const times = note?.times ?? durations[id as keyof typeof durations];
+  const Note = note?.view;
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let onScreen = false;
@@ -79,7 +103,7 @@ export function Studio({ id, title }: { id: Concept; title: string }) {
       <div className={"studio ex-" + id} data-live={visible} data-step={step}>
         {ready && (
           <div key={take} className="ex-stage">
-            {id === "travel" ? (
+            {Note ? <Note {...scene}/> : id === "travel" ? (
               <Travel {...scene} />
             ) : id === "undo" ? (
               <Undo {...scene} />
@@ -171,13 +195,13 @@ function Travel({ step }: Scene) {
         {!done ? (
           ["Finding flights…", "Comparing fares…", "Preparing your trip…"][step]
         ) : step === 4 ? (
-          "Approved once ·  fare booked"
+          "Booked · Ask again next time"
         ) : (
           <>
-            {level ? "Nonrefundable · Book now?" : "Allow itinerary drafting?"}
+            {level ? "Nonrefundable · Charge Visa •42?" : "Allow itinerary drafting?"}
             <div>
               <span data-ui="">Hold</span>
-              <span data-ui="">Approve</span>
+              <span data-ui="">Allow once</span>
             </div>
           </>
         )}
@@ -228,7 +252,7 @@ function Undo({ step }: Scene) {
             ? "2 edits can roll back. The email can’t."
             : step === 3
               ? "Restored both edits. Email still sent."
-              : "“Correction — we launch June 8.”"}
+              : "Draft only · “We launch June 8.”"}
       </div>
       <span data-ui="" className="ex-primary">
         {step < 2
@@ -244,7 +268,7 @@ function Undo({ step }: Scene) {
 }
 
 function Shop({ step }: Scene) {
-  const fit = step >= 2 ? 0 : 2;
+  const fit = step >= 2 ? 0 : -1;
   const yes = step >= 1;
   const ready = step >= 3;
   return (
@@ -260,8 +284,6 @@ function Shop({ step }: Scene) {
               </span>
             ) : i === 1 ? (
               "Returned"
-            ) : step >= 2 ? (
-              "✓ Kept"
             ) : (
               "Delivered"
             )}
@@ -277,12 +299,12 @@ function Shop({ step }: Scene) {
       <div
         className="ex-look"
         key={step >= 3 ? "coat" : "jeans"}
-        style={{ backgroundImage: photo(ready ? 0 : 2) }}
+        style={{ backgroundImage: photo(2) }}
       >
         <div>
           <small>{ready ? "PICKED FOR YOU" : "BASED ON ORDERS"}</small>
-          <b>{ready ? "Relaxed coat" : "Slim denim"}</b>
-          {ready ? "Like your coat, with more room" : "Updating your picks…"}
+          <b>{ready ? "Try a size up" : "Slim denim"}</b>
+          {ready ? "Same jeans · 29 instead of 28" : "Updating your picks…"}
         </div>
       </div>
     </>
@@ -331,12 +353,12 @@ function Experts({ step }: Scene) {
           <div>
             <b>{item}</b>
             {i
-              ? "Wait. Checkout still crashes."
-              : "Launch now for the holiday."}
+              ? "Wait. 1 in 8 checkouts fails."
+              : "Friday starts the holiday sale."}
           </div>
         </div>
       ))}
-      <div className="ex-rule">Locked　 /　 No critical bugs at launch</div>
+      <div className="ex-rule">Team rule · No critical bugs at launch</div>
       <Switch
         label="Decision priority"
         items={["Speed", "Stability"]}
@@ -360,32 +382,12 @@ function Experts({ step }: Scene) {
   );
 }
 
-const edits = [
-  {
-    name: "Nostalgic",
-    order: [18, 19, 16, 20],
-    ms: 1750,
-    lines: ["That summer", "Our little lake", "The cabin", "One last sunset"],
-  },
-  {
-    name: "Adventurous",
-    order: [20, 18, 17, 21, 19],
-    ms: 850,
-    lines: ["5 AM", "On the road", "Up we go", "Over the pass", "Made it!"],
-  },
-  {
-    name: "Reflective",
-    order: [21, 16, 19],
-    ms: 2400,
-    lines: ["A little distance", "A quiet morning", "Room to breathe"],
-  },
-];
 function Cuts({ step, active }: Scene) {
   const [cut, select] = useState(0);
   const [index, next] = useState(0);
   const edit = edits[cut];
   useEffect(() => {
-    if (!step || !active) return;
+    if (step !== 1 || !active) return;
     const last = index === edit.order.length - 1;
     if (last && cut === edits.length - 1) return;
     const timer = setTimeout(() => {
@@ -396,7 +398,7 @@ function Cuts({ step, active }: Scene) {
   }, [step, active, index, edit, cut]);
   return (
     <>
-      <small>✳ Stitch</small>
+      <small>✳ Stitch　{step === 2 && "Save as a new cut"}</small>
       <div className="ex-roll">
         {[16, 17, 18, 19, 20, 21].map((n) => (
           <i
@@ -408,7 +410,7 @@ function Cuts({ step, active }: Scene) {
       </div>
       <div
         className="ex-movie"
-        key={cut + "-" + index + "-" + step}
+        key={cut + "-" + index + "-" + Boolean(step)}
         data-cut={cut}
       >
         <div
@@ -512,7 +514,7 @@ function ObjectStudy({ step, door }: Scene & { door: boolean }) {
           </div>
         </>
       )}
-      {!door && <span className="hush-status">{step === 2 ? "Family calls still ring" : "One switch for all three"}</span>}
+      {!door && <span className="hush-status">{step === 2 ? "1 hour · Family calls still ring" : "One switch for all three"}</span>}
     </>
   );
 }

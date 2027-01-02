@@ -38,14 +38,14 @@ function Chat({ step }: Scene) {
           <svg viewBox="0 0 20 20" aria-hidden>
             {booked ? <path d="M3 10l5 5 9-10"/> : <path d="M2 3h16v11H9l-5 3v-3H2ZM6 7h8M6 10h5"/>}
           </svg>
-          {booked ? "Reservation confirmed" : "From this conversation"}
+          {booked ? "Reservation confirmed" : "From the last 4 messages"}
         </div>
         <b>Flour + Water</b>
         {details && <div className="msg-details">Friday · 7 pm · 5 guests{booked && " · Patio"}</div>}
         {options && !booked && <div className="msg-actions">
           <div>Inside</div>
           <div data-picked={patio}>Patio{patio && " ✓"}{step === 9 && <Click/>}</div>
-          {patio && <div>Book for 5{step === 11 && <Click/>}</div>}
+          {patio && <div>Book & share with group{step === 11 && <Click/>}</div>}
         </div>}
         {booked && <div className="msg-shared">Shared with Dinner club</div>}
       </div>}
@@ -99,17 +99,17 @@ function Dining({ step }: Scene) {
           <b>{foods[dish]}</b>For two · ${[32, 28, 36][dish]}
           <span data-ui="" className="ex-primary">
             {step === 2
-              ? "Jo · Pick dish"
+              ? "Jo · Pick a dish"
               : step === 3
                 ? "Jo picked this · Waiting for Kit"
-                : "Both agreed ✓"}
+                : "Both agreed · Added to cart"}
           </span>
         </>
       ) : (
         <b>
-          Share preferences
+          Choose together
           <br />
-          to set the table
+          within both limits
         </b>
       )}
     </>
@@ -136,7 +136,7 @@ export function Moments(props: Scene & { id: Concept }) {
           </div>
           <span data-ui="" className="ex-object-action">
             <svg viewBox="0 0 36 20" aria-hidden><path d="M2 4q6-3 13 0v6a6 6 0 0 1-13 0Zm19 0q6-3 13 0v6a6 6 0 0 1-13 0ZM15 7q3-3 6 0"/></svg>
-            {s ? "Live · Japanese → English" : "Look to translate"}
+            {s ? "On device · Japanese → English" : "Hold gaze to translate"}
           </span>
         </>
       );
@@ -144,20 +144,20 @@ export function Moments(props: Scene & { id: Concept }) {
       return (
         <>
           <small>SFO　·　UA 873　·　G6</small>
-          <b key={s}>{s ? "Leave in 18 min" : "Flight at 12:40"}</b>
+          <b key={s}>{s === 3 ? "Leave at 10:18" : s ? "Leave at 10:28" : "Flight at 12:40"}</b>
           <div className="ex-route">
-            {["Traffic", "Bag drop", "Security", "Walk to G6", "Boarding"].map(
+            {["Traffic", "Bag drop", "Security", "Walk to G6", "Extra time", "Boarding"].map(
               (n, i) => (
                 <div key={n} style={{ transitionDelay: i * 100 + "ms" }}>
                   <i />
                   {n}
-                  <em>{["38 min", "12 min", "24 min", "8 min", "12:00"][i]}</em>
+                  <em>{[s===3?"48 min":"38 min", "12 min", "24 min", "8 min", "10 min", "12:00"][i]}</em>
                 </div>
               ),
             )}
           </div>
           <span data-ui="" className="ex-primary">
-            {s === 3 ? "Reminder set · 10:38" : "Remind me at 10:38"}
+            {s === 3 ? "Traffic delay · Alert moved up 10 min" : s===2 ? "Alert on · Adjusts for traffic" : "Set a live departure alert"}
           </span>
         </>
       );
@@ -172,7 +172,7 @@ export function Moments(props: Scene & { id: Concept }) {
           <b key={s}>{s < 2 ? "Compare our plays?" : "Both on repeat"}</b>
           {s < 2 ? (
             <span data-ui="" className="ex-primary">
-              {s ? "June · Join blend" : "You · Share history"}
+              {s ? "June · Share top tracks" : "Invite June · Top tracks only"}
             </span>
           ) : (
             <>
@@ -186,7 +186,7 @@ export function Moments(props: Scene & { id: Concept }) {
                 03　Moth Lake <em>June · Folk</em>
               </div>
               <span data-ui="" className="ex-primary">
-                {s === 3 ? "Saved to both libraries ✓" : "Save our playlist"}
+                {s === 3 ? "Saved to your library ✓" : "Save our playlist"}
               </span>
             </>
           )}
@@ -200,9 +200,9 @@ export function Moments(props: Scene & { id: Concept }) {
           <span data-ui="" className="ex-object-action">
             {
               [
-                "Camera access allowed",
+                "Oliva · Scan a dish",
                 "Matching Oliva’s menu…",
-                "Truffle tagliatelle　·　$18",
+                "Add truffle tagliatelle · $18",
                 "Truffle tagliatelle added ✓",
               ][s]
             }
@@ -220,9 +220,9 @@ export function Moments(props: Scene & { id: Concept }) {
           </div>
           {!s ? (
             <div className="ex-transcript">
-              “Can everyone see my screen?”
+              “Friday, beta users only.”
               <br />
-              “You’re still on mute, Dan.”
+              “Same price. Who’s on support?”
             </div>
           ) : (
             <div className="ex-email">
@@ -238,7 +238,7 @@ export function Moments(props: Scene & { id: Concept }) {
             {!s
               ? "Turn transcript into email"
               : s === 3
-                ? "Next week’s sync canceled ✓"
+                ? "Draft saved · Nothing sent"
                 : "Save draft"}
           </span>
         </>
@@ -248,10 +248,10 @@ export function Moments(props: Scene & { id: Concept }) {
         <>
           <b>Desktop first?</b>
           <div className="ex-fact">
-            Most trials start on desktop.<small>January · 72% desktop</small>
+            Most trials start on desktop.<small>Trials · January · 72% desktop</small>
           </div>
           <div className="ex-study" key={s ? 1 : 0}>
-            {s ? "June · 68% now start on mobile" : "January · Desktop leads"}
+            {s ? "June · Desktop fell to 32%" : "Desktop share of new trials"}
           </div>
           <div className="ex-bars">
             {[72, s ? 32 : 72].map((n, i) => (
