@@ -5,7 +5,7 @@ import { profile } from "@/lib/profile";
 import { StampBook } from "./StampBook";
 import "./about.css";
 
-export const metadata: Metadata = { title: `About — ${profile.name}` };
+export const metadata: Metadata = { title: `About | ${profile.name}` };
 
 function years(period: string) {
   const dates = period.match(/\d{4}/g);

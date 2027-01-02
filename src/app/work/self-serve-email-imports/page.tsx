@@ -5,7 +5,7 @@ import { getProject } from "@/lib/projects";
 const project = getProject("self-serve-email-imports")!;
 
 export const metadata: Metadata = {
-  title: "Patreon — Coming soon",
+  title: "Patreon | Coming soon",
   robots: { index: false },
 };
 

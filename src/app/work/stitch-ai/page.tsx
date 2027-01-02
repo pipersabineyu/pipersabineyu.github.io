@@ -5,7 +5,7 @@ import { getProject } from "@/lib/projects";
 const project = getProject("stitch-ai")!;
 
 export const metadata: Metadata = {
-  title: `${project.title} — ${project.company}`,
+  title: `${project.title} | ${project.company}`,
   description: project.blurb,
 };
 

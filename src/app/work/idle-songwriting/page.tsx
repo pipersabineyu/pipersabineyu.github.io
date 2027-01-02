@@ -5,7 +5,7 @@ import { getProject } from "@/lib/projects";
 const project = getProject("idle-songwriting")!;
 
 export const metadata: Metadata = {
-  title: `${project.title} — ${project.company}`,
+  title: `${project.title} | ${project.company}`,
   description: project.blurb,
 };
 
